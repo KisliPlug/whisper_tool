@@ -50,6 +50,20 @@ The first Whisper model load downloads the selected model automatically.
 
 ## Installation (Linux)
 
+On Arch, run the bundled installer — it pulls system packages with
+pacman, builds a `venv`, installs pip + npm deps, and builds the
+Electron annotator bundle:
+
+```bash
+git clone https://github.com/KisliPlug/whisper_tool.git
+cd whisper_tool
+
+./install.sh             # full install (asks for sudo when pacman is needed)
+./install.sh --no-cuda   # skip the NVIDIA wheels
+```
+
+To do it by hand on any distro:
+
 ```bash
 git clone https://github.com/KisliPlug/whisper_tool.git
 cd whisper_tool
