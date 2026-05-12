@@ -1,54 +1,37 @@
 """Text inserter — pastes text into the active application.
 
-Uses clipboard + keybd_event(Ctrl+V) to paste into whichever window
-currently has keyboard focus.  No SetForegroundWindow, no COM, no
-subprocesses — just the simplest possible Win32 keystroke injection.
+Cross-platform shim: the actual keystroke and clipboard plumbing lives
+in :mod:`app.platform`. On Windows that's ``keybd_event(Shift+Insert)``
+plus pyperclip; on Linux it's ``ydotool key`` plus ``wl-copy``.
+
+Shift+Insert is more universal than Ctrl+V (terminal TUIs intercept
+Ctrl+V), so both backends settle on it.
 """
 
-import ctypes
+from __future__ import annotations
+
 import time
 from queue import Queue, Empty
 
-import pyperclip
-
-user32 = ctypes.windll.user32
-
-VK_SHIFT = 0x10
-VK_INSERT = 0x2D
-KEYEVENTF_KEYUP = 0x0002
-
-
-def _send_paste() -> None:
-    """Shift+Insert via keybd_event — sends to the current foreground window.
-
-    Shift+Insert is more universal than Ctrl+V: works in GUI apps
-    (VS Code, Notepad) AND terminal TUI apps (OpenCode, Claude CLI)
-    where Ctrl+V is often intercepted by the app itself.
-    """
-    user32.keybd_event(VK_SHIFT, 0, 0, 0)               # Shift down
-    user32.keybd_event(VK_INSERT, 0, 0, 0)              # Insert down
-    user32.keybd_event(VK_INSERT, 0, KEYEVENTF_KEYUP, 0) # Insert up
-    user32.keybd_event(VK_SHIFT, 0, KEYEVENTF_KEYUP, 0)  # Shift up
+from app import platform
 
 
 class TextInserter:
-    """Inserts text into the target window via clipboard + Ctrl+V.
+    """Inserts text into the target window via clipboard + paste keystroke.
 
-    Background threads enqueue text via paste().
-    The main thread calls poll_and_paste() on each tick to dequeue,
-    copy text to clipboard, and send Ctrl+V via keybd_event.
-    In real usage the target app stays in focus the entire time
-    (user presses hotkey → speaks → releases), so keybd_event
-    goes to the right window without any SetForegroundWindow tricks.
+    Background threads enqueue text via paste(). The main hotkey poll
+    drains the queue on its tick callback, so the keystroke runs from
+    a single thread (matters on Windows where keybd_event needs the
+    foreground window to be the user's target window).
     """
 
-    def __init__(self, mode: str = "clipboard", char_delay: float = 0.005):
+    def __init__(self, mode: str = "clipboard", char_delay: float = 0.005) -> None:
         self.mode = mode
         self.char_delay = char_delay
         self._queue: Queue[str] = Queue()
 
     def capture_target_window(self) -> None:
-        """No-op — keybd_event targets the current foreground window."""
+        """No-op — the platform paste keystroke targets the active window."""
         pass
 
     def paste(self, text: str) -> bool:
@@ -59,21 +42,21 @@ class TextInserter:
         return True
 
     def copy_to_clipboard(self, text: str) -> None:
-        """Just copy text to clipboard without pasting (for final full text)."""
+        """Just copy text to clipboard without pasting (for the final full text)."""
         if text:
-            pyperclip.copy(text)
+            platform.clipboard_copy(text)
 
     def poll_and_paste(self) -> None:
-        """Paste ONE pending item.  Called from main thread every ~10ms."""
+        """Paste ONE pending item. Called from the hotkey thread tick."""
         try:
             text = self._queue.get_nowait()
         except Empty:
             return
 
         try:
-            pyperclip.copy(text)
+            platform.clipboard_copy(text)
             time.sleep(0.02)
-            _send_paste()
+            platform.send_paste_keystroke()
             time.sleep(0.05)
         except Exception as e:
             print(f"Paste error: {e}")

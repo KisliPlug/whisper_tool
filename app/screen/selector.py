@@ -13,11 +13,19 @@ Two flavours of overlay:
     visible in the picker even though opening the overlay stole focus.
 """
 
-import tkinter as tk
-
 import numpy as np
 import mss
-from PIL import Image, ImageTk
+from PIL import Image
+
+try:
+    import tkinter as tk
+    from PIL import ImageTk
+except Exception:
+    # ``select_region`` is only called by the Windows backend or by the
+    # Linux backend when ``platform.make_tk_root()`` returned a real
+    # root, so ``tk``/``ImageTk`` not being importable here is safe.
+    tk = None  # type: ignore[assignment]
+    ImageTk = None  # type: ignore[assignment]
 
 
 def capture_primary_screen():

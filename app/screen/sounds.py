@@ -1,32 +1,22 @@
 """Short audio feedback for screen capture events.
 
-winsound.Beep on Windows; terminal bell fallback elsewhere.
-The combined app is Windows-only (GetAsyncKeyState), so the fallback
-is effectively a courtesy.
+The actual sound implementation lives in :mod:`app.platform` (winsound
+on Windows, synthesized tones via sounddevice on Linux). This module
+keeps its old function names so call sites elsewhere don't change.
 """
 
-import sys
+from __future__ import annotations
+
+from app import platform
 
 
-def _beep(pairs):
-    if sys.platform == "win32":
-        try:
-            import winsound
-            for freq, ms in pairs:
-                winsound.Beep(freq, ms)
-        except Exception:
-            pass
-    else:
-        print("\a", end="", flush=True)
+def video_start() -> None:
+    platform.sound_video_start()
 
 
-def video_start():
-    _beep([(660, 80), (988, 100)])
+def video_stop() -> None:
+    platform.sound_video_stop()
 
 
-def video_stop():
-    _beep([(988, 70), (660, 110)])
-
-
-def shutter():
-    _beep([(1500, 40)])
+def shutter() -> None:
+    platform.sound_shutter()

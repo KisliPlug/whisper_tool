@@ -15,16 +15,14 @@ stay responsive.
 import json
 import queue
 import threading
-import tkinter as tk
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
-import pyperclip
 from PIL import Image
 
+from app import platform
 from . import sounds
-from .selector import capture_primary_screen, select_region
-from .video import VideoRecorder, BorderIndicator
 from .exporter import export_all
 from .electron_annotator import annotate_image
 
@@ -39,10 +37,12 @@ class ScreenController:
         self._events: queue.Queue = queue.Queue()
         self._worker = None
         self._running = False
-        self._root: tk.Tk | None = None
+        # Tk root is optional on Linux when tkinter isn't installed; the
+        # platform helpers tolerate ``None`` and fall back to slurp/grim.
+        self._root: Any | None = None
         self._state = "idle"  # or "recording_video"
         self._recorder = None
-        self._border: BorderIndicator | None = None
+        self._border: Any | None = None
         self._rec_region = None
 
     # ── Public API ────────────────────────────────────────────────────
@@ -73,8 +73,7 @@ class ScreenController:
 
     # ── Worker loop ───────────────────────────────────────────────────
     def _run(self):
-        self._root = tk.Tk()
-        self._root.withdraw()
+        self._root = platform.make_tk_root()
         try:
             while self._running:
                 try:
@@ -156,14 +155,14 @@ class ScreenController:
     # ── Video ─────────────────────────────────────────────────────────
     def _handle_video(self):
         if self._state == "idle":
-            region = select_region(self._root)
+            region = platform.select_region(self._root)
             if region is None:
                 self.log.info("VIDEO_CANCEL | selection aborted")
                 return
             self._rec_region = region
-            self._recorder = VideoRecorder(region, fps=self.config.video_fps)
+            self._recorder = platform.make_video_recorder(region, fps=self.config.video_fps)
             self._recorder.start()
-            self._border = BorderIndicator(self._root, region)
+            self._border = platform.make_border_indicator(self._root, region)
             self._border.show()
             sounds.video_start()
             self._state = "recording_video"
@@ -205,7 +204,7 @@ class ScreenController:
         clip_error = None
         clip_note = ""
         try:
-            pyperclip.copy(str(out_dir))
+            platform.clipboard_copy(str(out_dir))
         except Exception as e:
             clip_error = str(e)
             clip_note = f" (clipboard failed: {e})"
@@ -270,7 +269,7 @@ class ScreenController:
             mode,
         )
         try:
-            frozen, mon = capture_primary_screen()
+            frozen, mon = platform.capture_primary_screen()
         except Exception as e:
             self.log.error("SHOT_ERROR   | capture failed: %s", e)
             self._notify(
@@ -281,7 +280,7 @@ class ScreenController:
                 subject=mode,
             )
             return
-        region = select_region(self._root, frozen_image=frozen, monitor=mon)
+        region = platform.select_region(self._root, frozen_image=frozen, monitor=mon)
         if region is None:
             self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
             return
@@ -357,7 +356,7 @@ class ScreenController:
             clip_note = " (image copied to clipboard)"
         else:
             try:
-                pyperclip.copy(str(clipboard_path))
+                platform.clipboard_copy(str(clipboard_path))
             except Exception as e:
                 clip_error = str(e)
                 clip_note = f" (clipboard failed: {e})"

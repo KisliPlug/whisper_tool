@@ -19,7 +19,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .annotator import annotate_image as tk_annotate_image
+
+def _tk_annotate_image(root, image_np, event_queue, commit_event):
+    """Lazy import of the Tk fallback annotator.
+
+    Tkinter is optional on Linux; deferring the import until the
+    Electron path actually fails keeps the screen subsystem usable on
+    headless / Tk-less setups, at the cost of an error here when both
+    paths are unavailable.
+    """
+    from .annotator import annotate_image as _impl
+    return _impl(root, image_np, event_queue, commit_event)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -47,7 +57,7 @@ def _electron_available() -> bool:
 def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
     """Run the Electron annotator, falling back to the Tk annotator."""
     if not _electron_available():
-        return tk_annotate_image(root, image_np, event_queue, commit_event)
+        return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
     electron = _electron_executable()
     h, w = image_np.shape[:2]
@@ -99,13 +109,13 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
                 proc.terminate()
 
         if not result_path.exists():
-            return tk_annotate_image(root, image_np, event_queue, commit_event)
+            return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
         result = json.loads(result_path.read_text(encoding="utf-8"))
         if not result.get("ok"):
             return None
         if not output_path.exists() or not metadata_path.exists():
-            return tk_annotate_image(root, image_np, event_queue, commit_event)
+            return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
         annotated = np.array(Image.open(output_path).convert("RGB"))
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))

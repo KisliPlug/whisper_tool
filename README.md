@@ -20,13 +20,13 @@ The app is built around global hotkeys: hold a key to dictate text, tap a key to
 
 | Requirement | Details |
 |---|---|
-| OS | Windows 10/11 |
+| OS | Windows 10/11 *or* Linux (Wayland-Hyprland tested, X11 works for most subsystems) |
 | Python | 3.10+ |
 | Node.js | Needed for the Electron annotator |
-| Microphone | Any Windows input device |
+| Microphone | Any input device PortAudio can see |
 | GPU | Optional NVIDIA CUDA for faster transcription |
 
-## Installation
+## Installation (Windows)
 
 ```powershell
 git clone https://github.com/KisliPlug/whisper_tool.git
@@ -48,17 +48,88 @@ pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
 
 The first Whisper model load downloads the selected model automatically.
 
+## Installation (Linux)
+
+```bash
+git clone https://github.com/KisliPlug/whisper_tool.git
+cd whisper_tool
+
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+npm install
+npm run build:annotator
+```
+
+System packages used by the Linux backend (Arch package names, your
+distro may differ):
+
+```bash
+sudo pacman -S wl-clipboard grim slurp ydotool libnotify ffmpeg
+# Optional: tk if you want the Tk fallback for the screenshot region picker
+sudo pacman -S tk
+# Optional CUDA wheels (same as Windows):
+pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
+```
+
+`ydotool` needs a running daemon and access to `/dev/uinput`:
+
+```bash
+# Run ydotoold as your user (one of the usual recipes):
+sudo modprobe uinput
+sudo chown $USER /dev/uinput
+ydotoold &
+```
+
+Without `ydotool`, voice transcription still works — text lands on the
+clipboard, but auto-paste into the focused window is disabled.
+
 ## Run
 
-```powershell
+```bash
+# Windows
+python main.py
+
+# Linux (daemon mode — keep this running; hotkeys come in over the IPC socket)
 python main.py
 ```
 
 With a custom config:
 
-```powershell
+```bash
 python main.py --config my_config.yaml
 ```
+
+### Linux hotkeys via Hyprland
+
+Global key polling like Windows does isn't available on Wayland. Bind
+the same keys in `~/.config/hypr/hyprland.conf` to trigger the daemon
+over its Unix socket:
+
+```ini
+# Hold-to-talk voice input (F21)
+bind   = , F21, exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f21 press
+bindr  = , F21, exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f21 release
+
+# Hold-to-talk voice command (F19)
+bind   = , F19, exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f19 press
+bindr  = , F19, exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f19 release
+
+# Tap-to-toggle screen captures
+bind   = , F20,        exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f20 tap
+bind   = , F17,        exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f17 tap
+bind   = , F18,        exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger f18 tap
+bind   = CTRL, F17,    exec, ~/path/to/whisper_tool/venv/bin/python ~/path/to/whisper_tool/main.py --trigger "ctrl+f17" tap
+```
+
+The trigger name is whatever you put in `config.yaml` for that action
+(`hotkey`, `command_hotkey`, `focus_lock_hotkey`, `screen.*_hotkey`)
+— the daemon treats the spec as an opaque label on Linux.
+
+The socket path defaults to `$XDG_RUNTIME_DIR/whisper-tool.<uid>.sock`
+(or `/tmp` if `XDG_RUNTIME_DIR` is unset). Override with
+`WHISPER_TOOL_SOCKET=/path/to/socket` if you run multiple instances.
 
 ## Default Hotkeys
 
@@ -115,7 +186,10 @@ command_language: "en"
 
 ## Focus Lock
 
-Focus lock uses a Windows foreground-lock timeout change to reduce unwanted focus stealing. This is useful when background apps interrupt text insertion or capture workflows.
+Focus lock reduces unwanted focus stealing while you are capturing or dictating.
+
+- Windows: cranks `SPI_SETFOREGROUNDLOCKTIMEOUT` so `SetForegroundWindow` calls from other apps get downgraded to a taskbar flash.
+- Linux/Hyprland: toggles `misc:focus_on_activate` via `hyprctl` (the closest analogue — `activatewindow` requests turn into a subtle highlight instead of a focus steal).
 
 ```yaml
 focus_lock_hotkey: "ctrl+f17"
@@ -322,11 +396,18 @@ whisper_tool/
   app/
     commands.py                   Voice command parser/executor
     config.py                     Config loader
-    focus_lock.py                 Windows focus-lock helper
-    hotkey.py                     Global hotkey polling
-    notifier.py                   Desktop/user notifications
+    focus_lock.py                 Focus-lock public shim → app/platform
+    hotkey.py                     Windows GetAsyncKeyState hotkey poller
+    notifier.py                   Tk-based notification popup (Windows)
     recorder.py                   Microphone capture
     transcriber.py                faster-whisper wrapper
+    platform/
+      __init__.py                 Platform-dispatching facade
+      base.py                     Shared protocols / dataclasses
+      windows.py                  Win32 backend (winsound, keybd_event, …)
+      linux.py                    Linux backend (wl-copy, ydotool, hyprctl, grim/slurp)
+      linux_ipc.py                Unix-socket trigger transport for Hyprland hotkeys
+      _focus_lock_win.py          Win32 SPI_SETFOREGROUNDLOCKTIMEOUT impl
     screen/
       controller.py               Screen capture state machine
       electron_annotator.py       Python/Electron bridge
@@ -354,6 +435,9 @@ glazewm.exe command wm-reload-config
 - If a screenshot image path contains spaces or non-ASCII characters, the Electron bridge should use a proper `file://` URL. This is handled in `electron/annotator/main.js`.
 - If video export fails, check that `imageio-ffmpeg` is installed from `requirements.txt`.
 - If the microphone hangs at startup, check `input_device` and Windows microphone permissions.
+- Linux: if `python main.py --trigger ...` reports "socket not found", the daemon (`python main.py`) is not running, or `XDG_RUNTIME_DIR` differs between the Hyprland session and the daemon's environment — set `WHISPER_TOOL_SOCKET` explicitly to pin the path.
+- Linux: if voice transcription works but text never auto-pastes, `ydotool` is missing or `ydotoold` isn't running. The text still lands on the clipboard — paste with `Ctrl+V` manually.
+- Linux/Wayland: if `mss` can't grab the screen (some compositors restrict X11 desktop reads), the controller transparently falls back to `grim`. Make sure `grim` and `slurp` are installed.
 
 ## License
 

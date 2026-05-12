@@ -28,41 +28,21 @@ Usage:
 
 import os
 
-# Add NVIDIA CUDA library paths (pip-installed) to DLL search path
-try:
-    import nvidia.cublas
-    import nvidia.cudnn
-    for pkg in (nvidia.cublas, nvidia.cudnn):
-        dll_dir = os.path.join(pkg.__path__[0], "bin")
-        if os.path.isdir(dll_dir):
-            os.add_dll_directory(dll_dir)
-            os.environ["PATH"] = dll_dir + os.pathsep + os.environ.get("PATH", "")
-except ImportError:
-    pass  # CUDA libs not installed, will use CPU
+from app import platform
+
+# Platform bootstrap: Windows wires up CUDA DLL paths and per-monitor
+# DPI awareness here; Linux is a no-op.
+platform.bootstrap()
 
 
 import argparse
-import platform
+import platform as py_platform
 import sys
 import threading
 import time
 import traceback
-import winsound
 from datetime import datetime
 from pathlib import Path
-
-# Per-monitor DPI awareness: Tk reports physical pixel coords that
-# match mss.grab() — required for correct region selection under
-# Windows display scaling.
-if sys.platform == "win32":
-    try:
-        import ctypes
-        ctypes.windll.shcore.SetProcessDpiAwareness(2)
-    except Exception:
-        try:
-            ctypes.windll.user32.SetProcessDPIAware()
-        except Exception:
-            pass
 
 from colorama import Fore, Style, init as colorama_init
 
@@ -70,12 +50,10 @@ from app.config import Config
 from app.recorder import AudioRecorder
 from app.transcriber import Transcriber
 from app.inserter import TextInserter
-from app.hotkey import HotkeyManager
 from app.activity_log import get_logger
 from app.screen import ScreenController
 from app import commands
 from app import focus_lock
-from app.notifier import CommandNotifier
 
 
 # ── UI helpers ──────────────────────────────────────────────────────────────
@@ -120,27 +98,12 @@ def print_banner(config: Config, device: str) -> None:
 
 
 # ── Voice beeps ─────────────────────────────────────────────────────────────
+# Beeps now live in :mod:`app.platform`; these short aliases keep the
+# call sites below tidy and let unit tests stub a single name.
 
-def voice_beep_start():
-    try:
-        winsound.Beep(800, 150)
-    except Exception:
-        pass
-
-
-def voice_beep_stop():
-    try:
-        winsound.Beep(400, 150)
-    except Exception:
-        pass
-
-
-def voice_beep_error():
-    try:
-        winsound.Beep(300, 100)
-        winsound.Beep(300, 100)
-    except Exception:
-        pass
+voice_beep_start = platform.voice_beep_start
+voice_beep_stop = platform.voice_beep_stop
+voice_beep_error = platform.voice_beep_error
 
 
 # ── Diagnostic hooks ────────────────────────────────────────────────────────
@@ -211,7 +174,7 @@ class App:
             allowed_languages=config.allowed_languages,
         )
         self.inserter = TextInserter(mode=config.insert_mode)
-        self.notifier = CommandNotifier()
+        self.notifier = platform.make_notifier()
 
         # Screen subsystem (optional)
         self.screen: ScreenController | None = None
@@ -222,8 +185,8 @@ class App:
                 notifier=self.notifier,
             )
 
-        # Unified hotkey manager
-        self.hotkey_mgr = HotkeyManager(log=self.log)
+        # Unified hotkey manager (Windows: polling, Linux: IPC socket)
+        self.hotkey_mgr = platform.make_hotkey_manager(log=self.log)
         self.hotkey_mgr.add_hold(
             config.hotkey,
             on_press=self._on_voice_press,
@@ -388,9 +351,10 @@ class App:
         colorama_init()
 
         self.log.info(
-            "BOOT         | python=%s platform=%s device=%s model=%s argv=%s",
-            platform.python_version(),
-            platform.platform(),
+            "BOOT         | python=%s platform=%s backend=%s device=%s model=%s argv=%s",
+            py_platform.python_version(),
+            py_platform.platform(),
+            platform.PLATFORM_NAME,
             self.device, self.config.model_size, sys.argv,
         )
 
@@ -790,7 +754,20 @@ def main() -> None:
         "--config", default="config.yaml",
         help="Path to configuration file (default: config.yaml)",
     )
+    parser.add_argument(
+        "--trigger", nargs="+", metavar=("NAME", "ACTION"),
+        help=(
+            "Linux only: send a hotkey trigger to the running daemon over "
+            "the IPC socket, then exit. ACTION is press|release|tap (default: "
+            "tap). The compositor (e.g. Hyprland) binds each key to this "
+            "subcommand — see README.md."
+        ),
+    )
     args = parser.parse_args()
+
+    if args.trigger is not None:
+        from app.platform.linux_ipc import trigger_cli
+        sys.exit(trigger_cli(args.trigger))
 
     config = Config.load(args.config)
     app = App(config)

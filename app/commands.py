@@ -16,7 +16,8 @@ executor, then wire them both into `dispatch`.
 """
 
 import re
-import subprocess
+
+from app import platform
 
 # Trailing words Whisper likes to tack on ("Task, kill Revit please.") —
 # stripped from the end of the target so "revit please" -> "revit".
@@ -183,45 +184,13 @@ def parse_command(text: str):
 
 
 def kill_process(target: str) -> tuple[int, list[str]]:
-    """Kill every process whose image-name contains `target` (case-insensitive).
+    """Kill every process whose name contains ``target`` (case-insensitive).
 
-    Returns `(count, names)`. `target` MUST already be sanitized.
+    Returns ``(count, names)``. ``target`` MUST already be sanitized.
+    The actual platform-specific kill runs through :func:`app.platform.kill_processes_matching`
+    (taskkill on Windows, pkill on Linux).
     """
-    ps_cmd = (
-        "Get-Process | "
-        f"Where-Object {{ $_.ProcessName -like '*{target}*' }} | "
-        r"ForEach-Object { '{0}|{1}' -f $_.Id, $_.ProcessName }"
-    )
-    result = subprocess.run(
-        ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_cmd],
-        capture_output=True, text=True, timeout=10,
-    )
-    matches = []
-    seen = set()
-    for line in result.stdout.splitlines():
-        line = line.strip()
-        if not line or "|" not in line:
-            continue
-        pid_raw, name = line.split("|", 1)
-        try:
-            pid = int(pid_raw)
-        except ValueError:
-            continue
-        if pid in seen:
-            continue
-        seen.add(pid)
-        matches.append((pid, name.strip()))
-
-    names = []
-    for pid, name in matches:
-        kill = subprocess.run(
-            ["taskkill", "/F", "/T", "/PID", str(pid)],
-            capture_output=True, text=True, timeout=10,
-        )
-        output = f"{kill.stdout}\n{kill.stderr}"
-        if kill.returncode == 0 or "SUCCESS:" in output:
-            names.append(name)
-    return len(names), names
+    return platform.kill_processes_matching(target)
 
 
 def dispatch(text: str) -> dict:
