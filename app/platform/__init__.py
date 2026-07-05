@@ -58,6 +58,10 @@ focus_lock_restore_if_locked = _backend.focus_lock_restore_if_locked
 # Region selector + screen capture
 capture_primary_screen = _backend.capture_primary_screen
 select_region = _backend.select_region
+# One-shot Wayland-native region grab (slurp+grim). Only the Linux backend
+# provides it; ``None`` elsewhere so callers can fall back to the legacy
+# capture → select → crop path.
+grab_region = getattr(_backend, "grab_region", None)
 make_video_recorder = _backend.make_video_recorder
 make_border_indicator = _backend.make_border_indicator
 make_tk_root = _backend.make_tk_root
@@ -88,6 +92,7 @@ __all__ = [
     "focus_lock_restore_if_locked",
     "capture_primary_screen",
     "select_region",
+    "grab_region",
     "make_video_recorder",
     "make_border_indicator",
     "make_tk_root",

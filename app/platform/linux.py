@@ -179,35 +179,75 @@ def clipboard_paste_text() -> str:
 
 # ── Paste keystroke into active window ─────────────────────────────────────
 
-def send_paste_keystroke() -> None:
-    """Send Shift+Insert to the focused window via ``ydotool``.
+# Window classes whose paste shortcut is Ctrl+Shift+V (terminals).
+# Everything else gets plain Ctrl+V. Add new terminals here as needed.
+_TERMINAL_WINDOW_CLASSES = frozenset({
+    "kitty",
+    "foot",
+    "ghostty", "com.mitchellh.ghostty",
+    "Alacritty", "alacritty",
+    "wezterm", "org.wezfurlong.wezterm",
+    "gnome-terminal", "org.gnome.Terminal",
+    "konsole", "org.kde.konsole",
+    "xterm", "URxvt", "urxvt",
+    "terminator", "tilix", "st",
+    "io.elementary.terminal",
+})
 
-    ydotool needs a running ``ydotoold`` daemon and permission on
-    ``/dev/uinput`` — see the README. We try ``wtype`` (works on
-    XWayland and some compositors) as a fallback.
+
+def _focused_window_class() -> str:
+    """Best-effort lookup of the active window's class via Hyprland."""
+    if not _have("hyprctl"):
+        return ""
+    try:
+        import json
+        out = subprocess.run(
+            ["hyprctl", "activewindow", "-j"],
+            capture_output=True, text=True, timeout=1, check=False,
+        )
+        return (json.loads(out.stdout or "{}") or {}).get("class", "") or ""
+    except Exception:
+        return ""
+
+
+def send_paste_keystroke() -> None:
+    """Emit the paste shortcut for the currently focused window.
+
+    Terminals (kitty/foot/ghostty/…) consume plain Ctrl+V for app control,
+    not paste — they expect Ctrl+Shift+V. Detect the focused window class
+    via hyprctl and pick the right keystroke. Everything else gets Ctrl+V.
     """
-    if _have("ydotool"):
-        # 42 = LEFTSHIFT, 110 = INSERT in Linux input event codes.
+    cls = _focused_window_class()
+    paste_in_terminal = cls in _TERMINAL_WINDOW_CLASSES
+    if _have("wtype"):
         try:
+            if paste_in_terminal:
+                cmd = ["wtype", "-M", "ctrl", "-M", "shift",
+                       "-P", "v", "-p", "v",
+                       "-m", "shift", "-m", "ctrl"]
+            else:
+                cmd = ["wtype", "-M", "ctrl", "-P", "v", "-p", "v", "-m", "ctrl"]
+            subprocess.run(cmd, check=False, timeout=2)
+            return
+        except Exception as e:
+            _log.warning("wtype failed: %s", e)
+    if _have("ydotool"):
+        # 29 = LEFTCTRL, 42 = LEFTSHIFT, 47 = V in Linux input event codes.
+        try:
+            if paste_in_terminal:
+                keys = ["29:1", "42:1", "47:1", "47:0", "42:0", "29:0"]
+            else:
+                keys = ["29:1", "47:1", "47:0", "29:0"]
             subprocess.run(
-                ["ydotool", "key", "42:1", "110:1", "110:0", "42:0"],
+                ["ydotool", "key", *keys],
                 check=False, timeout=2,
                 env={**os.environ},
             )
             return
         except Exception as e:
             _log.warning("ydotool failed: %s", e)
-    if _have("wtype"):
-        try:
-            subprocess.run(
-                ["wtype", "-M", "shift", "-P", "Insert", "-m", "shift", "-p", "Insert"],
-                check=False, timeout=2,
-            )
-            return
-        except Exception as e:
-            _log.warning("wtype failed: %s", e)
     _log.warning(
-        "send_paste_keystroke: neither ydotool nor wtype is available; "
+        "send_paste_keystroke: neither wtype nor ydotool is available; "
         "text was copied to clipboard, paste manually with Ctrl+V."
     )
 
@@ -483,6 +523,44 @@ def select_region(root, frozen_image=None, monitor=None):
     return _select_region_slurp()
 
 
+def grab_region():
+    """Wayland-native region capture: ``slurp`` picks, ``grim`` captures.
+
+    Returns an RGB ndarray of *exactly* the selected region (real pixels,
+    correct per-monitor scale), or ``None`` if the user cancelled.
+
+    This is the right path on Wayland/Hyprland, where the mss frozen-snapshot
+    approach breaks two ways: mss reads through XWayland and hands back an
+    all-black framebuffer, and slurp's logical multi-monitor coordinates don't
+    line up with mss's per-monitor pixel space (so cropping a HiDPI or
+    secondary-monitor selection yields an empty region). slurp emits geometry
+    in grim's own ``x,y wxh`` format, so grim grabs precisely that area.
+    """
+    if not (_have("slurp") and _have("grim")):
+        return None
+    sel = subprocess.run(
+        ["slurp", "-f", "%x,%y %wx%h"],
+        capture_output=True, text=True, check=False, timeout=120,
+    )
+    if sel.returncode != 0:
+        return None  # cancelled (Esc / right-click)
+    geom = sel.stdout.strip()
+    if not geom:
+        return None
+    shot = subprocess.run(
+        ["grim", "-g", geom, "-"],
+        capture_output=True, check=False, timeout=10,
+    )
+    if shot.returncode != 0 or not shot.stdout:
+        err = shot.stderr.decode("utf-8", "replace").strip()
+        raise RuntimeError(f"grim failed for region {geom!r}: {err}")
+    import io
+    import numpy as np
+    from PIL import Image
+    img = Image.open(io.BytesIO(shot.stdout)).convert("RGB")
+    return np.array(img)
+
+
 def make_video_recorder(region, fps: int):
     """Video recorder. Reuses the cross-platform mss-based recorder."""
     from app.screen.video import VideoRecorder
@@ -553,8 +631,10 @@ class _NotifySendNotifier:
             body_lines.append(detail)
         body_lines.append(message)
         body = "\n".join(body_lines)
-        urgency = "normal" if ok else "critical"
-        ttl = ttl_ms if ttl_ms else 4200
+        # Always normal urgency: most Wayland notification daemons (swaync,
+        # mako, dunst) make `critical` notifications persistent, ignoring -t.
+        urgency = "normal"
+        ttl = ttl_ms if ttl_ms else 2000
         try:
             subprocess.run(
                 [

@@ -306,7 +306,10 @@ export default function App() {
       const textSelectionLength = isTextField && activeElement.selectionStart != null
         ? Math.abs((activeElement.selectionEnd || 0) - (activeElement.selectionStart || 0))
         : 0;
-      if (shortcut && (key === "z" || key === "y")) {
+      if (shortcut && key === "s") {
+        e.preventDefault();
+        save({ copyImageToClipboard: e.shiftKey });
+      } else if (shortcut && (key === "z" || key === "y")) {
         if (isTextField) return;
         e.preventDefault();
         if (key === "z") undo(); else redo();
@@ -724,44 +727,75 @@ export default function App() {
     <div className="shell">
       <main className="workspace">
         <header className="topbar">
-          <div className="brandCompact">
-            <div className="brandMark"><StickyNote size={18} /></div>
-            <div>
-              <div className="brandTitle">Annotator</div>
-              <div className="brandSub">Tool dot opens the wheel</div>
-            </div>
-          </div>
-          <div className="noteDock" aria-label="Notes">
-            {state.notes.map((note) => (
+          <div className="topbarMain">
+            <div className="topActions" aria-label="Actions">
               <button
-                key={note.id}
-                className={`noteIcon ${note.id === state.activeNoteId ? "active" : ""}`}
-                title={note.name || `Note ${note.id}`}
-                onClick={() => selectNote(note.id)}
+                className="actionButton actionSave"
+                onClick={() => save()}
+                title="Save · Ctrl+S"
+                aria-label="Save"
               >
-                {note.id}
+                <Save size={17} />
               </button>
-            ))}
-            <button className="noteAdd" onClick={nextNote} title="New note"><Plus size={16} /></button>
-          </div>
-          <div className="noteMeta">
-            {renamingNote ? (
-              <input
-                className="noteNameInput"
-                autoFocus
-                value={activeNote?.name || `Note ${activeNote?.id || 1}`}
-                onChange={(e) => updateActiveNoteName(e.target.value)}
-                onBlur={() => setRenamingNote(false)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") setRenamingNote(false);
-                  if (e.key === "Escape") setRenamingNote(false);
-                }}
-              />
-            ) : (
-              <button className="noteNameButton" onClick={() => setRenamingNote(true)}>
-                {activeNote?.name || `Note ${activeNote?.id || 1}`}
+              <button
+                className="actionButton actionClipboard"
+                onClick={() => save({ copyImageToClipboard: true })}
+                title="Save to clipboard · Ctrl+Shift+S"
+                aria-label="Save to clipboard"
+              >
+                <Clipboard size={17} />
               </button>
-            )}
+              <button
+                className="actionButton actionCancel"
+                onClick={() => window.annotatorApi.cancel()}
+                title="Cancel · Esc"
+                aria-label="Cancel"
+              >
+                <X size={17} />
+              </button>
+            </div>
+            <div className="topbarLead">
+              <div className="noteDock" aria-label="Notes">
+                {state.notes.map((note) => (
+                  <button
+                    key={note.id}
+                    className={`noteIcon ${note.id === state.activeNoteId ? "active" : ""}`}
+                    title={note.name || `Note ${note.id}`}
+                    onClick={() => selectNote(note.id)}
+                  >
+                    {note.id}
+                  </button>
+                ))}
+                <button className="noteAdd" onClick={nextNote} title="New note"><Plus size={16} /></button>
+              </div>
+              <div className="noteMeta">
+                {renamingNote ? (
+                  <input
+                    className="noteNameInput"
+                    autoFocus
+                    value={activeNote?.name || `Note ${activeNote?.id || 1}`}
+                    onChange={(e) => updateActiveNoteName(e.target.value)}
+                    onBlur={() => setRenamingNote(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") setRenamingNote(false);
+                      if (e.key === "Escape") setRenamingNote(false);
+                    }}
+                  />
+                ) : (
+                  <button className="noteNameButton" onClick={() => setRenamingNote(true)}>
+                    {activeNote?.name || `Note ${activeNote?.id || 1}`}
+                  </button>
+                )}
+              </div>
+              <button
+                className="toolPill"
+                onClick={toggleWheel}
+                title="Open tool wheel · Space"
+              >
+                {toolIcon(tool)}
+                {TOOL_LABELS[tool]}
+              </button>
+            </div>
           </div>
           <textarea
             className="noteText"
@@ -769,21 +803,6 @@ export default function App() {
             placeholder="Note text for the model..."
             onChange={(e) => updateActiveNoteText(e.target.value)}
           />
-          <div className="topActions">
-            <button
-              className="toolPill"
-              onClick={toggleWheel}
-              title="Open tool wheel"
-            >
-              {toolIcon(tool)}
-              {TOOL_LABELS[tool]}
-            </button>
-            <button className="ghostButton" onClick={() => window.annotatorApi.cancel()}><X size={16} /> Cancel</button>
-            <button className="clipboardButton" onClick={() => save({ copyImageToClipboard: true })}>
-              <Clipboard size={16} /> Save to Clipboard
-            </button>
-            <button className="saveButton" onClick={() => save()}><Save size={16} /> Save</button>
-          </div>
         </header>
 
         <div

@@ -268,29 +268,57 @@ class ScreenController:
             "SHOT_START   | mode=%s, capturing frozen snapshot for region select",
             mode,
         )
-        try:
-            frozen, mon = platform.capture_primary_screen()
-        except Exception as e:
-            self.log.error("SHOT_ERROR   | capture failed: %s", e)
-            self._notify(
-                title="Screenshot Failed",
-                message=f"Could not capture the screen: {e}",
-                ok=False,
-                subject_label="Action",
-                subject=mode,
-            )
-            return
-        region = platform.select_region(self._root, frozen_image=frozen, monitor=mon)
-        if region is None:
-            self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
-            return
-        x, y, w, h = region
-        lx = max(0, x - mon["left"])
-        ly = max(0, y - mon["top"])
-        rx = min(frozen.shape[1], lx + w)
-        ry = min(frozen.shape[0], ly + h)
-        cropped = frozen[ly:ry, lx:rx]
-        if cropped.size == 0:
+        native_grab = getattr(platform, "grab_region", None)
+        if self._root is None and native_grab is not None:
+            # Wayland-native path: no usable Tk overlay, so let slurp pick the
+            # region and grim capture exactly those pixels. Avoids the mss
+            # frozen snapshot, which on Wayland returns black and whose pixel
+            # space doesn't match slurp's logical multi-monitor coordinates
+            # (the "empty region after crop" failure on HiDPI/secondary mons).
+            try:
+                cropped = native_grab()
+            except Exception as e:
+                self.log.error("SHOT_ERROR   | capture failed: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not capture the screen: {e}",
+                    ok=False,
+                    subject_label="Action",
+                    subject=mode,
+                )
+                return
+            if cropped is None:
+                self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
+                return
+            # grab_region() returns only the pixels; synthesize a region tuple
+            # (x, y, w, h) from the crop so the shared SHOT_SAVED log and any
+            # region-based reporting below work on the Wayland-native path too.
+            region = (0, 0, cropped.shape[1], cropped.shape[0])
+        else:
+            try:
+                frozen, mon = platform.capture_primary_screen()
+            except Exception as e:
+                self.log.error("SHOT_ERROR   | capture failed: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not capture the screen: {e}",
+                    ok=False,
+                    subject_label="Action",
+                    subject=mode,
+                )
+                return
+            region = platform.select_region(self._root, frozen_image=frozen, monitor=mon)
+            if region is None:
+                self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
+                return
+            x, y, w, h = region
+            lx = max(0, x - mon["left"])
+            ly = max(0, y - mon["top"])
+            rx = min(frozen.shape[1], lx + w)
+            ry = min(frozen.shape[0], ly + h)
+            cropped = frozen[ly:ry, lx:rx]
+
+        if cropped is None or cropped.size == 0:
             self.log.error("SHOT_ERROR   | empty region after crop")
             self._notify(
                 title="Screenshot Failed",
@@ -305,7 +333,7 @@ class ScreenController:
             self._state = "annotating_shot"
             self.log.info(
                 "SHOT_ANNOTATE| region=%dx%d, awaiting strokes (F18 save, Esc cancel)",
-                region[2], region[3],
+                cropped.shape[1], cropped.shape[0],
             )
             annotation_result = annotate_image(
                 self._root, cropped, self._events,

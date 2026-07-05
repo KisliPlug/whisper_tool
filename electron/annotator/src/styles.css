@@ -105,9 +105,6 @@ button {
 }
 
 .wideButton,
-.ghostButton,
-.clipboardButton,
-.saveButton,
 .noteAdd,
 .iconButton,
 .zoomReadout,
@@ -121,9 +118,6 @@ button {
 }
 
 .wideButton:hover,
-.ghostButton:hover,
-.clipboardButton:hover,
-.saveButton:hover,
 .noteAdd:hover,
 .iconButton:hover,
 .zoomReadout:hover,
@@ -222,24 +216,34 @@ input[type="range"] {
 }
 
 .topbar {
-  display: grid;
-  grid-template-columns: minmax(170px, auto) minmax(116px, auto) minmax(110px, 180px) minmax(220px, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  align-items: center;
   padding: 10px 12px;
   background: rgba(255, 253, 248, 0.96);
   border-bottom: 1px solid #d8d1c5;
 }
 
-.brandCompact {
+.topbarMain {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   align-items: center;
   min-width: 0;
 }
 
+.topbarLead {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .noteDock {
   display: flex;
+  flex: 0 1 auto;
   gap: 6px;
   align-items: center;
   max-width: 300px;
@@ -269,7 +273,8 @@ input[type="range"] {
 }
 
 .noteMeta {
-  min-width: 0;
+  flex: 0 1 180px;
+  min-width: 96px;
 }
 
 .noteNameButton,
@@ -314,54 +319,86 @@ input[type="range"] {
 
 .topActions {
   display: flex;
-  gap: 8px;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  padding-right: 4px;
+  border-right: 1px solid #e0d8cb;
+  margin-right: 2px;
 }
 
-.ghostButton,
-.clipboardButton,
-.saveButton,
+.actionButton {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #d9d0c2;
+  color: #2c251c;
+  background: #fffaf1;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.05s;
+}
+
+.actionButton:hover {
+  border-color: #b8aa98;
+  background: #fff4df;
+}
+
+.actionButton:active {
+  transform: translateY(1px);
+}
+
+.actionSave {
+  color: #fffdf8;
+  background: #2f7d54;
+  border-color: #2b6f4b;
+}
+
+.actionSave:hover {
+  color: #fffdf8;
+  background: #286b48;
+  border-color: #245f41;
+}
+
+.actionClipboard {
+  color: #163f57;
+  background: #e5f2f8;
+  border-color: #8bb6c8;
+}
+
+.actionClipboard:hover {
+  color: #12384d;
+  background: #d8ebf4;
+  border-color: #6fa5bd;
+}
+
+.actionCancel {
+  color: #7a3b3b;
+  background: #fbeeee;
+  border-color: #d9b3b3;
+}
+
+.actionCancel:hover {
+  color: #6a2f2f;
+  background: #f6e2e2;
+  border-color: #cc9d9d;
+}
+
 .toolPill {
   display: flex;
+  flex: 0 0 auto;
   gap: 7px;
   align-items: center;
   min-height: 36px;
   padding: 8px 11px;
-}
-
-.toolPill {
   color: #143f40;
   font-weight: 750;
   background: #dff1ee;
   border: 1px solid #79aaa7;
   border-radius: 7px;
   cursor: pointer;
-}
-
-.clipboardButton {
-  color: #163f57;
-  font-weight: 700;
-  background: #e5f2f8;
-  border: 1px solid #8bb6c8;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.clipboardButton:hover {
-  color: #12384d;
-  background: #d8ebf4;
-  border-color: #6fa5bd;
-}
-
-.saveButton {
-  color: #fffdf8;
-  background: #2f7d54;
-  border-color: #2b6f4b;
-}
-
-.saveButton:hover {
-  color: #fffdf8;
-  background: #286b48;
-  border-color: #245f41;
 }
 
 .stageScroller {
@@ -989,12 +1026,7 @@ input[type="range"] {
   border-radius: 99px;
 }
 
-@media (max-width: 900px) {
-  .topbar {
-    grid-template-columns: minmax(92px, auto) 1fr auto;
-  }
-
-  .brandCompact,
+@media (max-width: 720px) {
   .noteMeta {
     display: none;
   }

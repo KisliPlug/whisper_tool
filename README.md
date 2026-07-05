@@ -105,21 +105,28 @@ clipboard, but auto-paste into the focused window is disabled.
 # Windows
 python main.py
 
-# Linux (daemon mode — keep this running; hotkeys come in over the IPC socket)
-python main.py
+# Linux foreground mode (Ctrl+C stops it)
+./run.sh
+
+# Linux background mode (detached, logs to run.log)
+./run.sh --bg
+./run.sh status
+./run.sh stop
+./run.sh restart --bg
 ```
 
 With a custom config:
 
 ```bash
 python main.py --config my_config.yaml
+./run.sh --config my_config.yaml --bg
 ```
 
 ### Linux hotkeys via Hyprland
 
 Global key polling like Windows does isn't available on Wayland. Bind
 the same keys in `~/.config/hypr/hyprland.conf` to trigger the daemon
-over its Unix socket:
+over its Unix socket. Start the daemon first with `./run.sh --bg`:
 
 ```ini
 # Hold-to-talk voice input (F21)
@@ -169,13 +176,38 @@ Important config keys:
 hotkey: "f21"
 language: "auto"
 allowed_languages: ["ru", "en"]
-model_size: "medium"
+model_size: "small"
 device: "auto"
-compute_type: "float16"
+compute_type: "int8"
+beam_size: 1
 insert_mode: "clipboard"
 ```
 
 Supported model sizes include `tiny`, `base`, `small`, `medium`, and `large-v3`.
+
+### Speed vs quality
+
+The three inference knobs — `model_size`, `compute_type`, `beam_size` — set
+the trade-off. Pick a preset as a starting point, then tune.
+
+| Preset                 | model_size | compute_type | beam_size | Notes                                  |
+|------------------------|------------|--------------|-----------|----------------------------------------|
+| CPU laptop (fast)      | `small`    | `int8`       | `1`       | Default. ~10× faster than medium/CUDA. |
+| CPU laptop (quality)   | `small`    | `int8`       | `5`       | Slightly better on noisy audio.        |
+| CPU + medium           | `medium`   | `int8`       | `1`       | If `small` drops Russian words.        |
+| NVIDIA GPU (fast)      | `medium`   | `float16`    | `5`       | Recommended desktop default.           |
+| NVIDIA GPU (best)      | `large-v3` | `float16`    | `5`       | Only viable with CUDA.                 |
+
+Notes:
+
+- `tiny` / `base` are unusable for Russian — skip them.
+- `float16` on CPU silently falls back to `float32` in `ctranslate2`, which is
+  ~2× slower than `int8` for the same quality. Always set `int8` on CPU.
+- `beam_size: 1` is greedy decode — ~3-4× faster than `beam_size: 5` with
+  ~95% of the quality on clean microphone input.
+- Models are auto-downloaded on first use and cached in
+  `~/.cache/huggingface/hub`. Switching `model_size` only re-downloads the
+  first time you use a new size.
 
 ## Voice Commands
 
@@ -449,7 +481,7 @@ glazewm.exe command wm-reload-config
 - If a screenshot image path contains spaces or non-ASCII characters, the Electron bridge should use a proper `file://` URL. This is handled in `electron/annotator/main.js`.
 - If video export fails, check that `imageio-ffmpeg` is installed from `requirements.txt`.
 - If the microphone hangs at startup, check `input_device` and Windows microphone permissions.
-- Linux: if `python main.py --trigger ...` reports "socket not found", the daemon (`python main.py`) is not running, or `XDG_RUNTIME_DIR` differs between the Hyprland session and the daemon's environment — set `WHISPER_TOOL_SOCKET` explicitly to pin the path.
+- Linux: if `python main.py --trigger ...` reports "socket not found", check `./run.sh status`. The daemon may not be running, or `XDG_RUNTIME_DIR` differs between the Hyprland session and the daemon's environment — set `WHISPER_TOOL_SOCKET` explicitly to pin the path.
 - Linux: if voice transcription works but text never auto-pastes, `ydotool` is missing or `ydotoold` isn't running. The text still lands on the clipboard — paste with `Ctrl+V` manually.
 - Linux/Wayland: if `mss` can't grab the screen (some compositors restrict X11 desktop reads), the controller transparently falls back to `grim`. Make sure `grim` and `slurp` are installed.
 

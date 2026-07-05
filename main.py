@@ -27,6 +27,17 @@ Usage:
 """
 
 import os
+import sys
+
+# Trigger fast-path — Hyprland fires `python main.py --trigger NAME ACTION`
+# on every keypress, so this branch must avoid the heavy imports below
+# (faster-whisper alone adds ~400ms to startup). Cuts hotkey latency from
+# ~600ms to ~100ms, which also stops Hyprland from dropping release events
+# while a slow press-process is still booting.
+if "--trigger" in sys.argv:
+    from app.platform.linux_ipc import trigger_cli
+    _idx = sys.argv.index("--trigger")
+    sys.exit(trigger_cli(sys.argv[_idx + 1:]))
 
 from app import platform
 
@@ -37,7 +48,6 @@ platform.bootstrap()
 
 import argparse
 import platform as py_platform
-import sys
 import threading
 import time
 import traceback

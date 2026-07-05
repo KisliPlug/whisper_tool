@@ -145,7 +145,10 @@ cat <<'EOF'
 
   3) Run the daemon:
 
-       source venv/bin/activate
-       python main.py
+       ./run.sh --bg
+       ./run.sh status
+
+     Use ./run.sh stop to stop it, or ./run.sh restart --bg after config
+     changes.
 
 EOF
