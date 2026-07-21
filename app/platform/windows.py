@@ -81,6 +81,16 @@ def clipboard_paste_text() -> str:
     return pyperclip.paste()
 
 
+def clipboard_copy_image(path) -> None:
+    """No-op: the Electron annotator already owns the image clipboard here.
+
+    Unlike Wayland/X11, the Win32 clipboard copies the image data into the
+    OS at ``clipboard.writeImage`` time, so it survives the annotator exiting.
+    Kept for API parity with the Linux backend, which must re-publish the PNG.
+    """
+    return None
+
+
 # ── Paste keystroke into active window ─────────────────────────────────────
 
 def send_paste_keystroke() -> None:

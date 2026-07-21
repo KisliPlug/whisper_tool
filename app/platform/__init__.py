@@ -39,6 +39,7 @@ sound_shutter = _backend.sound_shutter
 # Clipboard
 clipboard_copy = _backend.clipboard_copy
 clipboard_paste_text = _backend.clipboard_paste_text
+clipboard_copy_image = _backend.clipboard_copy_image
 
 # Paste-into-active-window
 send_paste_keystroke = _backend.send_paste_keystroke
@@ -83,6 +84,7 @@ __all__ = [
     "sound_shutter",
     "clipboard_copy",
     "clipboard_paste_text",
+    "clipboard_copy_image",
     "send_paste_keystroke",
     "kill_processes_matching",
     "make_hotkey_manager",

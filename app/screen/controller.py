@@ -44,6 +44,9 @@ class ScreenController:
         self._recorder = None
         self._border: Any | None = None
         self._rec_region = None
+        # Edit-screenshot annotators run on their own daemon threads so
+        # several can be open at once; kept only for liveness/logging.
+        self._annotators: list[threading.Thread] = []
 
     # ── Public API ────────────────────────────────────────────────────
     def start(self):
@@ -66,8 +69,8 @@ class ScreenController:
         self._events.put("shot_plain")
 
     def post_screenshot_edit(self):
-        # The editor flow uses this same method for the *second* press too
-        # (to commit). The annotator picks it up from the shared queue.
+        # Each press starts a *new* annotator window (they run concurrently
+        # and each saves itself from its own UI). No longer a commit toggle.
         self.log.info("KEY          | screenshot-edit hotkey pressed")
         self._events.put("shot_edit")
 
@@ -248,10 +251,12 @@ class ScreenController:
     def _handle_screenshot(self, edit: bool):
         """Plain (edit=False) or annotated (edit=True) screenshot flow.
 
-        Both start with the same frozen-snapshot region selection.
-        Plain saves the cropped PNG immediately; edit hands the crop
-        to the annotator, which commits on a second "shot_edit" event
-        (the user tapping the edit hotkey again).
+        Both start with the same region selection. Plain saves the cropped
+        PNG immediately. Edit hands the crop to an annotator that runs on
+        its own background thread and commits itself from its own UI (Save
+        button / Ctrl+S, Ctrl+Shift+S for clipboard). Because the worker
+        returns to idle as soon as the region is captured, a second
+        SUPER+C opens another annotator alongside the first.
         """
         if self._state != "idle":
             self.log.info("SHOT_IGNORED | video recording in progress")
@@ -330,35 +335,84 @@ class ScreenController:
             return
 
         if edit:
-            self._state = "annotating_shot"
             self.log.info(
-                "SHOT_ANNOTATE| region=%dx%d, awaiting strokes (F18 save, Esc cancel)",
+                "SHOT_ANNOTATE| region=%dx%d, opening annotator "
+                "(save: Save button / Ctrl+S · clipboard: Ctrl+Shift+S · Cancel to abort)",
                 cropped.shape[1], cropped.shape[0],
             )
-            annotation_result = annotate_image(
-                self._root, cropped, self._events,
-                commit_event="shot_edit",
+            # Run the annotator + its final save on a background thread so
+            # the worker returns to idle right away. Multiple annotators can
+            # then be open at once; each commits itself from its own UI.
+            t = threading.Thread(
+                target=self._annotate_and_persist,
+                args=(cropped, region),
+                daemon=True,
             )
-            self._state = "idle"
-            # Drop any hotkey events that piled up while the annotator
-            # was blocking the worker — otherwise a stray F17/F20 tap
-            # during annotation would fire the moment the window closes.
-            self._drain_events()
-            if annotation_result is None:
-                self.log.info("SHOT_CANCEL  | annotation aborted")
-                return
-            save_array = annotation_result["image"]
-            annotation_metadata = annotation_result["metadata"]
-            copied_image_to_clipboard = bool(annotation_result.get("clipboard_image"))
-            out_prefix = "screenshot_edited_"
-        else:
-            save_array = cropped
-            annotation_metadata = None
-            copied_image_to_clipboard = False
-            out_prefix = "screenshot_"
+            self._annotators = [a for a in self._annotators if a.is_alive()]
+            self._annotators.append(t)
+            t.start()
+            return
 
-        out_dir = self.output_dir / (out_prefix + datetime.now().strftime("%Y%m%d_%H%M%S"))
-        out_dir.mkdir(parents=True, exist_ok=True)
+        self._persist_screenshot(
+            save_array=cropped,
+            annotation_metadata=None,
+            copied_image_to_clipboard=False,
+            edit=False,
+            region=region,
+        )
+
+    def _annotate_and_persist(self, cropped, region):
+        """Run one annotator window to completion, then save its result.
+
+        Executed on a dedicated daemon thread (one per open annotator) so
+        several annotators can be open simultaneously. The annotator
+        commits itself from its own UI, so we no longer hand it the hotkey
+        queue — a second SUPER+C simply spawns another of these.
+        """
+        try:
+            annotation_result = annotate_image(None, cropped, None)
+        except Exception:
+            self.log.exception("SHOT_ERROR   | annotator failed")
+            self._notify(
+                title="Screenshot Failed",
+                message="The annotator could not be opened.",
+                ok=False,
+                subject_label="Action",
+                subject="edit",
+            )
+            return
+        if annotation_result is None:
+            self.log.info("SHOT_CANCEL  | annotation aborted")
+            return
+        self._persist_screenshot(
+            save_array=annotation_result["image"],
+            annotation_metadata=annotation_result["metadata"],
+            copied_image_to_clipboard=bool(annotation_result.get("clipboard_image")),
+            edit=True,
+            region=region,
+        )
+
+    def _persist_screenshot(self, save_array, annotation_metadata,
+                            copied_image_to_clipboard, edit, region):
+        """Write the PNG (+ annotations JSON), copy to clipboard, notify.
+
+        Runs inline for plain shots and on the annotator thread for edited
+        ones — so the output directory is created with an exclusive mkdir
+        and a numeric suffix on collision, keeping two annotators that save
+        within the same second from clobbering each other.
+        """
+        mode = "edit" if edit else "plain"
+        out_prefix = "screenshot_edited_" if edit else "screenshot_"
+        base_name = out_prefix + datetime.now().strftime("%Y%m%d_%H%M%S")
+        n = 1
+        while True:
+            name = base_name if n == 1 else f"{base_name}-{n}"
+            out_dir = self.output_dir / name
+            try:
+                out_dir.mkdir(parents=True, exist_ok=False)
+                break
+            except FileExistsError:
+                n += 1
         png_path = out_dir / "screenshot.png"
         metadata_path = out_dir / "annotations.json"
         try:
@@ -381,7 +435,15 @@ class ScreenController:
         clip_error = None
         clipboard_path = out_dir if edit else png_path
         if copied_image_to_clipboard:
-            clip_note = " (image copied to clipboard)"
+            # The annotator's own clipboard.writeImage doesn't persist past its
+            # exit on Wayland/X11, so re-publish the saved PNG from a resident
+            # clipboard holder (wl-copy/xclip). No-op on Windows.
+            try:
+                platform.clipboard_copy_image(str(png_path))
+                clip_note = " (image copied to clipboard)"
+            except Exception as e:
+                clip_error = str(e)
+                clip_note = f" (clipboard failed: {e})"
         else:
             try:
                 platform.clipboard_copy(str(clipboard_path))

@@ -301,43 +301,46 @@ export default function App() {
     const onKey = (e) => {
       const activeElement = document.activeElement;
       const isTextField = activeElement?.classList?.contains("inlineText") || ["INPUT", "TEXTAREA"].includes(activeElement?.tagName);
-      const key = e.key.toLowerCase();
+      // Match on the physical key (e.code), not the produced character, so
+      // shortcuts keep working on non-Latin layouts (RU ЙЦУКЕН etc.) where
+      // pressing the "S" key yields "ы". "KeyS" -> "s", "" for non-letters.
+      const physKey = e.code.startsWith("Key") ? e.code.slice(3).toLowerCase() : "";
       const shortcut = e.ctrlKey || e.metaKey;
       const textSelectionLength = isTextField && activeElement.selectionStart != null
         ? Math.abs((activeElement.selectionEnd || 0) - (activeElement.selectionStart || 0))
         : 0;
-      if (shortcut && key === "s") {
+      if (shortcut && physKey === "s") {
         e.preventDefault();
         save({ copyImageToClipboard: e.shiftKey });
-      } else if (shortcut && (key === "z" || key === "y")) {
+      } else if (shortcut && (physKey === "z" || physKey === "y")) {
         if (isTextField) return;
         e.preventDefault();
-        if (key === "z") undo(); else redo();
-      } else if (shortcut && key === "a") {
+        if (physKey === "z") undo(); else redo();
+      } else if (shortcut && physKey === "a") {
         if (isTextField) return;
         e.preventDefault();
-      } else if (shortcut && key === "c") {
+      } else if (shortcut && physKey === "c") {
         if (isTextField && textSelectionLength > 0) return;
         if (!selectedIds.length) return;
         e.preventDefault();
         copySelected();
-      } else if (shortcut && key === "x") {
+      } else if (shortcut && physKey === "x") {
         if (isTextField && textSelectionLength > 0) return;
         if (!selectedIds.length) return;
         e.preventDefault();
         cutSelected();
-      } else if (shortcut && key === "v") {
+      } else if (shortcut && physKey === "v") {
         if (isTextField) return;
         if (!clipboardItems.length) return;
         e.preventDefault();
         pasteClipboard();
-      } else if (shortcut && (e.key === "+" || e.key === "=")) {
+      } else if (shortcut && (e.code === "Equal" || e.key === "+" || e.key === "=")) {
         e.preventDefault();
         zoomBy(1.2);
-      } else if (shortcut && e.key === "-") {
+      } else if (shortcut && (e.code === "Minus" || e.key === "-")) {
         e.preventDefault();
         zoomBy(1 / 1.2);
-      } else if (shortcut && e.key === "0") {
+      } else if (shortcut && (e.code === "Digit0" || e.key === "0")) {
         e.preventDefault();
         setZoom(1);
       } else if (isTextField) {
@@ -348,12 +351,12 @@ export default function App() {
         setDraft(null);
         setSelectedIds([]);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (e.key === " ") {
+        if (e.key === " " || e.code === "Space") {
           e.preventDefault();
           toggleWheel();
           return;
         }
-        const nextTool = TOOL_BY_SHORTCUT[e.key.toLowerCase()] || TOOL_BY_CODE[e.code];
+        const nextTool = TOOL_BY_CODE[e.code] || TOOL_BY_SHORTCUT[e.key.toLowerCase()];
         if (nextTool) {
           e.preventDefault();
           setTool(nextTool);

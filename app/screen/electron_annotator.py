@@ -54,8 +54,16 @@ def _electron_available() -> bool:
     )
 
 
-def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
-    """Run the Electron annotator, falling back to the Tk annotator."""
+def annotate_image(root, image_np, event_queue=None, commit_event="shot_edit"):
+    """Run the Electron annotator, falling back to the Tk annotator.
+
+    The annotator commits itself from its own UI (Save button / Ctrl+S,
+    Ctrl+Shift+S for clipboard) and exits, so ``root`` and ``event_queue``
+    are optional. When an ``event_queue`` is supplied, a ``commit_event``
+    popped off it still forces a save (the legacy hotkey-commit path and
+    the Tk fallback rely on that); when it is ``None`` we simply wait for
+    the window to close.
+    """
     if not _electron_available():
         return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
@@ -90,19 +98,21 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
 
         try:
             while proc.poll() is None:
-                try:
-                    ev = event_queue.get_nowait()
-                except _queue.Empty:
-                    ev = None
-                if ev == commit_event:
-                    (session_dir / "commit").write_text("1", encoding="utf-8")
-                elif ev is not None:
-                    # Drop non-commit hotkeys while the annotator owns focus.
-                    pass
-                try:
-                    root.update()
-                except Exception:
-                    pass
+                if event_queue is not None:
+                    try:
+                        ev = event_queue.get_nowait()
+                    except _queue.Empty:
+                        ev = None
+                    if ev == commit_event:
+                        (session_dir / "commit").write_text("1", encoding="utf-8")
+                    elif ev is not None:
+                        # Drop non-commit hotkeys while the annotator owns focus.
+                        pass
+                if root is not None:
+                    try:
+                        root.update()
+                    except Exception:
+                        pass
                 time.sleep(0.05)
         finally:
             if proc.poll() is None:

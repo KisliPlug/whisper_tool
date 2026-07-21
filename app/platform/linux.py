@@ -151,6 +151,39 @@ def clipboard_copy(text: str) -> None:
         _log.warning("clipboard_copy: no backend (%s)", e)
 
 
+def clipboard_copy_image(path) -> None:
+    """Push the PNG at ``path`` onto the system clipboard as ``image/png``.
+
+    This exists because the Electron annotator's own ``clipboard.writeImage``
+    doesn't survive on Wayland/X11: the annotator calls ``app.exit(0)`` right
+    after writing the image, and a Wayland/X11 selection is served by its
+    *owning process* — once Electron dies, the clipboard image is gone. So we
+    re-publish the saved PNG from a tool that daemonizes and keeps serving it:
+    ``wl-copy`` forks a background copy holder, and ``xclip`` stays resident on
+    X11. Raises on total failure so the caller can surface a clipboard error.
+    """
+    data = Path(path).read_bytes()
+    if _is_wayland() and _have("wl-copy"):
+        subprocess.run(
+            ["wl-copy", "--type", "image/png"],
+            input=data,
+            check=True,
+            timeout=5,
+        )
+        return
+    if _have("xclip"):
+        subprocess.run(
+            ["xclip", "-selection", "clipboard", "-t", "image/png"],
+            input=data,
+            check=True,
+            timeout=5,
+        )
+        return
+    raise RuntimeError(
+        "no image-clipboard backend: install wl-copy (Wayland) or xclip (X11)"
+    )
+
+
 def clipboard_paste_text() -> str:
     if _is_wayland() and _have("wl-paste"):
         out = subprocess.run(
