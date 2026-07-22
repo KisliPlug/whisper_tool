@@ -12,6 +12,20 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Windows environment blocks can contain both Path and PATH. Windows PowerShell
+# 5.1 Start-Process rejects those case-duplicate keys while building a child
+# environment, so preserve the effective value under one canonical key.
+$pathKeys = @([System.Environment]::GetEnvironmentVariables().Keys | Where-Object { [string]$_ -ieq "Path" })
+if ($pathKeys.Count -gt 1) {
+  $pathValue = [System.Environment]::GetEnvironmentVariable("Path", "Process")
+  foreach ($pathKey in $pathKeys) {
+    [System.Environment]::SetEnvironmentVariable([string]$pathKey, $null, "Process")
+  }
+  if ($null -ne $pathValue) {
+    [System.Environment]::SetEnvironmentVariable("Path", $pathValue, "Process")
+  }
+}
+
 $script:Root = $PSScriptRoot
 if (-not $script:Root) { $script:Root = (Get-Location).Path }
 $script:MainPath = Join-Path $script:Root "main.py"
