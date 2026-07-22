@@ -9,10 +9,17 @@ thread" panics.
 
 import threading
 import time
-import tkinter as tk
 
 import numpy as np
 import mss
+
+try:
+    import tkinter as tk
+except Exception:
+    # ``BorderIndicator`` is the only consumer; on systems without tk it
+    # is replaced by a no-op via :func:`app.platform.make_border_indicator`,
+    # so the missing import is fine until someone instantiates the class.
+    tk = None  # type: ignore[assignment]
 
 
 class VideoRecorder:

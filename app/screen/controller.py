@@ -17,12 +17,20 @@ import queue
 import re
 import subprocess
 import threading
-import tkinter as tk
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
-import pyperclip
 from PIL import Image
+
+from app import platform
+from . import sounds
+from .exporter import export_all
+from .electron_annotator import (
+    annotate_image,
+    start_annotation_session,
+    wait_annotation_session,
+)
 
 
 _SLUG_RE = re.compile(r"[^\w\-]+", re.UNICODE)
@@ -69,15 +77,6 @@ def _set_clipboard_files(paths: list[Path]) -> tuple[bool, str | None]:
         return False, (proc.stderr or "powershell exited non-zero").strip()
     return True, None
 
-from . import sounds
-from .selector import capture_primary_screen, select_region
-from .video import VideoRecorder, BorderIndicator
-from .exporter import export_all
-from .electron_annotator import (
-    annotate_image,
-    start_annotation_session,
-    wait_annotation_session,
-)
 
 
 class ScreenController:
@@ -90,10 +89,12 @@ class ScreenController:
         self._events: queue.Queue = queue.Queue()
         self._worker = None
         self._running = False
-        self._root: tk.Tk | None = None
+        # Tk root is optional on Linux when tkinter isn't installed; the
+        # platform helpers tolerate ``None`` and fall back to slurp/grim.
+        self._root: Any | None = None
         self._state = "idle"  # or "recording_video"
         self._recorder = None
-        self._border: BorderIndicator | None = None
+        self._border: Any | None = None
         self._rec_region = None
         self._save_lock = threading.Lock()
         self._annotators_lock = threading.Lock()
@@ -121,13 +122,14 @@ class ScreenController:
         self._events.put("shot_plain")
 
     def post_screenshot_edit(self):
+        # Each press starts a *new* annotator window (they run concurrently
+        # and each saves itself from its own UI). No longer a commit toggle.
         self.log.info("KEY          | screenshot-edit hotkey pressed")
         self._events.put("shot_edit")
 
     # ── Worker loop ───────────────────────────────────────────────────
     def _run(self):
-        self._root = tk.Tk()
-        self._root.withdraw()
+        self._root = platform.make_tk_root()
         try:
             while self._running:
                 try:
@@ -209,14 +211,14 @@ class ScreenController:
     # ── Video ─────────────────────────────────────────────────────────
     def _handle_video(self):
         if self._state == "idle":
-            region = select_region(self._root)
+            region = platform.select_region(self._root)
             if region is None:
                 self.log.info("VIDEO_CANCEL | selection aborted")
                 return
             self._rec_region = region
-            self._recorder = VideoRecorder(region, fps=self.config.video_fps)
+            self._recorder = platform.make_video_recorder(region, fps=self.config.video_fps)
             self._recorder.start()
-            self._border = BorderIndicator(self._root, region)
+            self._border = platform.make_border_indicator(self._root, region)
             self._border.show()
             sounds.video_start()
             self._state = "recording_video"
@@ -258,7 +260,7 @@ class ScreenController:
         clip_error = None
         clip_note = ""
         try:
-            pyperclip.copy(str(out_dir))
+            platform.clipboard_copy(str(out_dir))
         except Exception as e:
             clip_error = str(e)
             clip_note = f" (clipboard failed: {e})"
@@ -302,10 +304,12 @@ class ScreenController:
     def _handle_screenshot(self, edit: bool):
         """Plain (edit=False) or annotated (edit=True) screenshot flow.
 
-        Both start with the same frozen-snapshot region selection.
-        Plain saves the cropped PNG immediately; edit hands the crop
-        to an Electron annotator window and returns immediately so more
-        screenshots can be started while that window remains open.
+        Both start with the same region selection. Plain saves the cropped
+        PNG immediately. Edit hands the crop to an annotator that runs on
+        its own background thread and commits itself from its own UI (Save
+        button / Ctrl+S, Ctrl+Shift+S for clipboard). Because the worker
+        returns to idle as soon as the region is captured, a second
+        SUPER+C opens another annotator alongside the first.
         """
         if self._state != "idle":
             self.log.info("SHOT_IGNORED | video recording in progress")
@@ -322,29 +326,57 @@ class ScreenController:
             "SHOT_START   | mode=%s, capturing frozen snapshot for region select",
             mode,
         )
-        try:
-            frozen, mon = capture_primary_screen()
-        except Exception as e:
-            self.log.error("SHOT_ERROR   | capture failed: %s", e)
-            self._notify(
-                title="Screenshot Failed",
-                message=f"Could not capture the screen: {e}",
-                ok=False,
-                subject_label="Action",
-                subject=mode,
-            )
-            return
-        region = select_region(self._root, frozen_image=frozen, monitor=mon)
-        if region is None:
-            self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
-            return
-        x, y, w, h = region
-        lx = max(0, x - mon["left"])
-        ly = max(0, y - mon["top"])
-        rx = min(frozen.shape[1], lx + w)
-        ry = min(frozen.shape[0], ly + h)
-        cropped = frozen[ly:ry, lx:rx]
-        if cropped.size == 0:
+        native_grab = getattr(platform, "grab_region", None)
+        if self._root is None and native_grab is not None:
+            # Wayland-native path: no usable Tk overlay, so let slurp pick the
+            # region and grim capture exactly those pixels. Avoids the mss
+            # frozen snapshot, which on Wayland returns black and whose pixel
+            # space doesn't match slurp's logical multi-monitor coordinates
+            # (the "empty region after crop" failure on HiDPI/secondary mons).
+            try:
+                cropped = native_grab()
+            except Exception as e:
+                self.log.error("SHOT_ERROR   | capture failed: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not capture the screen: {e}",
+                    ok=False,
+                    subject_label="Action",
+                    subject=mode,
+                )
+                return
+            if cropped is None:
+                self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
+                return
+            # grab_region() returns only the pixels; synthesize a region tuple
+            # (x, y, w, h) from the crop so the shared SHOT_SAVED log and any
+            # region-based reporting below work on the Wayland-native path too.
+            region = (0, 0, cropped.shape[1], cropped.shape[0])
+        else:
+            try:
+                frozen, mon = platform.capture_primary_screen()
+            except Exception as e:
+                self.log.error("SHOT_ERROR   | capture failed: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not capture the screen: {e}",
+                    ok=False,
+                    subject_label="Action",
+                    subject=mode,
+                )
+                return
+            region = platform.select_region(self._root, frozen_image=frozen, monitor=mon)
+            if region is None:
+                self.log.info("SHOT_CANCEL  | selection aborted (mode=%s)", mode)
+                return
+            x, y, w, h = region
+            lx = max(0, x - mon["left"])
+            ly = max(0, y - mon["top"])
+            rx = min(frozen.shape[1], lx + w)
+            ry = min(frozen.shape[0], ly + h)
+            cropped = frozen[ly:ry, lx:rx]
+
+        if cropped is None or cropped.size == 0:
             self.log.error("SHOT_ERROR   | empty region after crop")
             self._notify(
                 title="Screenshot Failed",
@@ -510,19 +542,30 @@ class ScreenController:
             clip_note = ""
             clip_error = None
             if copy_files_to_clipboard and saved_paths:
-                ok, err = _set_clipboard_files(saved_paths)
-                if ok:
-                    if len(saved_paths) == 1:
-                        clip_note = " (image file copied to clipboard)"
+                if platform.PLATFORM_NAME == "windows":
+                    ok, err = _set_clipboard_files(saved_paths)
+                    if ok:
+                        if len(saved_paths) == 1:
+                            clip_note = " (image file copied to clipboard)"
+                        else:
+                            clip_note = f" ({len(saved_paths)} image files copied to clipboard)"
                     else:
-                        clip_note = f" ({len(saved_paths)} image files copied to clipboard)"
+                        clip_error = err
+                        clip_note = f" (clipboard failed: {err})"
                 else:
-                    clip_error = err
-                    clip_note = f" (clipboard failed: {err})"
+                    try:
+                        platform.clipboard_copy_image(str(primary_path))
+                        if len(saved_paths) == 1:
+                            clip_note = " (image copied to clipboard)"
+                        else:
+                            clip_note = " (first image copied to clipboard)"
+                    except Exception as e:
+                        clip_error = str(e)
+                        clip_note = f" (clipboard failed: {e})"
             else:
                 target = out_dir if (edit and not png_only and out_dir is not None) else primary_path
                 try:
-                    pyperclip.copy(str(target))
+                    platform.clipboard_copy(str(target))
                 except Exception as e:
                     clip_error = str(e)
                     clip_note = f" (clipboard failed: {e})"
@@ -552,11 +595,19 @@ class ScreenController:
             )
         else:
             if copy_files_to_clipboard:
-                detail = (
-                    f"{len(saved_paths)} flattened PNG(s) saved and copied to clipboard."
-                    if len(saved_paths) > 1
-                    else "Flattened PNG saved and copied to clipboard."
-                )
+                if platform.PLATFORM_NAME == "windows":
+                    detail = (
+                        f"{len(saved_paths)} flattened PNG(s) saved and copied to clipboard."
+                        if len(saved_paths) > 1
+                        else "Flattened PNG saved and copied to clipboard."
+                    )
+                elif len(saved_paths) > 1:
+                    detail = (
+                        f"{len(saved_paths)} flattened PNG(s) saved. "
+                        "First image copied to clipboard."
+                    )
+                else:
+                    detail = "Flattened PNG saved and copied to clipboard."
             elif png_only:
                 detail = (
                     f"{len(saved_paths)} flattened PNG(s) saved. First file path copied to clipboard."
@@ -615,8 +666,17 @@ class ScreenController:
             if proc.poll() is None:
                 try:
                     proc.terminate()
+                    proc.wait(timeout=2.0)
+                except subprocess.TimeoutExpired:
+                    try:
+                        proc.kill()
+                        proc.wait(timeout=2.0)
+                    except Exception:
+                        pass
                 except Exception:
                     pass
+        with self._annotators_lock:
+            self._annotator_processes.clear()
 
     def _drain_events(self):
         while True:

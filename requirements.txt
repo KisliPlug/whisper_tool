@@ -1,9 +1,14 @@
 faster-whisper>=1.1.0
 sounddevice>=0.5.0
 numpy>=1.26.0
-pyperclip>=1.9.0
 PyYAML>=6.0
 colorama>=0.4.6
+
+# Clipboard helper. The Linux backend prefers wl-copy/xclip subprocesses
+# and only falls back to pyperclip if those are missing; on Windows the
+# Windows backend always uses pyperclip.
+pyperclip>=1.9.0; sys_platform == "win32"
+pyperclip>=1.9.0; sys_platform == "linux"
 
 # Screen capture
 mss>=9.0.1

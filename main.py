@@ -11,12 +11,12 @@ Screen capture (tap-to-toggle):
     Tap    F20 — select region, tap F20 again — GIF + MP4 + frame grid saved.
     Tap    F17 — plain screenshot: select region on a frozen snapshot,
                   PNG saved + path copied to clipboard immediately.
-    Tap    F18 — annotated screenshot: select region, then draw strokes
-                  in the annotator window; tap F18 again to save & close.
+    Tap    F18 — annotated screenshot: select region, draw strokes, then
+                  save from the annotator; multiple windows may stay open.
 
 OS actions (tap-to-toggle):
-    Tap    Ctrl+F17 — focus-steal lock: Windows stops apps (e.g. Revit)
-                       from yanking foreground away. Tap again to restore.
+    Tap    Ctrl+F17 — focus-steal lock: blocks platform-specific activation
+                       requests. Tap again to restore the prior policy.
 
 Every event is appended to <screen.output_dir>/activity.log so you can
 review your day at a glance.
@@ -27,46 +27,32 @@ Usage:
 """
 
 import os
+import sys
 
-# Add NVIDIA CUDA library paths (pip-installed) to DLL search path
-try:
-    import nvidia.cublas
-    import nvidia.cudnn
-    for pkg in (nvidia.cublas, nvidia.cudnn):
-        dll_dir = os.path.join(pkg.__path__[0], "bin")
-        if os.path.isdir(dll_dir):
-            os.add_dll_directory(dll_dir)
-            os.environ["PATH"] = dll_dir + os.pathsep + os.environ.get("PATH", "")
-except ImportError:
-    pass  # CUDA libs not installed, will use CPU
+# Trigger fast-path — Hyprland fires `python main.py --trigger NAME ACTION`
+# on every keypress, so this branch must avoid the heavy imports below
+# (faster-whisper alone adds ~400ms to startup). Cuts hotkey latency from
+# ~600ms to ~100ms, which also stops Hyprland from dropping release events
+# while a slow press-process is still booting.
+if "--trigger" in sys.argv:
+    from app.platform.linux_ipc import trigger_cli
+    _idx = sys.argv.index("--trigger")
+    sys.exit(trigger_cli(sys.argv[_idx + 1:]))
+
+from app import platform
+
+# Platform bootstrap: Windows wires up CUDA DLL paths and per-monitor
+# DPI awareness here; Linux is a no-op.
+platform.bootstrap()
 
 
 import argparse
-import io
-import math
-import platform
-import struct
-import sys
+import platform as py_platform
 import threading
 import time
 import traceback
-import wave
-import winsound
 from datetime import datetime
 from pathlib import Path
-
-# Per-monitor DPI awareness: Tk reports physical pixel coords that
-# match mss.grab() — required for correct region selection under
-# Windows display scaling.
-if sys.platform == "win32":
-    try:
-        import ctypes
-        ctypes.windll.shcore.SetProcessDpiAwareness(2)
-    except Exception:
-        try:
-            ctypes.windll.user32.SetProcessDPIAware()
-        except Exception:
-            pass
 
 from colorama import Fore, Style, init as colorama_init
 
@@ -79,13 +65,11 @@ from app.recorder import (
 )
 from app.transcriber import Transcriber
 from app.inserter import TextInserter
-from app.hotkey import HotkeyManager
 from app.activity_log import get_logger
 from app.screen import ScreenController
 from app import commands
 from app import focus_lock
 from app.endpoint_monitor import EndpointMonitor
-from app.notifier import CommandNotifier
 
 
 # ── UI helpers ──────────────────────────────────────────────────────────────
@@ -110,7 +94,7 @@ def print_banner(config: Config, device: str) -> None:
     print(f"    Language       : {Fore.YELLOW}{config.language}{Style.RESET_ALL}")
     if config.language == "auto" and config.allowed_languages:
         print(f"    Allowed langs  : {Fore.YELLOW}{', '.join(config.allowed_languages)}{Style.RESET_ALL}")
-    mic = config.input_device if config.input_device is not None else "Windows default"
+    mic = config.input_device if config.input_device is not None else "system default"
     print(f"    Microphone     : {Fore.YELLOW}{mic}{Style.RESET_ALL} (capture sr: {config.input_sample_rate})")
     print(f"    Device         : {Fore.YELLOW}{gpu_icon}{Style.RESET_ALL}")
     print(f"    Voice hotkey   : {Fore.GREEN}{config.hotkey.upper()}{Style.RESET_ALL} (hold to record)")
@@ -121,7 +105,7 @@ def print_banner(config: Config, device: str) -> None:
     if config.screen.enabled:
         print(f"    Video hotkey   : {Fore.GREEN}{config.screen.video_hotkey.upper()}{Style.RESET_ALL} (tap to toggle)")
         print(f"    Shot hotkey    : {Fore.GREEN}{config.screen.screenshot_hotkey.upper()}{Style.RESET_ALL} (tap — plain)")
-        print(f"    Shot+edit      : {Fore.GREEN}{config.screen.screenshot_edit_hotkey.upper()}{Style.RESET_ALL} (tap, draw, tap again)")
+        print(f"    Shot+edit      : {Fore.GREEN}{config.screen.screenshot_edit_hotkey.upper()}{Style.RESET_ALL} (tap, draw, save in annotator)")
         print(f"    Output dir     : {Fore.YELLOW}{Path(config.screen.output_dir).expanduser()}{Style.RESET_ALL}")
     else:
         print(f"    Screen capture : {Fore.YELLOW}disabled{Style.RESET_ALL}")
@@ -132,86 +116,17 @@ def print_banner(config: Config, device: str) -> None:
 
 
 # ── Voice beeps ─────────────────────────────────────────────────────────────
-
-def _build_tone_wav(
-    freqs: tuple[float, ...],
-    duration_ms: int,
-    amplitude: float = 0.32,
-    sample_rate: int = 22050,
-) -> bytes:
-    """Render a short multi-sine tone with attack/release envelope to a WAV blob.
-
-    Generated once at import time and played via PlaySound(SND_MEMORY|SND_ASYNC)
-    so feedback doesn't go through MessageBeep's system-event sounds.
-    """
-    n = int(sample_rate * duration_ms / 1000)
-    attack = max(1, int(sample_rate * 0.008))   # 8 ms fade-in
-    release = max(1, int(sample_rate * 0.060))  # 60 ms fade-out
-    norm = float(len(freqs)) or 1.0
-    samples = []
-    two_pi = 2.0 * math.pi
-    for i in range(n):
-        if i < attack:
-            env = i / attack
-        elif i > n - release:
-            env = max(0.0, (n - i) / release)
-        else:
-            env = 1.0
-        s = 0.0
-        for f in freqs:
-            s += math.sin(two_pi * f * i / sample_rate)
-        s = (s / norm) * env * amplitude
-        samples.append(int(max(-1.0, min(1.0, s)) * 32767))
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wav:
-        wav.setnchannels(1)
-        wav.setsampwidth(2)
-        wav.setframerate(sample_rate)
-        wav.writeframes(struct.pack("<" + "h" * len(samples), *samples))
-    return buf.getvalue()
-
-
-# Pre-rendered tones. Major-third chord rising → start, falling → stop,
-# low minor → error. Pleasant and clearly distinct from Windows sounds.
-_TONE_START = _build_tone_wav((880.0, 1108.73), duration_ms=110)  # A5 + C#6
-_TONE_STOP = _build_tone_wav((659.25, 523.25), duration_ms=110)   # E5 + C5
-_TONE_ERROR = _build_tone_wav((196.0, 233.08), duration_ms=220, amplitude=0.38)  # G3 + A#3
+# Beeps now live in :mod:`app.platform`; these short aliases keep the
+# call sites below tidy and let unit tests stub a single name.
 
 _SILENT_RMS = 1e-4
 _SILENT_PEAK = 1e-3
 _AUDIO_START_TIMEOUT_S = 3.0
 
 
-def _play_tone(blob: bytes) -> None:
-    try:
-        winsound.PlaySound(
-            blob,
-            winsound.SND_MEMORY | winsound.SND_ASYNC | winsound.SND_NODEFAULT,
-        )
-        return
-    except Exception:
-        pass
-    try:
-        winsound.PlaySound(blob, winsound.SND_MEMORY | winsound.SND_NODEFAULT)
-        return
-    except Exception:
-        pass
-    try:
-        winsound.Beep(800, 120)
-    except Exception:
-        pass
-
-
-def voice_beep_start():
-    _play_tone(_TONE_START)
-
-
-def voice_beep_stop():
-    _play_tone(_TONE_STOP)
-
-
-def voice_beep_error():
-    _play_tone(_TONE_ERROR)
+voice_beep_start = platform.voice_beep_start
+voice_beep_stop = platform.voice_beep_stop
+voice_beep_error = platform.voice_beep_error
 
 
 # ── Diagnostic hooks ────────────────────────────────────────────────────────
@@ -281,7 +196,7 @@ class App:
             paste_hotkey=config.paste_hotkey,
             log=self.log,
         )
-        self.notifier = CommandNotifier()
+        self.notifier = platform.make_notifier()
         self.endpoint_monitor = EndpointMonitor(
             config.endpoint_monitor_path,
             notifier=self.notifier,
@@ -305,8 +220,8 @@ class App:
                 notifier=self.notifier,
             )
 
-        # Unified hotkey manager
-        self.hotkey_mgr = HotkeyManager(log=self.log)
+        # Unified hotkey manager (Windows: polling, Linux: IPC socket)
+        self.hotkey_mgr = platform.make_hotkey_manager(log=self.log)
         self.hotkey_mgr.add_hold(
             config.hotkey,
             on_press=self._on_voice_press,
@@ -364,6 +279,16 @@ class App:
             detail=detail,
         )
 
+    def _show_recording(self, mode: str) -> None:
+        show = getattr(self.notifier, "show_recording", None)
+        if show is not None:
+            show(mode, lambda: self.audio_recorder.current_level)
+
+    def _hide_recording(self) -> None:
+        hide = getattr(self.notifier, "hide_recording", None)
+        if hide is not None:
+            hide()
+
     def _create_audio_recorder(self) -> AudioRecorder:
         return AudioRecorder(
             sample_rate=self.config.sample_rate,
@@ -396,7 +321,7 @@ class App:
                 if self._recording_mode == mode:
                     self._recording = False
                     self._recording_mode = None
-                self.notifier.hide_recording()
+                self._hide_recording()
                 if self.audio_recorder is recorder:
                     self.audio_recorder = self._create_audio_recorder()
             self.log.warning(
@@ -424,7 +349,7 @@ class App:
                 if self._recording_mode == mode:
                     self._recording = False
                     self._recording_mode = None
-                self.notifier.hide_recording()
+                self._hide_recording()
             self.log.error(
                 "AUDIO_ERROR  | %s start failed: %s",
                 mode,
@@ -450,9 +375,7 @@ class App:
                 and self._recording_mode == mode
             )
             if still_active:
-                self.notifier.show_recording(
-                    mode, lambda: self.audio_recorder.current_level,
-                )
+                self._show_recording(mode)
 
         if not still_active:
             try:
@@ -600,9 +523,10 @@ class App:
         colorama_init()
 
         self.log.info(
-            "BOOT         | python=%s platform=%s device=%s model=%s argv=%s",
-            platform.python_version(),
-            platform.platform(),
+            "BOOT         | python=%s platform=%s backend=%s device=%s model=%s argv=%s",
+            py_platform.python_version(),
+            py_platform.platform(),
+            platform.PLATFORM_NAME,
             self.device, self.config.model_size, sys.argv,
         )
 
@@ -727,7 +651,7 @@ class App:
             self._recording_mode = None
             # Hide inside the lock — see _on_voice_press for why the
             # notifier message must be ordered with the state transition.
-            self.notifier.hide_recording()
+            self._hide_recording()
 
         if self.config.sound_feedback:
             voice_beep_stop()
@@ -808,7 +732,7 @@ class App:
             self._recording = False
             self._recording_mode = None
             # Hide inside the lock — see _on_voice_press for the rationale.
-            self.notifier.hide_recording()
+            self._hide_recording()
 
         if self.config.sound_feedback:
             voice_beep_stop()
@@ -1099,7 +1023,20 @@ def main() -> None:
         action="store_true",
         help="List available microphone input devices and exit.",
     )
+    parser.add_argument(
+        "--trigger", nargs="+", metavar=("NAME", "ACTION"),
+        help=(
+            "Linux only: send a hotkey trigger to the running daemon over "
+            "the IPC socket, then exit. ACTION is press|release|tap (default: "
+            "tap). The compositor (e.g. Hyprland) binds each key to this "
+            "subcommand — see README.md."
+        ),
+    )
     args = parser.parse_args()
+
+    if args.trigger is not None:
+        from app.platform.linux_ipc import trigger_cli
+        sys.exit(trigger_cli(args.trigger))
 
     config = Config.load(args.config)
     if args.list_input_devices:

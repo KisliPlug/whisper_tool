@@ -12,9 +12,9 @@ import {
   Save,
   Settings,
   Square,
-  StickyNote,
   Triangle,
-  Type
+  Type,
+  X
 } from "lucide-react";
 import "./styles.css";
 
@@ -307,40 +307,46 @@ export default function App() {
     const onKey = (e) => {
       const activeElement = document.activeElement;
       const isTextField = activeElement?.classList?.contains("inlineText") || ["INPUT", "TEXTAREA"].includes(activeElement?.tagName);
-      const key = e.key.toLowerCase();
+      // Match on the physical key (e.code), not the produced character, so
+      // shortcuts keep working on non-Latin layouts (RU ЙЦУКЕН etc.) where
+      // pressing the "S" key yields "ы". "KeyS" -> "s", "" for non-letters.
+      const physKey = e.code.startsWith("Key") ? e.code.slice(3).toLowerCase() : "";
       const shortcut = e.ctrlKey || e.metaKey;
       const textSelectionLength = isTextField && activeElement.selectionStart != null
         ? Math.abs((activeElement.selectionEnd || 0) - (activeElement.selectionStart || 0))
         : 0;
-      if (shortcut && (key === "z" || key === "y")) {
+      if (shortcut && physKey === "s") {
+        e.preventDefault();
+        save({ copyImageToClipboard: e.shiftKey });
+      } else if (shortcut && (physKey === "z" || physKey === "y")) {
         if (isTextField) return;
         e.preventDefault();
-        if (key === "z") undo(); else redo();
-      } else if (shortcut && key === "a") {
+        if (physKey === "z") undo(); else redo();
+      } else if (shortcut && physKey === "a") {
         if (isTextField) return;
         e.preventDefault();
-      } else if (shortcut && key === "c") {
+      } else if (shortcut && physKey === "c") {
         if (isTextField && textSelectionLength > 0) return;
         if (!selectedIds.length) return;
         e.preventDefault();
         copySelected();
-      } else if (shortcut && key === "x") {
+      } else if (shortcut && physKey === "x") {
         if (isTextField && textSelectionLength > 0) return;
         if (!selectedIds.length) return;
         e.preventDefault();
         cutSelected();
-      } else if (shortcut && key === "v") {
+      } else if (shortcut && physKey === "v") {
         if (isTextField) return;
         if (!clipboardItems.length) return;
         e.preventDefault();
         pasteClipboard();
-      } else if (shortcut && (e.key === "+" || e.key === "=")) {
+      } else if (shortcut && (e.code === "Equal" || e.key === "+" || e.key === "=")) {
         e.preventDefault();
         zoomBy(1.2);
-      } else if (shortcut && e.key === "-") {
+      } else if (shortcut && (e.code === "Minus" || e.key === "-")) {
         e.preventDefault();
         zoomBy(1 / 1.2);
-      } else if (shortcut && e.key === "0") {
+      } else if (shortcut && (e.code === "Digit0" || e.key === "0")) {
         e.preventDefault();
         setZoom(1);
       } else if (isTextField) {
@@ -351,12 +357,12 @@ export default function App() {
         setDraft(null);
         setSelectedIds([]);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (e.key === " ") {
+        if (e.key === " " || e.code === "Space") {
           e.preventDefault();
           toggleWheel();
           return;
         }
-        const nextTool = TOOL_BY_SHORTCUT[e.key.toLowerCase()] || TOOL_BY_CODE[e.code];
+        const nextTool = TOOL_BY_CODE[e.code] || TOOL_BY_SHORTCUT[e.key.toLowerCase()];
         if (nextTool) {
           e.preventDefault();
           setTool(nextTool);
@@ -788,44 +794,83 @@ export default function App() {
     <div className="shell">
       <main className="workspace">
         <header className="topbar">
-          <div className="brandCompact">
-            <div className="brandMark"><StickyNote size={18} /></div>
-            <div>
-              <div className="brandTitle">Annotator</div>
-              <div className="brandSub">Tool dot opens the wheel</div>
-            </div>
-          </div>
-          <div className="noteDock" aria-label="Notes">
-            {state.notes.map((note) => (
+          <div className="topbarMain">
+            <div className="topActions" aria-label="Actions">
               <button
-                key={note.id}
-                className={`noteIcon ${note.id === state.activeNoteId ? "active" : ""}`}
-                title={note.name || `Note ${note.id}`}
-                onClick={() => selectNote(note.id)}
+                className="actionButton actionSave"
+                onClick={() => save()}
+                title="Save · Ctrl+S"
+                aria-label="Save"
               >
-                {note.id}
+                <Save size={17} />
               </button>
-            ))}
-            <button className="noteAdd" onClick={nextNote} title="New note"><Plus size={16} /></button>
-          </div>
-          <div className="noteMeta">
-            {renamingNote ? (
-              <input
-                className="noteNameInput"
-                autoFocus
-                value={activeNote?.name || `Note ${activeNote?.id || 1}`}
-                onChange={(e) => updateActiveNoteName(e.target.value)}
-                onBlur={() => setRenamingNote(false)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") setRenamingNote(false);
-                  if (e.key === "Escape") setRenamingNote(false);
-                }}
-              />
-            ) : (
-              <button className="noteNameButton" onClick={() => setRenamingNote(true)}>
-                {activeNote?.name || `Note ${activeNote?.id || 1}`}
+              <button
+                className="actionButton actionClipboard"
+                onClick={() => save({ copyImageToClipboard: true })}
+                title="Save to clipboard · Ctrl+Shift+S"
+                aria-label="Save to clipboard"
+              >
+                <Clipboard size={17} />
               </button>
-            )}
+              <button
+                className="actionButton actionPng"
+                onClick={() => save({ pngOnly: true })}
+                title="Save as PNG"
+                aria-label="Save as PNG"
+              >
+                <FileImage size={17} />
+              </button>
+              <button
+                className="actionButton actionCancel"
+                onClick={() => window.annotatorApi.cancel()}
+                title="Cancel · Esc"
+                aria-label="Cancel"
+              >
+                <X size={17} />
+              </button>
+            </div>
+            <div className="topbarLead">
+              <div className="noteDock" aria-label="Notes">
+                {state.notes.map((note) => (
+                  <button
+                    key={note.id}
+                    className={`noteIcon ${note.id === state.activeNoteId ? "active" : ""}`}
+                    title={note.name || `Note ${note.id}`}
+                    onClick={() => selectNote(note.id)}
+                  >
+                    {note.id}
+                  </button>
+                ))}
+                <button className="noteAdd" onClick={nextNote} title="New note"><Plus size={16} /></button>
+              </div>
+              <div className="noteMeta">
+                {renamingNote ? (
+                  <input
+                    className="noteNameInput"
+                    autoFocus
+                    value={activeNote?.name || `Note ${activeNote?.id || 1}`}
+                    onChange={(e) => updateActiveNoteName(e.target.value)}
+                    onBlur={() => setRenamingNote(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") setRenamingNote(false);
+                      if (e.key === "Escape") setRenamingNote(false);
+                    }}
+                  />
+                ) : (
+                  <button className="noteNameButton" onClick={() => setRenamingNote(true)}>
+                    {activeNote?.name || `Note ${activeNote?.id || 1}`}
+                  </button>
+                )}
+              </div>
+              <button
+                className="toolPill"
+                onClick={toggleWheel}
+                title="Open tool wheel · Space"
+              >
+                {toolIcon(tool)}
+                {TOOL_LABELS[tool]}
+              </button>
+            </div>
           </div>
           <textarea
             className="noteText"
@@ -839,15 +884,6 @@ export default function App() {
               scrollTextareaToBottom(e.currentTarget);
             }}
           />
-          <div className="topActions">
-            <button className="clipboardButton" onClick={() => save({ copyImageToClipboard: true })}>
-              <Clipboard size={16} /> Save to Clipboard
-            </button>
-            <button className="pngButton" onClick={() => save({ pngOnly: true })}>
-              <FileImage size={16} /> Save as PNG
-            </button>
-            <button className="saveButton" onClick={() => save()}><Save size={16} /> Save</button>
-          </div>
         </header>
 
         <div

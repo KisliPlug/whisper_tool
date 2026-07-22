@@ -47,18 +47,47 @@ input_sample_rate: "auto"
 # microphones do not renegotiate on every hotkey press.
 input_keepalive_ms: 15000
 
-# Whisper model size: tiny, base, small, medium, large-v3.
+# ─── Inference settings ──────────────────────────────────────────────────────
+# These three knobs together set the speed/quality trade-off. Pick a preset
+# below as a starting point, then tune.
+#
+# Speed presets (relative speed on the same CPU/GPU):
+#
+#   ┌──────────────────────┬────────────┬──────────────┬───────────┬──────────┐
+#   │ Preset               │ model_size │ compute_type │ beam_size │ Speed    │
+#   ├──────────────────────┼────────────┼──────────────┼───────────┼──────────┤
+#   │ CPU laptop (fast)    │ small      │ int8         │ 1         │ ~1x      │
+#   │ CPU laptop (quality) │ small      │ int8         │ 5         │ ~3x slow │
+#   │ CPU + medium         │ medium     │ int8         │ 1         │ ~3x slow │
+#   │ NVIDIA GPU (fast)    │ medium     │ float16      │ 5         │ GPU-fast │
+#   │ NVIDIA GPU (best)    │ large-v3   │ float16      │ 5         │ best     │
+#   └──────────────────────┴────────────┴──────────────┴───────────┴──────────┘
+#
+# Russian/multilingual notes:
+#   - `tiny`, `base` — bad for Russian; skip.
+#   - `small`        — decent for short phrases; good CPU pick.
+#   - `medium`       — best CPU/quality balance if you can afford the wait.
+#   - `large-v3`     — only viable on CUDA GPU.
+
+# Model size: tiny | base | small | medium | large-v3
+# Each step up is ~3x slower + larger memory.
 model_size: "medium"
 
-# Compute device: auto, cuda, cpu.
+# Compute device: auto | cuda | cpu
+# "auto" → cuda if available, else cpu.
 device: "auto"
 
-# Compute precision.
-# GPU: float16, int8_float16, float32.
-# CPU: int8, float32.
+# Inference precision.
+#   CPU options:  int8 (fastest), float32 (slower, slightly more accurate)
+#   GPU options:  float16 (default), int8_float16 (memory-light), float32
+# NOTE: float16 on CPU silently falls back to float32 in ctranslate2 — set
+# int8 explicitly when running on CPU.
 compute_type: "float16"
 
-# Beam search width. Higher is usually better and slower.
+# Beam search width.
+#   1   = greedy decode, fastest, ~95% of beam-5 quality on clean audio.
+#   5   = default beam, slow but slightly more robust on noisy input.
+# Bump back to 5 if you start seeing dropped words.
 beam_size: 5
 
 # Audio sample rate in Hz. Whisper expects 16000.

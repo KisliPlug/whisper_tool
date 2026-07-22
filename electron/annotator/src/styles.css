@@ -105,10 +105,6 @@ button {
 }
 
 .wideButton,
-.ghostButton,
-.clipboardButton,
-.pngButton,
-.saveButton,
 .noteAdd,
 .iconButton,
 .zoomReadout,
@@ -122,10 +118,6 @@ button {
 }
 
 .wideButton:hover,
-.ghostButton:hover,
-.clipboardButton:hover,
-.pngButton:hover,
-.saveButton:hover,
 .noteAdd:hover,
 .iconButton:hover,
 .zoomReadout:hover,
@@ -224,24 +216,34 @@ input[type="range"] {
 }
 
 .topbar {
-  display: grid;
-  grid-template-columns: minmax(140px, auto) minmax(96px, 160px) minmax(96px, 150px) minmax(160px, 1fr) minmax(300px, 420px);
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  align-items: center;
   padding: 10px 12px;
   background: rgba(255, 253, 248, 0.96);
   border-bottom: 1px solid #d8d1c5;
 }
 
-.brandCompact {
+.topbarMain {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   align-items: center;
   min-width: 0;
 }
 
+.topbarLead {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .noteDock {
   display: flex;
+  flex: 0 1 auto;
   gap: 6px;
   align-items: center;
   max-width: 300px;
@@ -271,7 +273,8 @@ input[type="range"] {
 }
 
 .noteMeta {
-  min-width: 0;
+  flex: 0 1 180px;
+  min-width: 96px;
 }
 
 .noteNameButton,
@@ -316,75 +319,98 @@ input[type="range"] {
 
 .topActions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-  min-width: 0;
-  max-width: 420px;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  padding-right: 4px;
+  margin-right: 2px;
+  border-right: 1px solid #e0d8cb;
 }
 
-.ghostButton,
-.clipboardButton,
-.pngButton,
-.saveButton,
+.actionButton {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #2c251c;
+  background: #fffaf1;
+  border: 1px solid #d9d0c2;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.05s;
+}
+
+.actionButton:hover {
+  background: #fff4df;
+  border-color: #b8aa98;
+}
+
+.actionButton:active {
+  transform: translateY(1px);
+}
+
+.actionSave {
+  color: #fffdf8;
+  background: #2f7d54;
+  border-color: #2b6f4b;
+}
+
+.actionSave:hover {
+  color: #fffdf8;
+  background: #286b48;
+  border-color: #245f41;
+}
+
+.actionClipboard {
+  color: #163f57;
+  background: #e5f2f8;
+  border-color: #8bb6c8;
+}
+
+.actionClipboard:hover {
+  color: #12384d;
+  background: #d8ebf4;
+  border-color: #6fa5bd;
+}
+
+.actionPng {
+  color: #3d2f5f;
+  background: #eee9fb;
+  border-color: #b6a5d7;
+}
+
+.actionPng:hover {
+  color: #342753;
+  background: #e3daf7;
+  border-color: #9d88c8;
+}
+
+.actionCancel {
+  color: #7a3b3b;
+  background: #fbeeee;
+  border-color: #d9b3b3;
+}
+
+.actionCancel:hover {
+  color: #6a2f2f;
+  background: #f6e2e2;
+  border-color: #cc9d9d;
+}
 .toolPill {
   display: flex;
+  flex: 0 0 auto;
   gap: 7px;
   align-items: center;
   min-height: 36px;
   padding: 8px 11px;
   white-space: nowrap;
-}
-
-.toolPill {
   color: #143f40;
   font-weight: 750;
   background: #dff1ee;
   border: 1px solid #79aaa7;
   border-radius: 7px;
   cursor: pointer;
-}
-
-.clipboardButton {
-  color: #163f57;
-  font-weight: 700;
-  background: #e5f2f8;
-  border: 1px solid #8bb6c8;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.clipboardButton:hover {
-  color: #12384d;
-  background: #d8ebf4;
-  border-color: #6fa5bd;
-}
-
-.pngButton {
-  color: #3d2f5f;
-  font-weight: 700;
-  background: #eee9fb;
-  border: 1px solid #b6a5d7;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.pngButton:hover {
-  color: #342753;
-  background: #e3daf7;
-  border-color: #9d88c8;
-}
-
-.saveButton {
-  color: #fffdf8;
-  background: #2f7d54;
-  border-color: #2b6f4b;
-}
-
-.saveButton:hover {
-  color: #fffdf8;
-  background: #286b48;
-  border-color: #245f41;
 }
 
 .stageScroller {
@@ -422,6 +448,7 @@ input[type="range"] {
 .stage.tool-line,
 .stage.tool-arrow,
 .stage.tool-rect,
+.stage.tool-triangle,
 .stage.tool-ellipse {
   cursor: crosshair;
 }
@@ -1018,12 +1045,7 @@ input[type="range"] {
   border-radius: 99px;
 }
 
-@media (max-width: 900px) {
-  .topbar {
-    grid-template-columns: minmax(92px, auto) 1fr auto;
-  }
-
-  .brandCompact,
+@media (max-width: 720px) {
   .noteMeta {
     display: none;
   }

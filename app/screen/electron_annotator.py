@@ -19,7 +19,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .annotator import annotate_image as tk_annotate_image
+
+def _tk_annotate_image(root, image_np, event_queue, commit_event):
+    """Lazy import of the Tk fallback annotator.
+
+    Tkinter is optional on Linux; deferring the import until the
+    Electron path actually fails keeps the screen subsystem usable on
+    headless / Tk-less setups, at the cost of an error here when both
+    paths are unavailable.
+    """
+    from .annotator import annotate_image as _impl
+    return _impl(root, image_np, event_queue, commit_event)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -59,23 +69,27 @@ def start_annotation_session(image_np):
     input_path = session_dir / "input.png"
     request_path = session_dir / "request.json"
 
-    Image.fromarray(image_np).save(input_path)
-    request_path.write_text(
-        json.dumps(
-            {
-                "imagePath": str(input_path),
-                "size": {"width": w, "height": h},
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    try:
+        Image.fromarray(image_np).save(input_path)
+        request_path.write_text(
+            json.dumps(
+                {
+                    "imagePath": str(input_path),
+                    "size": {"width": w, "height": h},
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
 
-    proc = subprocess.Popen(
-        [str(electron), str(ELECTRON_MAIN), str(session_dir)],
-        cwd=str(REPO_ROOT),
-    )
+        proc = subprocess.Popen(
+            [str(electron), str(ELECTRON_MAIN), str(session_dir)],
+            cwd=str(REPO_ROOT),
+        )
+    except Exception:
+        shutil.rmtree(session_dir, ignore_errors=True)
+        raise
     return {
         "proc": proc,
         "session_dir": session_dir,
@@ -151,10 +165,14 @@ def wait_annotation_session(session):
         shutil.rmtree(session_dir, ignore_errors=True)
 
 
-def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
-    """Run the Electron annotator, falling back to the Tk annotator."""
+def annotate_image(root, image_np, event_queue=None, commit_event="shot_edit"):
+    """Run Electron or the Tk fallback until this annotation is committed.
+
+    Electron commits from its own Save controls. ``event_queue`` remains
+    optional for the legacy hotkey-commit path and the Tk fallback.
+    """
     if not _electron_available():
-        return tk_annotate_image(root, image_np, event_queue, commit_event)
+        return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
     electron = _electron_executable()
     h, w = image_np.shape[:2]
@@ -164,7 +182,6 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
         input_path = session_dir / "input.png"
         request_path = session_dir / "request.json"
         result_path = session_dir / "result.json"
-        output_path = session_dir / "output.png"
         metadata_path = session_dir / "annotations.json"
 
         Image.fromarray(image_np).save(input_path)
@@ -187,37 +204,44 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
 
         try:
             while proc.poll() is None:
-                try:
-                    ev = event_queue.get_nowait()
-                except _queue.Empty:
-                    ev = None
-                if ev == commit_event:
-                    (session_dir / "commit").write_text("1", encoding="utf-8")
-                elif ev is not None:
-                    # Drop non-commit hotkeys while the annotator owns focus.
-                    pass
-                try:
-                    root.update()
-                except Exception:
-                    pass
+                if event_queue is not None:
+                    try:
+                        ev = event_queue.get_nowait()
+                    except _queue.Empty:
+                        ev = None
+                    if ev == commit_event:
+                        (session_dir / "commit").write_text("1", encoding="utf-8")
+                    elif ev is not None:
+                        # Drop non-commit hotkeys while the annotator owns focus.
+                        pass
+                if root is not None:
+                    try:
+                        root.update()
+                    except Exception:
+                        pass
                 time.sleep(0.05)
         finally:
             if proc.poll() is None:
                 proc.terminate()
+                try:
+                    proc.wait(timeout=2.0)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=2.0)
 
         if not result_path.exists():
-            return tk_annotate_image(root, image_np, event_queue, commit_event)
+            return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
         result = json.loads(result_path.read_text(encoding="utf-8"))
         if not result.get("ok"):
             return None
         images = _collect_outputs(session_dir, result)
         if not images:
-            return tk_annotate_image(root, image_np, event_queue, commit_event)
+            return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
         png_only = bool(result.get("pngOnly"))
         if not png_only and not metadata_path.exists():
-            return tk_annotate_image(root, image_np, event_queue, commit_event)
+            return _tk_annotate_image(root, image_np, event_queue, commit_event)
 
         metadata = (
             None

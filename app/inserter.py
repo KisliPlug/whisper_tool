@@ -1,21 +1,27 @@
 """Text inserter — pastes text into the active application.
 
-Uses clipboard + keybd_event(Shift+Insert) to paste into the window that
-was active when the voice hotkey was pressed.
+Cross-platform clipboard and keystroke plumbing comes from
+:mod:`app.platform`. The Windows path keeps the local RDP-aware
+``SendInput`` routing and target-window restoration; Linux delegates to
+the Wayland/X11 backend.
 """
+
+from __future__ import annotations
 
 import ctypes
 import logging
-import subprocess
 import sys
 import time
-from pathlib import Path
 from queue import Queue, Empty
 
-import pyperclip
+from app import platform
 
-user32 = ctypes.windll.user32
-kernel32 = ctypes.windll.kernel32
+if sys.platform == "win32":
+    user32 = ctypes.windll.user32
+    kernel32 = ctypes.windll.kernel32
+else:
+    user32 = None
+    kernel32 = None
 
 VK_CONTROL = 0x11
 VK_SHIFT = 0x10
@@ -70,37 +76,38 @@ class INPUT(ctypes.Structure):
         ("union", INPUTUNION),
     ]
 
-kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
-kernel32.GlobalAlloc.restype = ctypes.c_void_p
-kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
-kernel32.GlobalLock.restype = ctypes.c_void_p
-kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
-kernel32.GlobalUnlock.restype = ctypes.c_bool
-user32.OpenClipboard.argtypes = [ctypes.c_void_p]
-user32.OpenClipboard.restype = ctypes.c_bool
-user32.EmptyClipboard.argtypes = []
-user32.EmptyClipboard.restype = ctypes.c_bool
-user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
-user32.SetClipboardData.restype = ctypes.c_void_p
-user32.CloseClipboard.argtypes = []
-user32.CloseClipboard.restype = ctypes.c_bool
-user32.SendInput.argtypes = [ctypes.c_uint, ctypes.POINTER(INPUT), ctypes.c_int]
-user32.SendInput.restype = ctypes.c_uint
-user32.OpenInputDesktop.argtypes = [ctypes.c_uint, ctypes.c_bool, ctypes.c_uint]
-user32.OpenInputDesktop.restype = ctypes.c_void_p
-user32.SetThreadDesktop.argtypes = [ctypes.c_void_p]
-user32.SetThreadDesktop.restype = ctypes.c_bool
-user32.CloseDesktop.argtypes = [ctypes.c_void_p]
-user32.CloseDesktop.restype = ctypes.c_bool
-user32.GetThreadDesktop.argtypes = [ctypes.c_uint]
-user32.GetThreadDesktop.restype = ctypes.c_void_p
-user32.GetUserObjectInformationW.argtypes = [
-    ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p,
-    ctypes.c_uint, ctypes.POINTER(ctypes.c_uint),
-]
-user32.GetUserObjectInformationW.restype = ctypes.c_bool
-kernel32.GetLastError.argtypes = []
-kernel32.GetLastError.restype = ctypes.c_uint
+if sys.platform == "win32":
+    kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
+    kernel32.GlobalAlloc.restype = ctypes.c_void_p
+    kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalLock.restype = ctypes.c_void_p
+    kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalUnlock.restype = ctypes.c_bool
+    user32.OpenClipboard.argtypes = [ctypes.c_void_p]
+    user32.OpenClipboard.restype = ctypes.c_bool
+    user32.EmptyClipboard.argtypes = []
+    user32.EmptyClipboard.restype = ctypes.c_bool
+    user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+    user32.SetClipboardData.restype = ctypes.c_void_p
+    user32.CloseClipboard.argtypes = []
+    user32.CloseClipboard.restype = ctypes.c_bool
+    user32.SendInput.argtypes = [ctypes.c_uint, ctypes.POINTER(INPUT), ctypes.c_int]
+    user32.SendInput.restype = ctypes.c_uint
+    user32.OpenInputDesktop.argtypes = [ctypes.c_uint, ctypes.c_bool, ctypes.c_uint]
+    user32.OpenInputDesktop.restype = ctypes.c_void_p
+    user32.SetThreadDesktop.argtypes = [ctypes.c_void_p]
+    user32.SetThreadDesktop.restype = ctypes.c_bool
+    user32.CloseDesktop.argtypes = [ctypes.c_void_p]
+    user32.CloseDesktop.restype = ctypes.c_bool
+    user32.GetThreadDesktop.argtypes = [ctypes.c_uint]
+    user32.GetThreadDesktop.restype = ctypes.c_void_p
+    user32.GetUserObjectInformationW.argtypes = [
+        ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p,
+        ctypes.c_uint, ctypes.POINTER(ctypes.c_uint),
+    ]
+    user32.GetUserObjectInformationW.restype = ctypes.c_bool
+    kernel32.GetLastError.argtypes = []
+    kernel32.GetLastError.restype = ctypes.c_uint
 
 
 def _win_error() -> int:
@@ -359,14 +366,11 @@ def _type_text(text: str, char_delay: float) -> None:
 
 
 class TextInserter:
-    """Inserts text into the target window via clipboard + Shift+Insert.
+    """Insert queued text through the active platform backend.
 
-    Background threads enqueue text via paste().
-    The main thread calls poll_and_paste() on each tick to dequeue,
-    copy text to clipboard, and send Shift+Insert via keybd_event.
-    The target window is captured when recording starts. Before sending
-    the paste keystroke, we restore that foreground window so recording
-    indicators and result popups do not receive the paste.
+    Windows captures and restores the target window, rebinds the injecting
+    thread after RDP desktop changes, and uses the configured paste chord.
+    Other platforms copy and paste through :mod:`app.platform`.
     """
 
     def __init__(
@@ -384,10 +388,12 @@ class TextInserter:
         )
         self._queue: Queue[str] = Queue()
         self._target_hwnd: int | None = None
-        self._paste_worker: subprocess.Popen | None = None
 
     def capture_target_window(self) -> None:
         """Remember the active window at hotkey press time."""
+        if platform.PLATFORM_NAME != "windows":
+            self._target_hwnd = None
+            return
         try:
             hwnd = int(user32.GetForegroundWindow())
         except Exception:
@@ -468,27 +474,6 @@ class TextInserter:
             if self.log is not None:
                 self.log.exception("PASTE_WARN   | restore target window failed")
 
-    def _ensure_paste_worker(self) -> subprocess.Popen:
-        proc = self._paste_worker
-        if proc is not None and proc.poll() is None and proc.stdin is not None:
-            return proc
-
-        startupinfo = None
-        if sys.platform == "win32":
-            startupinfo = subprocess.STARTUPINFO()
-            startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-            startupinfo.wShowWindow = 0
-
-        worker = Path(__file__).with_name("_paste_worker.py")
-        self._paste_worker = subprocess.Popen(
-            [sys.executable, str(worker)],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            startupinfo=startupinfo,
-        )
-        return self._paste_worker
 
     def paste(self, text: str) -> bool:
         """Enqueue text for pasting (called from any thread)."""
@@ -501,6 +486,18 @@ class TextInserter:
         """Copy and insert immediately, before any notification can steal focus."""
         if not text:
             return False
+        if platform.PLATFORM_NAME != "windows":
+            try:
+                platform.clipboard_copy(text)
+                time.sleep(0.02)
+                platform.send_paste_keystroke()
+                time.sleep(0.05)
+                return True
+            except Exception as e:
+                if self.log is not None:
+                    self.log.exception("PASTE_ERROR  | platform paste failed")
+                print(f"Paste error: {e}")
+                return False
         try:
             # Rebind this daemon thread to the active input desktop
             # before any SendInput. Survives post-RDP session migration
@@ -529,15 +526,19 @@ class TextInserter:
             return False
 
     def copy_to_clipboard(self, text: str) -> None:
-        """Just copy text to clipboard without pasting (for final full text)."""
-        if text:
+        """Copy text without issuing a paste keystroke."""
+        if not text:
+            return
+        if platform.PLATFORM_NAME == "windows":
             try:
                 _copy_text_only(text)
+                return
             except Exception:
-                pyperclip.copy(text)
+                pass
+        platform.clipboard_copy(text)
 
     def poll_and_paste(self) -> None:
-        """Paste ONE pending item.  Called from main thread every ~10ms."""
+        """Paste ONE pending item. Called from the hotkey thread tick."""
         try:
             text = self._queue.get_nowait()
         except Empty:
@@ -546,16 +547,4 @@ class TextInserter:
         self.paste_now(text)
 
     def shutdown(self) -> None:
-        proc = self._paste_worker
-        self._paste_worker = None
-        if proc is None:
-            return
-        try:
-            if proc.stdin is not None:
-                proc.stdin.close()
-        except Exception:
-            pass
-        try:
-            proc.terminate()
-        except Exception:
-            pass
+        """Release inserter resources (currently none)."""
