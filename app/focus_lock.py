@@ -67,13 +67,20 @@ def _get_timeout_ms() -> int:
 
 
 def _set_timeout_ms(ms: int) -> None:
-    # For SET, pvParam carries the value itself cast to LPVOID — not
-    # a pointer. Passing the int directly through ctypes works because
-    # the LPVOID arg accepts integer values as raw pointer-sized data.
+    # For SPI_SETFOREGROUNDLOCKTIMEOUT, this Windows API expects the
+    # timeout value in pvParam rather than a pointer to a DWORD. Passing
+    # byref(DWORD) can succeed while storing the pointer address itself.
     ctypes.set_last_error(0)
     ok = _SystemParametersInfoW(
         SPI_SETFOREGROUNDLOCKTIMEOUT, 0, ctypes.c_void_p(ms), SPIF_SENDCHANGE,
     )
+    if not ok:
+        # Some remote/locked-down sessions reject SPIF_SENDCHANGE but
+        # accept the same value without broadcasting the setting change.
+        ctypes.set_last_error(0)
+        ok = _SystemParametersInfoW(
+            SPI_SETFOREGROUNDLOCKTIMEOUT, 0, ctypes.c_void_p(ms), 0,
+        )
     if not ok:
         last_error = ctypes.get_last_error()
         hint = ""

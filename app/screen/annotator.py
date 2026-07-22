@@ -15,7 +15,7 @@ import queue as _queue
 import tkinter as tk
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageTk
+from PIL import Image, ImageFont, ImageTk
 
 
 COLORS = {
@@ -1408,50 +1408,7 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
             return
         close_inline_text_editor(commit=True)
         annotated = pil_img.copy()
-        draw = ImageDraw.Draw(annotated)
         inv = 1.0 / scale
-        for annotation in annotations:
-            width = max(1, int(round(annotation.get("width", 1) * inv)))
-            if annotation["type"] == "pen":
-                if len(annotation["points"]) < 2:
-                    continue
-                orig_points = [
-                    (int(round(x * inv)), int(round(y * inv)))
-                    for x, y in annotation["points"]
-                ]
-                draw.line(
-                    orig_points,
-                    fill=annotation["color"],
-                    width=width,
-                    joint="curve",
-                )
-            elif annotation["type"] in ("square", "circle"):
-                bbox = tuple(
-                    int(round(v * inv))
-                    for v in annotation["bbox"]
-                )
-                if annotation["type"] == "square":
-                    draw.rectangle(bbox, outline=annotation["color"], width=width)
-                else:
-                    draw.ellipse(bbox, outline=annotation["color"], width=width)
-            elif annotation["type"] == "text":
-                bbox = tuple(
-                    int(round(v * inv))
-                    for v in text_bbox(annotation)
-                )
-                font = load_font(max(1, int(round(annotation["font_size"] * inv))))
-                wrapped_text = wrap_text_to_width(
-                    annotation["text"],
-                    font,
-                    max(20, bbox[2] - bbox[0]),
-                )
-                draw.multiline_text(
-                    (bbox[0], bbox[1]),
-                    wrapped_text,
-                    fill=annotation["color"],
-                    font=font,
-                    spacing=max(2, int(round(4 * inv))),
-                )
         state["result"] = {
             "image": np.array(annotated),
             "metadata": build_metadata(inv),

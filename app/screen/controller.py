@@ -14,6 +14,8 @@ stay responsive.
 
 import json
 import queue
+import re
+import subprocess
 import threading
 import tkinter as tk
 from datetime import datetime
@@ -22,11 +24,60 @@ from pathlib import Path
 import pyperclip
 from PIL import Image
 
+
+_SLUG_RE = re.compile(r"[^\w\-]+", re.UNICODE)
+
+
+def _slugify(name) -> str:
+    if not name:
+        return ""
+    cleaned = _SLUG_RE.sub("_", str(name).strip()).strip("_")
+    return cleaned[:40]
+
+
+def _set_clipboard_files(paths: list[Path]) -> tuple[bool, str | None]:
+    """Place file references on the Windows clipboard via PowerShell."""
+    add_lines = []
+    for path in paths:
+        escaped = str(path).replace("'", "''")
+        add_lines.append(f"$null = $paths.Add('{escaped}')")
+    script = "; ".join(
+        [
+            "Add-Type -AssemblyName System.Windows.Forms",
+            "$paths = New-Object System.Collections.Specialized.StringCollection",
+            *add_lines,
+            "[System.Windows.Forms.Clipboard]::SetFileDropList($paths)",
+        ]
+    )
+    try:
+        proc = subprocess.run(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-NonInteractive",
+                "-Sta",
+                "-Command",
+                script,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except Exception as e:
+        return False, str(e)
+    if proc.returncode != 0:
+        return False, (proc.stderr or "powershell exited non-zero").strip()
+    return True, None
+
 from . import sounds
 from .selector import capture_primary_screen, select_region
 from .video import VideoRecorder, BorderIndicator
 from .exporter import export_all
-from .electron_annotator import annotate_image
+from .electron_annotator import (
+    annotate_image,
+    start_annotation_session,
+    wait_annotation_session,
+)
 
 
 class ScreenController:
@@ -44,6 +95,9 @@ class ScreenController:
         self._recorder = None
         self._border: BorderIndicator | None = None
         self._rec_region = None
+        self._save_lock = threading.Lock()
+        self._annotators_lock = threading.Lock()
+        self._annotator_processes = set()
 
     # ── Public API ────────────────────────────────────────────────────
     def start(self):
@@ -54,6 +108,7 @@ class ScreenController:
     def stop(self):
         self._running = False
         self._events.put("__shutdown__")
+        self._terminate_active_annotators()
         if self._worker is not None:
             self._worker.join(timeout=5.0)
 
@@ -66,8 +121,6 @@ class ScreenController:
         self._events.put("shot_plain")
 
     def post_screenshot_edit(self):
-        # The editor flow uses this same method for the *second* press too
-        # (to commit). The annotator picks it up from the shared queue.
         self.log.info("KEY          | screenshot-edit hotkey pressed")
         self._events.put("shot_edit")
 
@@ -251,8 +304,8 @@ class ScreenController:
 
         Both start with the same frozen-snapshot region selection.
         Plain saves the cropped PNG immediately; edit hands the crop
-        to the annotator, which commits on a second "shot_edit" event
-        (the user tapping the edit hotkey again).
+        to an Electron annotator window and returns immediately so more
+        screenshots can be started while that window remains open.
         """
         if self._state != "idle":
             self.log.info("SHOT_IGNORED | video recording in progress")
@@ -303,11 +356,33 @@ class ScreenController:
             return
 
         if edit:
-            self._state = "annotating_shot"
             self.log.info(
-                "SHOT_ANNOTATE| region=%dx%d, awaiting strokes (F18 save, Esc cancel)",
+                "SHOT_ANNOTATE| region=%dx%d, launching annotator",
                 region[2], region[3],
             )
+            try:
+                session = start_annotation_session(cropped)
+            except Exception as e:
+                self.log.exception("SHOT_ERROR   | failed to launch annotator: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not launch the annotator: {e}",
+                    ok=False,
+                    subject_label="Action",
+                    subject="annotated-screenshot",
+                )
+                return
+            if session is not None:
+                self._track_annotator(session["proc"])
+                threading.Thread(
+                    target=self._finish_annotation_session,
+                    args=(session, region),
+                    name="screen-annotator-save",
+                    daemon=True,
+                ).start()
+                return
+
+            self._state = "annotating_shot"
             annotation_result = annotate_image(
                 self._root, cropped, self._events,
                 commit_event="shot_edit",
@@ -320,54 +395,153 @@ class ScreenController:
             if annotation_result is None:
                 self.log.info("SHOT_CANCEL  | annotation aborted")
                 return
-            save_array = annotation_result["image"]
-            annotation_metadata = annotation_result["metadata"]
-            copied_image_to_clipboard = bool(annotation_result.get("clipboard_image"))
-            out_prefix = "screenshot_edited_"
-        else:
-            save_array = cropped
-            annotation_metadata = None
-            copied_image_to_clipboard = False
-            out_prefix = "screenshot_"
-
-        out_dir = self.output_dir / (out_prefix + datetime.now().strftime("%Y%m%d_%H%M%S"))
-        out_dir.mkdir(parents=True, exist_ok=True)
-        png_path = out_dir / "screenshot.png"
-        metadata_path = out_dir / "annotations.json"
-        try:
-            Image.fromarray(save_array).save(png_path)
-            if annotation_metadata is not None:
-                with metadata_path.open("w", encoding="utf-8") as f:
-                    json.dump(annotation_metadata, f, ensure_ascii=False, indent=2)
-            sounds.shutter()
-        except Exception as e:
-            self.log.error("SHOT_ERROR   | save failed: %s", e)
-            self._notify(
-                title="Screenshot Failed",
-                message=f"Could not save the screenshot: {e}",
-                ok=False,
-                subject_label="File",
-                subject=str(png_path),
+            self._save_screenshot_result(
+                save_array=annotation_result["image"],
+                extra_images=annotation_result.get("images"),
+                annotation_metadata=annotation_result.get("metadata"),
+                copy_files_to_clipboard=bool(annotation_result.get("clipboard_image")),
+                png_only=bool(annotation_result.get("png_only")),
+                edit=True,
+                region=region,
             )
             return
-        clip_note = ""
-        clip_error = None
-        clipboard_path = out_dir if edit else png_path
-        if copied_image_to_clipboard:
-            clip_note = " (image copied to clipboard)"
-        else:
-            try:
-                pyperclip.copy(str(clipboard_path))
-            except Exception as e:
-                clip_error = str(e)
-                clip_note = f" (clipboard failed: {e})"
-        self.log.info(
-            "SHOT_SAVED   | mode=%s region=%dx%d file=%s clipboard=%s%s",
-            mode, region[2], region[3], png_path, clipboard_path, clip_note,
+
+        self._save_screenshot_result(
+            save_array=cropped,
+            extra_images=None,
+            annotation_metadata=None,
+            copy_files_to_clipboard=False,
+            png_only=False,
+            edit=False,
+            region=region,
         )
-        shot_name = "Annotated Screenshot" if edit else "Screenshot"
-        subject_label = "Folder" if edit else "File"
-        subject_path = out_dir if edit else png_path
+
+    def _finish_annotation_session(self, session, region):
+        try:
+            annotation_result = wait_annotation_session(session)
+        except Exception as e:
+            self.log.exception("SHOT_ERROR   | annotator session failed: %s", e)
+            self._notify(
+                title="Screenshot Failed",
+                message=f"Annotator failed before saving: {e}",
+                ok=False,
+                subject_label="Action",
+                subject="annotated-screenshot",
+            )
+            return
+        finally:
+            self._untrack_annotator(session["proc"])
+
+        if annotation_result is None:
+            self.log.info("SHOT_CANCEL  | annotation aborted")
+            return
+
+        self._save_screenshot_result(
+            save_array=annotation_result["image"],
+            extra_images=annotation_result.get("images"),
+            annotation_metadata=annotation_result.get("metadata"),
+            copy_files_to_clipboard=bool(annotation_result.get("clipboard_image")),
+            png_only=bool(annotation_result.get("png_only")),
+            edit=True,
+            region=region,
+        )
+
+    def _save_screenshot_result(
+        self,
+        save_array,
+        extra_images,
+        annotation_metadata,
+        copy_files_to_clipboard: bool,
+        png_only: bool,
+        edit: bool,
+        region,
+    ):
+        mode = "edit" if edit else "plain"
+        with self._save_lock:
+            saved_paths: list[Path] = []
+            try:
+                if png_only:
+                    self.output_dir.mkdir(parents=True, exist_ok=True)
+                    out_dir = None
+                    metadata_path = None
+                    images = extra_images or [{"image": save_array, "note_name": None}]
+                    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                    used_stems: set[str] = set()
+                    single = len(images) == 1
+                    for index, entry in enumerate(images):
+                        if single:
+                            stem = "screenshot"
+                        else:
+                            slug = _slugify(entry.get("note_name")) or f"note_{index + 1}"
+                            stem = f"screenshot_{slug}"
+                            base_stem = stem
+                            suffix = 2
+                            while stem in used_stems:
+                                stem = f"{base_stem}_{suffix}"
+                                suffix += 1
+                            used_stems.add(stem)
+                        png_path = self._unique_png_path(stem, stamp=stamp)
+                        Image.fromarray(entry["image"]).save(png_path)
+                        saved_paths.append(png_path)
+                else:
+                    out_prefix = "screenshot_edited_" if edit else "screenshot_"
+                    out_dir = self._unique_output_dir(out_prefix)
+                    out_dir.mkdir(parents=True, exist_ok=False)
+                    primary = out_dir / "screenshot.png"
+                    Image.fromarray(save_array).save(primary)
+                    saved_paths.append(primary)
+                    metadata_path = out_dir / "annotations.json"
+                    if annotation_metadata is not None:
+                        with metadata_path.open("w", encoding="utf-8") as f:
+                            json.dump(annotation_metadata, f, ensure_ascii=False, indent=2)
+                sounds.shutter()
+            except Exception as e:
+                self.log.error("SHOT_ERROR   | save failed: %s", e)
+                self._notify(
+                    title="Screenshot Failed",
+                    message=f"Could not save the screenshot: {e}",
+                    ok=False,
+                    subject_label="File",
+                    subject=str(saved_paths[0] if saved_paths else self.output_dir),
+                )
+                return
+
+            primary_path = saved_paths[0]
+            clip_note = ""
+            clip_error = None
+            if copy_files_to_clipboard and saved_paths:
+                ok, err = _set_clipboard_files(saved_paths)
+                if ok:
+                    if len(saved_paths) == 1:
+                        clip_note = " (image file copied to clipboard)"
+                    else:
+                        clip_note = f" ({len(saved_paths)} image files copied to clipboard)"
+                else:
+                    clip_error = err
+                    clip_note = f" (clipboard failed: {err})"
+            else:
+                target = out_dir if (edit and not png_only and out_dir is not None) else primary_path
+                try:
+                    pyperclip.copy(str(target))
+                except Exception as e:
+                    clip_error = str(e)
+                    clip_note = f" (clipboard failed: {e})"
+
+        self.log.info(
+            "SHOT_SAVED   | mode=%s region=%dx%d files=%d primary=%s%s",
+            mode, region[2], region[3], len(saved_paths), primary_path, clip_note,
+        )
+        shot_name = "Annotated Screenshot" if edit and not png_only else "Screenshot"
+        if edit and not png_only and out_dir is not None:
+            subject_label = "Folder"
+            subject_path = out_dir
+        else:
+            subject_label = "Files" if len(saved_paths) > 1 else "File"
+            subject_path = (
+                ", ".join(str(p) for p in saved_paths)
+                if len(saved_paths) > 1
+                else primary_path
+            )
         if clip_error is not None:
             self._notify(
                 title=f"{shot_name} Saved, Clipboard Failed",
@@ -377,8 +551,18 @@ class ScreenController:
                 subject=str(subject_path),
             )
         else:
-            if copied_image_to_clipboard:
-                detail = "Image and annotations JSON saved. Edited image copied to clipboard."
+            if copy_files_to_clipboard:
+                detail = (
+                    f"{len(saved_paths)} flattened PNG(s) saved and copied to clipboard."
+                    if len(saved_paths) > 1
+                    else "Flattened PNG saved and copied to clipboard."
+                )
+            elif png_only:
+                detail = (
+                    f"{len(saved_paths)} flattened PNG(s) saved. First file path copied to clipboard."
+                    if len(saved_paths) > 1
+                    else "Flattened PNG saved. File path copied to clipboard."
+                )
             else:
                 detail = (
                     "Image and annotations JSON saved. Folder path copied to clipboard."
@@ -392,6 +576,47 @@ class ScreenController:
                 subject_label=subject_label,
                 subject=str(subject_path),
             )
+
+    def _unique_output_dir(self, prefix: str) -> Path:
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        base = self.output_dir / f"{prefix}{stamp}"
+        if not base.exists():
+            return base
+        for index in range(2, 1000):
+            candidate = self.output_dir / f"{prefix}{stamp}_{index}"
+            if not candidate.exists():
+                return candidate
+        return self.output_dir / f"{prefix}{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}"
+
+    def _unique_png_path(self, stem: str, stamp: str | None = None) -> Path:
+        if stamp is None:
+            stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        base = self.output_dir / f"{stem}_{stamp}.png"
+        if not base.exists():
+            return base
+        for index in range(2, 1000):
+            candidate = self.output_dir / f"{stem}_{stamp}_{index}.png"
+            if not candidate.exists():
+                return candidate
+        return self.output_dir / f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.png"
+
+    def _track_annotator(self, proc) -> None:
+        with self._annotators_lock:
+            self._annotator_processes.add(proc)
+
+    def _untrack_annotator(self, proc) -> None:
+        with self._annotators_lock:
+            self._annotator_processes.discard(proc)
+
+    def _terminate_active_annotators(self) -> None:
+        with self._annotators_lock:
+            processes = list(self._annotator_processes)
+        for proc in processes:
+            if proc.poll() is None:
+                try:
+                    proc.terminate()
+                except Exception:
+                    pass
 
     def _drain_events(self):
         while True:

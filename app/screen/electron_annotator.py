@@ -2,7 +2,7 @@
 
 The Python screen pipeline still owns hotkeys, capture, and final save
 folders. This bridge hands the cropped screenshot to the Electron UI and
-waits for `output.png` plus `annotations.json`.
+waits for `output.png` plus optional `annotations.json`.
 """
 
 from __future__ import annotations
@@ -42,6 +42,113 @@ def _electron_available() -> bool:
         and ELECTRON_DIST.exists()
         and _electron_executable() is not None
     )
+
+
+def start_annotation_session(image_np):
+    """Start the Electron annotator and return session details.
+
+    The caller owns waiting for the process and cleaning up the temporary
+    directory. Returns None when Electron is unavailable.
+    """
+    if not _electron_available():
+        return None
+
+    electron = _electron_executable()
+    h, w = image_np.shape[:2]
+    session_dir = Path(tempfile.mkdtemp(prefix="whisper_annotator_"))
+    input_path = session_dir / "input.png"
+    request_path = session_dir / "request.json"
+
+    Image.fromarray(image_np).save(input_path)
+    request_path.write_text(
+        json.dumps(
+            {
+                "imagePath": str(input_path),
+                "size": {"width": w, "height": h},
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    proc = subprocess.Popen(
+        [str(electron), str(ELECTRON_MAIN), str(session_dir)],
+        cwd=str(REPO_ROOT),
+    )
+    return {
+        "proc": proc,
+        "session_dir": session_dir,
+        "result_path": session_dir / "result.json",
+        "output_path": session_dir / "output.png",
+        "metadata_path": session_dir / "annotations.json",
+    }
+
+
+def _collect_outputs(session_dir, result):
+    """Read PNG bytes for every file listed in result.outputs."""
+    outputs = result.get("outputs") or []
+    if not outputs:
+        # Backwards-compatible single-file fallback.
+        legacy = session_dir / "output.png"
+        if legacy.exists():
+            outputs = [{"file": "output.png", "noteId": None, "noteName": None}]
+    images = []
+    for entry in outputs:
+        file_name = entry.get("file") if isinstance(entry, dict) else entry
+        if not file_name:
+            continue
+        path = session_dir / file_name
+        if not path.exists():
+            continue
+        images.append(
+            {
+                "image": np.array(Image.open(path).convert("RGB")),
+                "note_id": entry.get("noteId") if isinstance(entry, dict) else None,
+                "note_name": entry.get("noteName") if isinstance(entry, dict) else None,
+            }
+        )
+    return images
+
+
+def wait_annotation_session(session):
+    """Wait for an Electron annotation session and return its result."""
+    proc = session["proc"]
+    session_dir = session["session_dir"]
+    result_path = session["result_path"]
+    metadata_path = session["metadata_path"]
+
+    try:
+        proc.wait()
+        if not result_path.exists():
+            return None
+
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+        if not result.get("ok"):
+            return None
+
+        images = _collect_outputs(session_dir, result)
+        if not images:
+            return None
+
+        png_only = bool(result.get("pngOnly"))
+        if not png_only and not metadata_path.exists():
+            return None
+
+        metadata = (
+            None
+            if png_only
+            else json.loads(metadata_path.read_text(encoding="utf-8"))
+        )
+        return {
+            "image": images[0]["image"],
+            "images": images,
+            "metadata": metadata,
+            "clipboard_image": bool(result.get("copyImageToClipboard")),
+            "png_only": png_only,
+        }
+    finally:
+        shutil.rmtree(session_dir, ignore_errors=True)
 
 
 def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
@@ -104,13 +211,23 @@ def annotate_image(root, image_np, event_queue, commit_event="shot_edit"):
         result = json.loads(result_path.read_text(encoding="utf-8"))
         if not result.get("ok"):
             return None
-        if not output_path.exists() or not metadata_path.exists():
+        images = _collect_outputs(session_dir, result)
+        if not images:
             return tk_annotate_image(root, image_np, event_queue, commit_event)
 
-        annotated = np.array(Image.open(output_path).convert("RGB"))
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        png_only = bool(result.get("pngOnly"))
+        if not png_only and not metadata_path.exists():
+            return tk_annotate_image(root, image_np, event_queue, commit_event)
+
+        metadata = (
+            None
+            if png_only
+            else json.loads(metadata_path.read_text(encoding="utf-8"))
+        )
         return {
-            "image": annotated,
+            "image": images[0]["image"],
+            "images": images,
             "metadata": metadata,
-            "clipboard_image": bool(result.get("clipboardImage")),
+            "clipboard_image": bool(result.get("copyImageToClipboard")),
+            "png_only": png_only,
         }

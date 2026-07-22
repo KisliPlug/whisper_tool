@@ -15,6 +15,7 @@ VOICE_DEFAULTS = {
     "language": "auto",
     "allowed_languages": ["ru", "en"],
     "input_device": None,
+    "input_sample_rate": "auto",
     "input_keepalive_ms": 15000,
     "model_size": "medium",
     "device": "auto",
@@ -23,8 +24,10 @@ VOICE_DEFAULTS = {
     "sample_rate": 16000,
     "min_duration": 0.5,
     "sound_feedback": True,
-    "insert_mode": "clipboard",
+    "insert_mode": "typing",
+    "paste_hotkey": "ctrl_v",
     "stream_interval": 1.0,
+    "endpoint_monitor_path": "endpoints.json",
 }
 
 SCREEN_DEFAULTS = {
@@ -57,6 +60,7 @@ class Config:
     language: str = VOICE_DEFAULTS["language"]
     allowed_languages: list[str] = field(default_factory=lambda: list(VOICE_DEFAULTS["allowed_languages"]))
     input_device: str | int | None = VOICE_DEFAULTS["input_device"]
+    input_sample_rate: int | str | None = VOICE_DEFAULTS["input_sample_rate"]
     input_keepalive_ms: int = VOICE_DEFAULTS["input_keepalive_ms"]
     model_size: str = VOICE_DEFAULTS["model_size"]
     device: str = VOICE_DEFAULTS["device"]
@@ -66,7 +70,9 @@ class Config:
     min_duration: float = VOICE_DEFAULTS["min_duration"]
     sound_feedback: bool = VOICE_DEFAULTS["sound_feedback"]
     insert_mode: str = VOICE_DEFAULTS["insert_mode"]
+    paste_hotkey: str = VOICE_DEFAULTS["paste_hotkey"]
     stream_interval: float = VOICE_DEFAULTS["stream_interval"]
+    endpoint_monitor_path: str = VOICE_DEFAULTS["endpoint_monitor_path"]
     screen: ScreenConfig = field(default_factory=ScreenConfig)
 
     @classmethod

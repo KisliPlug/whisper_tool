@@ -54,10 +54,27 @@ The first Whisper model load downloads the selected model automatically.
 python main.py
 ```
 
+Run in the background with the tray supervisor:
+
+```powershell
+.\Start WHISPER.cmd
+```
+
+The tray icon keeps Whisper alive without an open terminal. Its menu opens
+`activity.log`, stdout/stderr logs under `logs\`, restarts Whisper, or stops it.
+If the Python process crashes, the tray restarts it automatically up to five
+times per minute before giving up and turning the icon red.
+
 With a custom config:
 
 ```powershell
 python main.py --config my_config.yaml
+```
+
+List microphone devices without starting Whisper:
+
+```powershell
+python main.py --list-input-devices
 ```
 
 ## Default Hotkeys
@@ -70,7 +87,7 @@ python main.py --config my_config.yaml
 | Screen recording | Tap `F20` to select/start, tap `F20` again to stop |
 | Plain screenshot | Tap `F17`, select region |
 | Annotated screenshot | Tap `F18`, select region, edit, tap `F18` again to commit |
-| Exit app | `Ctrl+C` in the terminal |
+| Exit app | `Ctrl+C` in the terminal, or tray icon -> `Stop Whisper` |
 
 Hotkeys are configured in `config.yaml`.
 
@@ -82,6 +99,8 @@ Important config keys:
 
 ```yaml
 hotkey: "f21"
+input_device: null
+input_sample_rate: "auto"
 language: "auto"
 allowed_languages: ["ru", "en"]
 model_size: "medium"
@@ -89,6 +108,11 @@ device: "auto"
 compute_type: "float16"
 insert_mode: "clipboard"
 ```
+
+`input_device` can be `null` for the Windows default microphone, an integer
+device index from `python main.py --list-input-devices`, or a device name
+substring. `input_sample_rate: "auto"` opens the microphone at its default
+capture rate and resamples to `sample_rate` for Whisper.
 
 Supported model sizes include `tiny`, `base`, `small`, `medium`, and `large-v3`.
 
@@ -159,11 +183,13 @@ Annotated screenshot:
 2. Select a region on a frozen snapshot.
 3. The Electron annotator opens above other windows.
 4. Draw notes, shapes, arrows, text, and markups.
-5. Tap `screenshot_edit_hotkey` again or click Save.
+5. Click Save in that annotator window.
 6. The app saves `screenshot.png` and `annotations.json`.
 7. The output folder path is copied to the clipboard.
 
-Use `Save to Clipboard` instead of `Save` when you want the edited image itself on the clipboard. The image and metadata are still saved to disk, but Python will not overwrite the clipboard with the output folder path.
+You can open multiple annotator windows at the same time. Each window saves independently when it closes; the clipboard is updated by the most recently saved screenshot or annotation folder.
+
+All screenshot save paths update the clipboard with the saved file or folder path. If multiple annotator windows are open, the one saved last wins.
 
 Relevant config:
 
@@ -200,8 +226,9 @@ Annotator controls:
 | Undo/redo | `Ctrl+Z`, `Ctrl+Y` |
 | Copy/cut/paste objects | `Ctrl+C`, `Ctrl+X`, `Ctrl+V` when not editing text |
 | Delete selection | `Delete` or `Backspace` when not editing text |
-| Save annotated screenshot | Tap `F18` again or click Save |
-| Save edited image to clipboard | Click `Save to Clipboard` |
+| Save annotated screenshot | Click Save |
+| Save clean PNG without JSON | Click `Save as PNG` |
+| Copy saved result path | Any save action |
 
 The Electron window title is `Whisper Screenshot Annotator`. On this machine, GlazeWM is configured to ignore that title so the editor floats instead of being tiled.
 
@@ -267,6 +294,7 @@ Top-level keys:
 | `language` | Voice recognition language, or `auto` |
 | `allowed_languages` | Allow-list for auto language detection |
 | `input_device` | Optional microphone index or name |
+| `input_sample_rate` | Microphone capture sample rate, or `auto` |
 | `input_keepalive_ms` | Keep mic stream warm after recording |
 | `model_size` | Whisper model size |
 | `device` | `auto`, `cuda`, or `cpu` |

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeImage } from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -81,25 +81,54 @@ ipcMain.handle("annotator:checkSignal", async () => {
 });
 
 ipcMain.handle("annotator:save", async (_event, payload) => {
-  const imageBuffer = Buffer.from(payload.imageBase64, "base64");
-  let clipboardImage = false;
-  if (payload.copyImageToClipboard) {
-    clipboard.writeImage(nativeImage.createFromBuffer(imageBuffer));
-    clipboardImage = true;
+  const pngOnly = Boolean(payload.pngOnly);
+  const copyImageToClipboard = Boolean(payload.copyImageToClipboard);
+  const rawImages = Array.isArray(payload.images) && payload.images.length
+    ? payload.images
+    : [{ name: "output.png", base64: payload.imageBase64 }];
+
+  const outputs = [];
+  for (const entry of rawImages) {
+    if (!entry || !entry.base64) continue;
+    const safeName = sanitizeName(entry.name || "output.png");
+    const fullPath = path.join(sessionDir, safeName);
+    await fs.writeFile(fullPath, Buffer.from(entry.base64, "base64"));
+    outputs.push({
+      file: safeName,
+      noteId: entry.noteId ?? null,
+      noteName: entry.noteName ?? null
+    });
   }
-  await fs.writeFile(path.join(sessionDir, "output.png"), imageBuffer);
-  await fs.writeFile(
-    path.join(sessionDir, "annotations.json"),
-    JSON.stringify(payload.metadata, null, 2),
-    "utf8"
-  );
+
+  if (!pngOnly && payload.metadata) {
+    await fs.writeFile(
+      path.join(sessionDir, "annotations.json"),
+      JSON.stringify(payload.metadata, null, 2),
+      "utf8"
+    );
+  }
+
   await fs.writeFile(
     resultPath,
-    JSON.stringify({ ok: true, clipboardImage }, null, 2),
+    JSON.stringify(
+      {
+        ok: true,
+        pngOnly,
+        copyImageToClipboard,
+        outputs
+      },
+      null,
+      2
+    ),
     "utf8"
   );
   app.exit(0);
 });
+
+function sanitizeName(name) {
+  const base = String(name).replace(/[\\/]/g, "_").replace(/[\x00-\x1f]/g, "");
+  return base.length ? base : "output.png";
+}
 
 ipcMain.handle("annotator:cancel", async () => {
   await fs.writeFile(resultPath, JSON.stringify({ ok: false }, null, 2), "utf8");

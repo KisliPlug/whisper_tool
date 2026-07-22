@@ -4,6 +4,7 @@ import {
   Circle,
   Clipboard,
   Eraser,
+  FileImage,
   Grid3X3,
   MousePointer2,
   PenLine,
@@ -13,8 +14,7 @@ import {
   Square,
   StickyNote,
   Triangle,
-  Type,
-  X
+  Type
 } from "lucide-react";
 import "./styles.css";
 
@@ -176,6 +176,12 @@ function preserveLiveText(target, current) {
     return live ? { ...item, text: live.text } : item;
   });
   return next;
+}
+
+function scrollTextareaToBottom(target) {
+  requestAnimationFrame(() => {
+    target.scrollTop = target.scrollHeight;
+  });
 }
 
 function useHistory(initial) {
@@ -700,19 +706,77 @@ export default function App() {
     }
   };
 
-  const save = async ({ copyImageToClipboard = false } = {}) => {
-    if (!request || !imgRef.current) return;
+  const renderBaseCanvas = () => {
     const canvas = document.createElement("canvas");
     canvas.width = request.size.width;
     canvas.height = request.size.height;
     const ctx = canvas.getContext("2d");
     ctx.drawImage(imgRef.current, 0, 0, canvas.width, canvas.height);
-    drawItems(ctx, state.items);
-    const imageBase64 = canvas.toDataURL("image/png").split(",")[1];
+    return { canvas, ctx };
+  };
+
+  const renderNotePng = (noteId) => {
+    const { canvas, ctx } = renderBaseCanvas();
+    const items = state.items.filter((item) => item.noteId === noteId);
+    for (const item of items) drawItemOnCanvas(ctx, item);
+    return canvas.toDataURL("image/png").split(",")[1];
+  };
+
+  const noteSlug = (note, index) => {
+    const fallback = `note_${index + 1}`;
+    const raw = (note.name || "").trim();
+    if (!raw) return fallback;
+    const slug = raw
+      .replace(/[^\p{L}\p{N}_-]+/gu, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 40);
+    return slug || fallback;
+  };
+
+  const save = async ({ copyImageToClipboard = false, pngOnly = false } = {}) => {
+    if (!request || !imgRef.current) return;
+
+    if (!pngOnly && !copyImageToClipboard) {
+      const { canvas } = renderBaseCanvas();
+      const imageBase64 = canvas.toDataURL("image/png").split(",")[1];
+      await window.annotatorApi.save({
+        images: [{ name: "output.png", base64: imageBase64 }],
+        metadata: buildMetadata(state, request.size),
+        copyImageToClipboard: false,
+        pngOnly: false
+      });
+      return;
+    }
+
+    const notesWithContent = state.notes.filter((note) => {
+      const hasItems = state.items.some((item) => item.noteId === note.id);
+      const hasText = (note.text || "").trim().length > 0;
+      return hasItems || hasText;
+    });
+    const targetNotes = notesWithContent.length ? notesWithContent : [state.notes[0]];
+    const usedNames = new Set();
+    const images = targetNotes.map((note, index) => {
+      let stem = noteSlug(note, index);
+      let candidate = targetNotes.length === 1 ? "output" : `output_${stem}`;
+      let suffix = 2;
+      while (usedNames.has(candidate)) {
+        candidate = `output_${stem}_${suffix}`;
+        suffix += 1;
+      }
+      usedNames.add(candidate);
+      return {
+        name: `${candidate}.png`,
+        base64: renderNotePng(note.id),
+        noteId: note.id,
+        noteName: note.name || `Note ${note.id}`
+      };
+    });
+
     await window.annotatorApi.save({
-      imageBase64,
-      metadata: buildMetadata(state, request.size),
-      copyImageToClipboard
+      images,
+      metadata: null,
+      copyImageToClipboard,
+      pngOnly: true
     });
   };
 
@@ -767,20 +831,20 @@ export default function App() {
             className="noteText"
             value={activeNote?.text || ""}
             placeholder="Note text for the model..."
-            onChange={(e) => updateActiveNoteText(e.target.value)}
+            onFocus={(e) => {
+              e.currentTarget.scrollTop = 0;
+            }}
+            onChange={(e) => {
+              updateActiveNoteText(e.target.value);
+              scrollTextareaToBottom(e.currentTarget);
+            }}
           />
           <div className="topActions">
-            <button
-              className="toolPill"
-              onClick={toggleWheel}
-              title="Open tool wheel"
-            >
-              {toolIcon(tool)}
-              {TOOL_LABELS[tool]}
-            </button>
-            <button className="ghostButton" onClick={() => window.annotatorApi.cancel()}><X size={16} /> Cancel</button>
             <button className="clipboardButton" onClick={() => save({ copyImageToClipboard: true })}>
               <Clipboard size={16} /> Save to Clipboard
+            </button>
+            <button className="pngButton" onClick={() => save({ pngOnly: true })}>
+              <FileImage size={16} /> Save as PNG
             </button>
             <button className="saveButton" onClick={() => save()}><Save size={16} /> Save</button>
           </div>
@@ -1304,9 +1368,15 @@ function ItemSvg({ item, selected, preview, onTextChange, onTextFocus }) {
           className={`inlineText ${selected ? "selected" : ""}`}
           style={{ color: item.color, fontSize: item.fontSize }}
           value={item.text}
-          onFocus={onTextFocus}
+          onFocus={(e) => {
+            e.currentTarget.scrollTop = 0;
+            onTextFocus?.();
+          }}
           onPointerDown={(e) => e.stopPropagation()}
-          onChange={(e) => onTextChange(e.target.value)}
+          onChange={(e) => {
+            onTextChange(e.target.value);
+            scrollTextareaToBottom(e.currentTarget);
+          }}
           placeholder="Type..."
         />
       </foreignObject>
@@ -1422,80 +1492,115 @@ function offsetItem(item, dx, dy) {
   return item;
 }
 
-function drawItems(ctx, items) {
-  for (const item of items) {
-    ctx.save();
-    ctx.strokeStyle = item.color;
-    ctx.fillStyle = item.color;
-    ctx.lineWidth = item.width || 1;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    if (item.type === "pen") {
+function drawItemOnCanvas(ctx, item) {
+  if (!item) return;
+  ctx.save();
+  ctx.strokeStyle = item.color || "#ff2a2a";
+  ctx.fillStyle = item.color || "#ff2a2a";
+  ctx.lineWidth = item.width || 4;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (item.type === "pen") {
+    const pts = item.points || [];
+    if (pts.length >= 2) {
       ctx.beginPath();
-      item.points.forEach((p, index) => (index ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
       ctx.stroke();
-    } else if (item.type === "line" || item.type === "arrow") {
-      ctx.beginPath();
-      ctx.moveTo(item.start.x, item.start.y);
-      ctx.lineTo(item.end.x, item.end.y);
-      ctx.stroke();
-      if (item.type === "arrow") drawArrowHead(ctx, item);
-    } else if (item.type === "rect") {
-      ctx.strokeRect(item.box.x, item.box.y, item.box.w, item.box.h);
-    } else if (item.type === "triangle") {
-      const points = trianglePointArray(item.box);
-      ctx.beginPath();
-      points.forEach((p, index) => (index ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-      ctx.closePath();
-      ctx.stroke();
-    } else if (item.type === "ellipse") {
-      ctx.beginPath();
-      ctx.ellipse(item.box.x + item.box.w / 2, item.box.y + item.box.h / 2, item.box.w / 2, item.box.h / 2, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (item.type === "text") {
-      ctx.font = `${item.fontSize}px Segoe UI, Arial, sans-serif`;
-      drawWrappedText(ctx, item.text, item.box.x, item.box.y, item.box.w, item.fontSize * 1.25);
     }
-    ctx.restore();
+  } else if (item.type === "line") {
+    ctx.beginPath();
+    ctx.moveTo(item.start.x, item.start.y);
+    ctx.lineTo(item.end.x, item.end.y);
+    ctx.stroke();
+  } else if (item.type === "arrow") {
+    ctx.beginPath();
+    ctx.moveTo(item.start.x, item.start.y);
+    ctx.lineTo(item.end.x, item.end.y);
+    ctx.stroke();
+    drawArrowHead(ctx, item.start, item.end, item.width || 4);
+  } else if (item.type === "rect") {
+    ctx.strokeRect(item.box.x, item.box.y, item.box.w, item.box.h);
+  } else if (item.type === "triangle") {
+    const pts = trianglePointArray(item.box);
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.lineTo(pts[2].x, pts[2].y);
+    ctx.closePath();
+    ctx.stroke();
+  } else if (item.type === "ellipse") {
+    ctx.beginPath();
+    ctx.ellipse(
+      item.box.x + item.box.w / 2,
+      item.box.y + item.box.h / 2,
+      Math.max(0.5, item.box.w / 2),
+      Math.max(0.5, item.box.h / 2),
+      0,
+      0,
+      Math.PI * 2
+    );
+    ctx.stroke();
+  } else if (item.type === "text") {
+    drawTextOnCanvas(ctx, item);
   }
+  ctx.restore();
 }
 
-function drawArrowHead(ctx, item) {
-  const angle = Math.atan2(item.end.y - item.start.y, item.end.x - item.start.x);
-  const size = Math.max(10, item.width * 3);
+function drawArrowHead(ctx, start, end, width) {
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const len = Math.hypot(dx, dy);
+  if (len < 1) return;
+  const size = Math.max(8, width * 3);
+  const ux = dx / len;
+  const uy = dy / len;
+  const px = -uy;
+  const py = ux;
+  const baseX = end.x - ux * size;
+  const baseY = end.y - uy * size;
   ctx.beginPath();
-  ctx.moveTo(item.end.x, item.end.y);
-  ctx.lineTo(item.end.x - size * Math.cos(angle - Math.PI / 6), item.end.y - size * Math.sin(angle - Math.PI / 6));
-  ctx.lineTo(item.end.x - size * Math.cos(angle + Math.PI / 6), item.end.y - size * Math.sin(angle + Math.PI / 6));
+  ctx.moveTo(end.x, end.y);
+  ctx.lineTo(baseX + px * size * 0.5, baseY + py * size * 0.5);
+  ctx.lineTo(baseX - px * size * 0.5, baseY - py * size * 0.5);
   ctx.closePath();
   ctx.fill();
 }
 
-function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
-  let line = "";
-  let yy = y;
-  for (const paragraph of text.split("\n")) {
-    const words = paragraph.split(" ");
-    for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width <= maxWidth) {
-        line = test;
+function drawTextOnCanvas(ctx, item) {
+  const fontSize = item.fontSize || 20;
+  ctx.fillStyle = item.color || "#ff2a2a";
+  ctx.font = `${fontSize}px "Segoe UI", Inter, system-ui, sans-serif`;
+  ctx.textBaseline = "top";
+  const lineHeight = Math.round(fontSize * 1.25);
+  const lines = wrapTextLines(ctx, item.text || "", Math.max(20, item.box.w));
+  for (let i = 0; i < lines.length; i += 1) {
+    ctx.fillText(lines[i], item.box.x, item.box.y + i * lineHeight);
+  }
+}
+
+function wrapTextLines(ctx, text, maxWidth) {
+  const result = [];
+  const paragraphs = String(text).split("\n");
+  for (const para of paragraphs) {
+    if (!para) {
+      result.push("");
+      continue;
+    }
+    const tokens = para.match(/\s+|\S+/g) || [];
+    let current = "";
+    for (const token of tokens) {
+      const candidate = current + token;
+      if (current && ctx.measureText(candidate).width > maxWidth) {
+        result.push(current.replace(/\s+$/, ""));
+        current = /^\s+$/.test(token) ? "" : token;
       } else {
-        if (line) {
-          ctx.fillText(line, x, yy);
-          yy += lineHeight;
-        }
-        line = word;
+        current = candidate;
       }
     }
-    if (line) {
-      ctx.fillText(line, x, yy);
-      yy += lineHeight;
-      line = "";
-    } else {
-      yy += lineHeight;
-    }
+    if (current.length || result.length === 0) result.push(current);
   }
+  return result;
 }
 
 function buildMetadata(state, size) {

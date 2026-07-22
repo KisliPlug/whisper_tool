@@ -107,6 +107,7 @@ button {
 .wideButton,
 .ghostButton,
 .clipboardButton,
+.pngButton,
 .saveButton,
 .noteAdd,
 .iconButton,
@@ -123,6 +124,7 @@ button {
 .wideButton:hover,
 .ghostButton:hover,
 .clipboardButton:hover,
+.pngButton:hover,
 .saveButton:hover,
 .noteAdd:hover,
 .iconButton:hover,
@@ -223,7 +225,7 @@ input[type="range"] {
 
 .topbar {
   display: grid;
-  grid-template-columns: minmax(170px, auto) minmax(116px, auto) minmax(110px, 180px) minmax(220px, 1fr) auto;
+  grid-template-columns: minmax(140px, auto) minmax(96px, 160px) minmax(96px, 150px) minmax(160px, 1fr) minmax(300px, 420px);
   gap: 10px;
   align-items: center;
   padding: 10px 12px;
@@ -314,11 +316,16 @@ input[type="range"] {
 
 .topActions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 420px;
 }
 
 .ghostButton,
 .clipboardButton,
+.pngButton,
 .saveButton,
 .toolPill {
   display: flex;
@@ -326,6 +333,7 @@ input[type="range"] {
   align-items: center;
   min-height: 36px;
   padding: 8px 11px;
+  white-space: nowrap;
 }
 
 .toolPill {
@@ -350,6 +358,21 @@ input[type="range"] {
   color: #12384d;
   background: #d8ebf4;
   border-color: #6fa5bd;
+}
+
+.pngButton {
+  color: #3d2f5f;
+  font-weight: 700;
+  background: #eee9fb;
+  border: 1px solid #b6a5d7;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.pngButton:hover {
+  color: #342753;
+  background: #e3daf7;
+  border-color: #9d88c8;
 }
 
 .saveButton {
@@ -472,7 +495,8 @@ input[type="range"] {
   height: 100%;
   min-height: 100%;
   padding: 0;
-  overflow: visible;
+  overflow: auto;
+  overscroll-behavior: contain;
   color: currentColor;
   line-height: 1.25;
   resize: none;
@@ -482,6 +506,11 @@ input[type="range"] {
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
   white-space: pre-wrap;
   word-break: break-word;
+  scrollbar-width: none;
+}
+
+.inlineText::-webkit-scrollbar {
+  display: none;
 }
 
 .inlineText::placeholder {

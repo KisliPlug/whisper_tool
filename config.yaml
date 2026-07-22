@@ -32,7 +32,16 @@ allowed_languages:
 
 # Optional microphone input device override.
 # Use null for the Windows default input device.
-input_device: null
+# Run `python main.py --list-input-devices` to see microphone indexes.
+# You can set an integer index or a name substring, for example:
+# input_device: 12
+# input_device: "Microphone Array"
+# Current working USB mic on this machine. Use null to follow Windows default.
+input_device: 3
+
+# Microphone capture sample rate.
+# auto uses the selected device default rate and resamples to sample_rate.
+input_sample_rate: "auto"
 
 # Keep the input stream open briefly after recording so Bluetooth
 # microphones do not renegotiate on every hotkey press.
@@ -65,8 +74,22 @@ stream_interval: 2.0
 sound_feedback: true
 
 # Text insertion method: clipboard or typing.
+# clipboard + shift_insert is the most reliable path through RDP, where
+# KEYEVENTF_UNICODE (typing) is often dropped by the virtual keyboard
+# driver and Ctrl+V can be intercepted by the RDP client.
 insert_mode: "clipboard"
 
+# Paste keystroke after dictation: shift_insert, ctrl_v, or ctrl_shift_v.
+#   ctrl_shift_v — terminal/TUI paste (Windows Terminal binds paste here;
+#                  plain Ctrl+V is passed through to the running program).
+#   ctrl_v       — standard GUI paste (editors, browsers, chat apps).
+#   shift_insert — universal fallback; works in most GUI apps and survives
+#                  RDP, but depends on the terminal keeping its default.
+paste_hotkey: "ctrl_shift_v"
+
+# JSON file with HTTP endpoints to monitor.
+# Each endpoint interval must be 3, 5, or 10 minutes.
+endpoint_monitor_path: "endpoints.json"
 
 # Screen capture tools.
 screen:

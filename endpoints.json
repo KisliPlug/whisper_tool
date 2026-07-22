@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "default_interval_minutes": 5,
+  "request_timeout_seconds": 8,
+  "endpoints": [
+    {
+      "name": "PipeEX ping",
+      "url": "https://pipeex.org/api/ping",
+      "interval_minutes": 5,
+      "enabled": true
+    }
+  ]
+}
