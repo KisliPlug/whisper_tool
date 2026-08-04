@@ -7,10 +7,152 @@
 [CmdletBinding()]
 param(
   [string]$Config = "config.yaml",
-  [int]$RestartDelaySeconds = 2
+  [int]$RestartDelaySeconds = 2,
+  [switch]$CheckPython
 )
 
 $ErrorActionPreference = "Stop"
+$script:Root = $PSScriptRoot
+if (-not $script:Root) { $script:Root = (Get-Location).Path }
+$script:RequiredPythonModules = @(
+  "pyperclip", "yaml", "numpy", "sounddevice", "faster_whisper",
+  "mss", "PIL", "imageio", "colorama"
+)
+
+function Quote-Arg {
+  param([string]$Value)
+  if ($Value -notmatch '[\s"]') { return $Value }
+  return '"' + $Value.Replace('"', '\"') + '"'
+}
+
+function Invoke-CapturedProcess {
+  param([string]$FilePath, [string[]]$Arguments)
+  $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+  $startInfo.FileName = $FilePath
+  $startInfo.Arguments = ($Arguments | ForEach-Object { Quote-Arg $_ }) -join " "
+  $startInfo.UseShellExecute = $false
+  $startInfo.CreateNoWindow = $true
+  $startInfo.RedirectStandardOutput = $true
+  $startInfo.RedirectStandardError = $true
+  $process = New-Object System.Diagnostics.Process
+  $process.StartInfo = $startInfo
+  [void]$process.Start()
+  $stdout = $process.StandardOutput.ReadToEnd()
+  $stderr = $process.StandardError.ReadToEnd()
+  $process.WaitForExit()
+  return [pscustomobject]@{ ExitCode = $process.ExitCode; Stdout = $stdout; Stderr = $stderr }
+}
+
+function Add-PythonCandidate {
+  param(
+    [System.Collections.Generic.List[string]]$Candidates,
+    [System.Collections.Generic.HashSet[string]]$Seen,
+    [string]$Path
+  )
+  if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return }
+  $fullPath = [System.IO.Path]::GetFullPath($Path)
+  if ($Seen.Add($fullPath)) { $Candidates.Add($fullPath) }
+}
+
+function Get-PythonCandidates {
+  $candidates = New-Object 'System.Collections.Generic.List[string]'
+  $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+  $warnings = New-Object 'System.Collections.Generic.List[string]'
+  Add-PythonCandidate $candidates $seen (Join-Path $script:Root ".venv\Scripts\python.exe")
+  Add-PythonCandidate $candidates $seen (Join-Path $script:Root "venv\Scripts\python.exe")
+
+  $python = Get-Command "python.exe" -ErrorAction SilentlyContinue
+  if ($python) { Add-PythonCandidate $candidates $seen $python.Source }
+
+  $py = Get-Command "py.exe" -ErrorAction SilentlyContinue
+  if ($py) {
+    try {
+      $listing = Invoke-CapturedProcess $py.Source @("-0p")
+      if ($listing.ExitCode -ne 0) {
+        $warnings.Add("py.exe -0p failed: $($listing.Stderr.Trim())")
+      } else {
+        foreach ($line in ($listing.Stdout -split "`r?`n")) {
+          if ($line -match '([A-Za-z]:\\.*?python(?:w)?\.exe)\s*$') {
+            Add-PythonCandidate $candidates $seen $Matches[1]
+          }
+        }
+      }
+    } catch {
+      $warnings.Add("py.exe -0p failed: $($_.Exception.Message)")
+    }
+  }
+  return [pscustomobject]@{ Paths = $candidates.ToArray(); Warnings = $warnings.ToArray() }
+}
+
+function Invoke-PythonProbe {
+  param([string]$FilePath)
+  $imports = [ordered]@{}
+  foreach ($module in $script:RequiredPythonModules) { $imports[$module] = $false }
+  $names = ($script:RequiredPythonModules | ForEach-Object { '"' + $_ + '"' }) -join ","
+  $code = "import importlib.util,json,sys; names=[$names]; imports={name: importlib.util.find_spec(name) is not None for name in names}; print(json.dumps({'version':[sys.version_info.major,sys.version_info.minor],'version_text':sys.version.split()[0],'imports':imports}))"
+
+  try {
+    $result = Invoke-CapturedProcess $FilePath @("-c", $code)
+    if ($result.ExitCode -ne 0) {
+      return [pscustomobject]@{ Passed = $false; Version = "unknown"; Imports = $imports; Reason = "probe exited $($result.ExitCode): $($result.Stderr.Trim())" }
+    }
+    $payload = $result.Stdout.Trim() | ConvertFrom-Json
+  } catch {
+    return [pscustomobject]@{ Passed = $false; Version = "unknown"; Imports = $imports; Reason = "probe failed: $($_.Exception.Message)" }
+  }
+
+  foreach ($module in $script:RequiredPythonModules) { $imports[$module] = [bool]$payload.imports.$module }
+  $versionSupported = ([int]$payload.version[0] -gt 3) -or
+    (([int]$payload.version[0] -eq 3) -and ([int]$payload.version[1] -ge 10))
+  $missing = @($script:RequiredPythonModules | Where-Object { -not $imports[$_] })
+  $problems = @()
+  if (-not $versionSupported) { $problems += "Python $($payload.version_text) is below 3.10" }
+  if ($missing.Count -gt 0) { $problems += "missing modules: $($missing -join ', ')" }
+  return [pscustomobject]@{
+    Passed = ($problems.Count -eq 0)
+    Version = [string]$payload.version_text
+    Imports = $imports
+    Reason = $problems -join "; "
+  }
+}
+
+function Resolve-Python {
+  $discovery = Get-PythonCandidates
+  $rejections = New-Object 'System.Collections.Generic.List[string]'
+  foreach ($warning in $discovery.Warnings) { $rejections.Add($warning) }
+  foreach ($path in $discovery.Paths) {
+    $probe = Invoke-PythonProbe $path
+    if ($probe.Passed) {
+      $spec = @{ FilePath = $path; PrefixArgs = @() }
+      return [pscustomobject]@{ PythonSpec = $spec; Probe = $probe; Rejections = $rejections.ToArray() }
+    }
+    $rejections.Add("Python candidate rejected: $path ($($probe.Reason))")
+  }
+  return [pscustomobject]@{ PythonSpec = $null; Probe = $null; Rejections = $rejections.ToArray() }
+}
+
+function Write-PythonCheckResult {
+  $resolution = Resolve-Python
+  if ($resolution.PythonSpec) {
+    $script:PythonCheckExitCode = 0
+    [pscustomobject]@{
+      ok = $true
+      executable = $resolution.PythonSpec.FilePath
+      imports = $resolution.Probe.Imports
+    } | ConvertTo-Json -Depth 4 -Compress
+    return
+  }
+  $script:PythonCheckExitCode = 1
+  $imports = [ordered]@{}
+  foreach ($module in $script:RequiredPythonModules) { $imports[$module] = $false }
+  [pscustomobject]@{ ok = $false; executable = $null; imports = $imports } |
+    ConvertTo-Json -Depth 4 -Compress
+}
+
+if ($CheckPython) {
+  Write-PythonCheckResult
+  exit $script:PythonCheckExitCode
+}
 
 # Windows environment blocks can contain both Path and PATH. Windows PowerShell
 # 5.1 Start-Process rejects those case-duplicate keys while building a child
@@ -26,8 +168,6 @@ if ($pathKeys.Count -gt 1) {
   }
 }
 
-$script:Root = $PSScriptRoot
-if (-not $script:Root) { $script:Root = (Get-Location).Path }
 $script:MainPath = Join-Path $script:Root "main.py"
 $script:ConfigPath = if ([System.IO.Path]::IsPathRooted($Config)) { $Config } else { Join-Path $script:Root $Config }
 $script:LogDir = Join-Path $script:Root "logs"
@@ -57,6 +197,21 @@ function Write-Log {
   try { Add-Content -LiteralPath $script:TrayLog -Value $line -Encoding utf8 } catch { }
 }
 
+function Set-PythonSpec {
+  $resolution = Resolve-Python
+  foreach ($rejection in $resolution.Rejections) { Write-Log $rejection }
+  if (-not $resolution.PythonSpec) {
+    $detail = if ($resolution.Rejections.Count -gt 0) {
+      $resolution.Rejections -join "; "
+    } else {
+      "no interpreter candidates were found"
+    }
+    throw "No usable Python 3.10+ interpreter was found: $detail"
+  }
+  $script:PythonSpec = $resolution.PythonSpec
+  Write-Log "Python selected: $($script:PythonSpec.FilePath) (version $($resolution.Probe.Version))"
+}
+
 Write-Log "=== Whisper tray starting (root=$($script:Root), config=$($script:ConfigPath)) ==="
 
 $script:SingleInstanceCreated = $false
@@ -64,32 +219,6 @@ $script:Mutex = New-Object System.Threading.Mutex($true, "Local\WHISPER_SCREEN_T
 if (-not $script:SingleInstanceCreated) {
   Write-Log "Another tray instance is already running -> exiting."
   exit 0
-}
-
-function Quote-Arg {
-  param([string]$Value)
-  if ($Value -notmatch '[\s"]') { return $Value }
-  return '"' + $Value.Replace('"', '\"') + '"'
-}
-
-function Resolve-Python {
-  $candidates = @(
-    (Join-Path $script:Root ".venv\Scripts\python.exe"),
-    (Join-Path $script:Root "venv\Scripts\python.exe")
-  )
-  foreach ($p in $candidates) {
-    if (Test-Path -LiteralPath $p) {
-      return @{ FilePath = $p; PrefixArgs = @() }
-    }
-  }
-
-  $python = Get-Command "python.exe" -ErrorAction SilentlyContinue
-  if ($python) { return @{ FilePath = $python.Source; PrefixArgs = @() } }
-
-  $py = Get-Command "py.exe" -ErrorAction SilentlyContinue
-  if ($py) { return @{ FilePath = $py.Source; PrefixArgs = @("-3") } }
-
-  throw "Python was not found. Install Python 3.10+ or create .venv/venv in this repo."
 }
 
 function Resolve-ConfiguredOutputDir {
@@ -146,7 +275,7 @@ function Find-RunningWhisper {
 }
 
 function Start-Whisper {
-  if ($script:PythonSpec -eq $null) { $script:PythonSpec = Resolve-Python }
+  if ($script:PythonSpec -eq $null) { Set-PythonSpec }
   Remove-Item -LiteralPath $script:ShutdownFile -Force -ErrorAction SilentlyContinue
 
   Set-Content -LiteralPath $script:OutLog -Value "" -Encoding utf8
@@ -168,7 +297,7 @@ function Start-Whisper {
 }
 
 function Restore-FocusLockFallback {
-  if ($script:PythonSpec -eq $null) { $script:PythonSpec = Resolve-Python }
+  if ($script:PythonSpec -eq $null) { Set-PythonSpec }
   $code = @"
 from app import focus_lock
 try:
