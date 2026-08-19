@@ -30,14 +30,20 @@ allowed_languages:
   - "ru"
   - "en"
 
-# Optional microphone input device override.
-# Use null for the Windows default input device.
-# Run `python main.py --list-input-devices` to see microphone indexes.
-# You can set an integer index or a name substring, for example:
+# Preferred microphone. Only a preference: if it is missing or busy the app
+# falls back to the Windows default and then to any working microphone, and
+# the recording indicator shows which one is live.
+# Use null to follow the Windows default input device.
+# Run `python main.py --list-input-devices` to see the microphones.
+# An integer index or a name substring both work, for example:
 # input_device: 12
 # input_device: "Microphone Array"
-# Current working USB mic on this machine. Use null to follow Windows default.
-input_device: 3
+# NOTE: prefer a name substring over a numeric index — PortAudio indexes
+# reshuffle on this machine whenever Bluetooth headsets connect/disconnect.
+# The tray's Microphone menu overrides this at runtime (no restart) via
+# %LOCALAPPDATA%\WhisperScreenTools\whisper.input_device; its
+# "Use config.yaml" entry comes back to this setting.
+input_device: "HP 320"
 
 # Microphone capture sample rate.
 # auto uses the selected device default rate and resamples to sample_rate.
