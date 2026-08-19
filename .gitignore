@@ -45,3 +45,6 @@ Desktop.ini
 # Node / Electron annotator
 node_modules/
 npm-debug.log*
+
+# Agent scratch state
+.omo/
