@@ -287,7 +287,11 @@ class App:
     def _show_recording(self, mode: str) -> None:
         show = getattr(self.notifier, "show_recording", None)
         if show is not None:
-            show(mode, lambda: self.audio_recorder.current_level)
+            show(
+                mode,
+                lambda: self.audio_recorder.current_level,
+                self.audio_recorder.active_device_label,
+            )
 
     def _hide_recording(self) -> None:
         hide = getattr(self.notifier, "hide_recording", None)

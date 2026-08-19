@@ -193,13 +193,15 @@ class CommandNotifier:
         self,
         mode: str,
         level_provider: Callable[[], float],
+        device_label: str | None = None,
     ) -> None:
         """Show a live recording indicator (animated waveform bars).
 
         `mode` selects palette/label: "voice" or "command".
         `level_provider` is polled on the Tk thread to drive the animation.
+        `device_label` names the live microphone under the title.
         """
-        self._events.put(("show_rec", mode, level_provider))
+        self._events.put(("show_rec", mode, level_provider, device_label))
 
     def hide_recording(self) -> None:
         self._events.put(("hide_rec",))
@@ -233,8 +235,8 @@ class CommandNotifier:
                         ttl_ms=ttl_ms,
                     )
                 elif event[0] == "show_rec":
-                    _, mode, provider = event
-                    self._show_recording_window(mode, provider)
+                    _, mode, provider, device_label = event
+                    self._show_recording_window(mode, provider, device_label)
                 elif event[0] == "hide_rec":
                     self._hide_recording_window()
 
@@ -369,6 +371,7 @@ class CommandNotifier:
         self,
         mode: str,
         level_provider: Callable[[], float],
+        device_label: str | None = None,
     ) -> None:
         if self._root is None:
             return
@@ -400,6 +403,17 @@ class CommandNotifier:
             fg=palette.title_fg,
             bg=palette.accent,
         ).pack(padx=16, pady=(8, 4))
+
+        if device_label:
+            tk.Label(
+                body,
+                text=device_label,
+                font=("Segoe UI", 9),
+                fg=palette.muted_fg,
+                bg=palette.accent,
+                justify="center",
+                wraplength=320,
+            ).pack(padx=16, pady=(0, 6))
 
         canvas_w, canvas_h = 320, 72
         canvas = tk.Canvas(
