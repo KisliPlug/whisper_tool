@@ -57,12 +57,12 @@ from pathlib import Path
 from colorama import Fore, Style, init as colorama_init
 
 from app.config import Config
-from app.recorder import (
-    AudioRecorder,
-    audio_levels,
+from app.audio_devices import (
     list_input_devices,
+    match_input_devices,
     normalize_device_ref,
 )
+from app.recorder import AudioRecorder, audio_levels
 from app.transcriber import Transcriber
 from app.inserter import TextInserter
 from app.activity_log import get_logger
@@ -82,7 +82,7 @@ def print_status(msg: str, color: str = Fore.WHITE) -> None:
     print(f"  {color}[{timestamp()}]{Style.RESET_ALL} {msg}")
 
 
-def print_banner(config: Config, device: str) -> None:
+def print_banner(config: Config, device: str, microphone: str) -> None:
     gpu_icon = "✓ CUDA" if device == "cuda" else "CPU"
     print()
 
@@ -94,8 +94,7 @@ def print_banner(config: Config, device: str) -> None:
     print(f"    Language       : {Fore.YELLOW}{config.language}{Style.RESET_ALL}")
     if config.language == "auto" and config.allowed_languages:
         print(f"    Allowed langs  : {Fore.YELLOW}{', '.join(config.allowed_languages)}{Style.RESET_ALL}")
-    mic = config.input_device if config.input_device is not None else "system default"
-    print(f"    Microphone     : {Fore.YELLOW}{mic}{Style.RESET_ALL} (capture sr: {config.input_sample_rate})")
+    print(f"    Microphone     : {Fore.YELLOW}{microphone}{Style.RESET_ALL} (capture sr: {config.input_sample_rate})")
     print(f"    Device         : {Fore.YELLOW}{gpu_icon}{Style.RESET_ALL}")
     print(f"    Voice hotkey   : {Fore.GREEN}{config.hotkey.upper()}{Style.RESET_ALL} (hold to record)")
     print(f"    Command hotkey : {Fore.GREEN}{config.command_hotkey.upper()}{Style.RESET_ALL} (hold, speak a command, release)")
@@ -182,6 +181,7 @@ class App:
         self.log = get_logger(Path(config.screen.output_dir).expanduser())
 
         # Voice subsystem
+        self._input_device = normalize_device_ref(config.input_device)
         self.audio_recorder = self._create_audio_recorder()
         self.transcriber = Transcriber(
             model_size=config.model_size,
@@ -292,11 +292,24 @@ class App:
     def _create_audio_recorder(self) -> AudioRecorder:
         return AudioRecorder(
             sample_rate=self.config.sample_rate,
-            device=self.config.input_device,
+            device=self._input_device,
             input_sample_rate=self.config.input_sample_rate,
             keepalive_ms=self.config.input_keepalive_ms,
             log=self.log,
         )
+
+    def _describe_input_device(self, device: str | int | None) -> str:
+        """Best available name for a microphone reference."""
+        matches = match_input_devices(device)
+        if matches:
+            return matches[0].label
+        if device is None:
+            return "system default"
+        return str(device)
+
+    def _input_subject(self) -> str:
+        """Microphone name for the "Input:" line of a popup."""
+        return self.audio_recorder.active_device_label
 
     def _start_audio_for_mode(self, mode: str) -> bool:
         recorder = self.audio_recorder
@@ -339,7 +352,7 @@ class App:
                 ),
                 ok=False,
                 subject_label="Input",
-                subject=str(self.config.input_device or "<default input>"),
+                subject=self._input_subject(),
             )
             return False
 
@@ -364,7 +377,7 @@ class App:
                 message=f"Could not start microphone recording: {error}",
                 ok=False,
                 subject_label="Input",
-                subject=str(self.config.input_device or "<default input>"),
+                subject=self._input_subject(),
             )
             return False
 
@@ -504,7 +517,7 @@ class App:
                 message="Startup continued, but the selected microphone may be slow or unavailable.",
                 ok=False,
                 subject_label="Input",
-                subject=str(self.config.input_device or "<default input>"),
+                subject=self._input_subject(),
             )
             # The old recorder may still be stuck inside PortAudio while
             # holding its lock. Replace it so hotkey recording has a fresh
@@ -553,7 +566,11 @@ class App:
             self.notifier.start()
             self.endpoint_monitor.start()
 
-            print_banner(self.config, self.device)
+            print_banner(
+                self.config,
+                self.device,
+                self._describe_input_device(self._input_device),
+            )
             self.log.info(
                 "READY        | voice=%s cmd=%s focus=%s video=%s shot=%s shot_edit=%s",
                 self.config.hotkey,
@@ -983,29 +1000,30 @@ def print_input_devices(config: Config) -> None:
 
     print("  idx  default  channels  default_sr  host api        name")
     for device in devices:
-        index = int(device["index"])
-        name = str(device["name"])
         is_selected = (
-            selected == index
+            selected == device.index
             or (
                 selected_name is not None
-                and selected_name in name.lower()
+                and selected_name in device.name.lower()
             )
         )
-        marker = "* " if bool(device["is_default"]) else "  "
+        marker = "* " if device.is_default else "  "
         if is_selected:
             marker = "> "
         print(
-            f"{marker}{index:>3}  "
-            f"{'yes' if device['is_default'] else 'no ':>7}  "
-            f"{device['max_input_channels']:>8}  "
-            f"{device['default_samplerate']:>10}  "
-            f"{str(device['hostapi'])[:14]:<14}  "
-            f"{name}"
+            f"{marker}{device.index:>3}  "
+            f"{'yes' if device.is_default else 'no ':>7}  "
+            f"{device.max_input_channels:>8}  "
+            f"{device.default_samplerate:>10}  "
+            f"{device.hostapi[:14]:<14}  "
+            f"{device.name}"
         )
 
     print()
     print("Set config.yaml input_device to an index above, a device name substring, or null.")
+    print("A missing or busy device is not fatal: the app falls back to the system")
+    print("default and then to any working microphone. Pick one at runtime from the")
+    print("tray's Microphone menu.")
     print("Use input_sample_rate: auto unless a device needs a fixed capture rate.")
 
 

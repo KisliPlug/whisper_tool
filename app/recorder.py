@@ -7,9 +7,21 @@ from collections import deque
 import numpy as np
 import sounddevice as sd
 
+from app.audio_devices import (
+    InputDevice,
+    input_device_candidates,
+    normalize_device_ref,
+)
+
 
 class AudioRecorder:
-    """Records audio from the default microphone.
+    """Records audio from a microphone, falling back when one is unusable.
+
+    The configured device is only the head of a candidate chain (see
+    :func:`app.audio_devices.input_device_candidates`); if it is gone or
+    busy, the recorder opens the system default or any other capture
+    endpoint instead of failing. :attr:`active_device_label` reports which
+    one is actually live.
 
     Usage:
         recorder = AudioRecorder(sample_rate=16000)
@@ -34,6 +46,7 @@ class AudioRecorder:
         self._chunks: deque[np.ndarray] = deque()
         self._stream: sd.InputStream | None = None
         self._stream_sample_rate: int | None = None
+        self._active_device: InputDevice | None = None
         self._recording = False
         self._lock = threading.Lock()
         self._close_timer: threading.Timer | None = None
@@ -41,16 +54,21 @@ class AudioRecorder:
         # by the recording indicator UI; the GIL keeps the float write atomic.
         self._current_level: float = 0.0
 
+    def _emit_log(self, level: int, message: str, *args: object) -> None:
+        """Log without ever letting a logging failure break capture."""
+        if self._log is None:
+            return
+        try:
+            self._log.log(level, message, *args)
+        except Exception:
+            pass
+
     def _audio_callback(
         self, indata: np.ndarray, frames: int, time_info, status
     ) -> None:
         """Called by sounddevice for each audio chunk."""
         if status:
-            if self._log is not None:
-                try:
-                    self._log.warning("AUDIO_STATUS | %s", status)
-                except Exception:
-                    pass
+            self._emit_log(logging.WARNING, "AUDIO_STATUS | %s", status)
         if self._recording:
             self._chunks.append(indata.copy())
             if indata.size:
@@ -76,20 +94,16 @@ class AudioRecorder:
                 if bool(getattr(stream, "active", False)):
                     stream.stop()
             except Exception as e:
-                if self._log is not None:
-                    try:
-                        self._log.warning("AUDIO_WARN   | stream stop failed: %s", e)
-                    except Exception:
-                        pass
+                self._emit_log(
+                    logging.WARNING, "AUDIO_WARN   | stream stop failed: %s", e,
+                )
         finally:
             try:
                 stream.close()
             except Exception as e:
-                if self._log is not None:
-                    try:
-                        self._log.warning("AUDIO_WARN   | stream close failed: %s", e)
-                    except Exception:
-                        pass
+                self._emit_log(
+                    logging.WARNING, "AUDIO_WARN   | stream close failed: %s", e,
+                )
             finally:
                 self._stream = None
                 self._stream_sample_rate = None
@@ -118,9 +132,41 @@ class AudioRecorder:
             if bool(getattr(self._stream, "active", True)):
                 return
             self._close_stream_locked()
-        stream_sample_rate = self._resolve_input_sample_rate()
+        self._open_first_working_locked(input_device_candidates(self.device))
+
+    def _open_first_working_locked(self, candidates: list[InputDevice]) -> None:
+        """Open the first candidate that accepts a stream."""
+        last_error: Exception | None = None
+        for position, candidate in enumerate(candidates):
+            try:
+                stream, stream_sample_rate = self._open_stream(candidate)
+            except Exception as e:
+                last_error = e
+                self._emit_log(
+                    logging.WARNING,
+                    "AUDIO_WARN   | input [%d] %s did not open: %s",
+                    candidate.index, candidate.label, e,
+                )
+                continue
+            self._stream = stream
+            self._stream_sample_rate = stream_sample_rate
+            self._active_device = candidate
+            self._emit_log(
+                logging.WARNING if position else logging.INFO,
+                "AUDIO_INPUT  | opened input [%d] %s (candidate %d/%d for %r)",
+                candidate.index, candidate.label,
+                position + 1, len(candidates), self.device,
+            )
+            return
+
+        if last_error is None:
+            raise RuntimeError("no microphone input devices are available")
+        raise last_error
+
+    def _open_stream(self, device: InputDevice) -> tuple[sd.InputStream, int]:
+        stream_sample_rate = self._resolve_input_sample_rate(device)
         stream = sd.InputStream(
-            device=self.device,
+            device=device.index,
             samplerate=stream_sample_rate,
             channels=1,
             dtype="float32",
@@ -134,28 +180,29 @@ class AudioRecorder:
                 stream.close()
             except Exception:
                 pass
-            self._stream = None
-            self._stream_sample_rate = None
             raise
-        self._stream = stream
-        self._stream_sample_rate = stream_sample_rate
+        return stream, stream_sample_rate
 
-    def _resolve_input_sample_rate(self) -> int:
-        if self.input_sample_rate is not None:
-            value = str(self.input_sample_rate).strip().lower()
-            if value and value not in {"auto", "default"}:
-                rate = int(float(value))
-                if rate <= 0:
-                    raise ValueError("input_sample_rate must be positive or auto")
-                return rate
+    def _configured_input_sample_rate(self) -> int | None:
+        """Explicit capture rate from config, or None when set to auto."""
+        if self.input_sample_rate is None:
+            return None
+        value = str(self.input_sample_rate).strip().lower()
+        if not value or value in {"auto", "default"}:
+            return None
+        rate = int(float(value))
+        if rate <= 0:
+            raise ValueError("input_sample_rate must be positive or auto")
+        return rate
 
-        try:
-            info = sd.query_devices(self.device, "input")
-            default_rate = info.get("default_samplerate")
-            if default_rate:
-                return int(default_rate)
-        except Exception:
-            pass
+    def _resolve_input_sample_rate(self, device: InputDevice | None = None) -> int:
+        configured = self._configured_input_sample_rate()
+        if configured is not None:
+            return configured
+        if device is None:
+            device = self._active_device
+        if device is not None and device.default_samplerate > 0:
+            return device.default_samplerate
         return self.sample_rate
 
     def _convert_to_output_rate(
@@ -194,6 +241,21 @@ class AudioRecorder:
             if not self._recording:
                 self._schedule_close_locked()
 
+    def set_device(self, device: str | int | None) -> None:
+        """Point the recorder at another microphone.
+
+        Closes the current stream so the next start/warmup opens the new
+        device. Must not be called while recording.
+        """
+        normalized = normalize_device_ref(device)
+        with self._lock:
+            if normalized == self.device and self._stream is not None:
+                return
+            self.device = normalized
+            self._cancel_close_timer_locked()
+            self._close_stream_locked()
+            self._active_device = None
+
     def stop(self) -> np.ndarray | None:
         """Stop recording and return the captured audio as a float32 numpy array.
 
@@ -222,23 +284,32 @@ class AudioRecorder:
             self._cancel_close_timer_locked()
             self._close_stream_locked()
 
+    @property
+    def active_device(self) -> InputDevice | None:
+        """Microphone most recently opened, or None before the first open."""
+        return self._active_device
+
+    @property
+    def active_device_label(self) -> str:
+        """Short microphone name for the recording indicator."""
+        device = self._active_device
+        if device is not None:
+            return device.label
+        if self.device is None:
+            return "system default"
+        return str(self.device)
+
     def describe_input(self) -> str:
-        try:
-            device_ref = self.device
-            if device_ref is None:
-                default_input, _ = sd.default.device
-                device_ref = default_input
-            info = sd.query_devices(device_ref, "input")
-            capture_rate = self._stream_sample_rate or self._resolve_input_sample_rate()
-            return (
-                f"{info['name']} | in={info['max_input_channels']} "
-                f"default_sr={int(info['default_samplerate'])} "
-                f"capture_sr={capture_rate} output_sr={self.sample_rate}"
-            )
-        except Exception:
-            if self.device is None:
-                return "<default input>"
-            return str(self.device)
+        """Verbose active-input description for the activity log."""
+        device = self._active_device
+        if device is None:
+            return self.active_device_label
+        capture_rate = self._stream_sample_rate or self._resolve_input_sample_rate(device)
+        return (
+            f"{device.label} | in={device.max_input_channels} "
+            f"default_sr={device.default_samplerate} "
+            f"capture_sr={capture_rate} output_sr={self.sample_rate}"
+        )
 
     @property
     def is_recording(self) -> bool:
@@ -271,20 +342,6 @@ class AudioRecorder:
             return self._convert_to_output_rate(audio, source_sample_rate)
 
 
-def normalize_device_ref(device: str | int | None) -> str | int | None:
-    """Normalize config values before passing them to sounddevice."""
-    if device is None:
-        return None
-    if isinstance(device, int):
-        return device
-    value = str(device).strip()
-    if not value or value.lower() in {"default", "none", "null"}:
-        return None
-    if value.lstrip("-").isdigit():
-        return int(value)
-    return value
-
-
 def audio_levels(audio: np.ndarray) -> tuple[float, float]:
     """Return (rms, peak) for a mono float audio buffer."""
     data = np.asarray(audio, dtype=np.float32).reshape(-1)
@@ -296,28 +353,3 @@ def audio_levels(audio: np.ndarray) -> tuple[float, float]:
     rms = float(np.sqrt(np.mean(data ** 2)))
     peak = float(np.max(np.abs(data)))
     return rms, peak
-
-
-def list_input_devices() -> list[dict[str, object]]:
-    devices = sd.query_devices()
-    hostapis = sd.query_hostapis()
-    default_input, _ = sd.default.device
-    rows: list[dict[str, object]] = []
-
-    for index, info in enumerate(devices):
-        if int(info.get("max_input_channels", 0)) <= 0:
-            continue
-        hostapi_index = int(info.get("hostapi", -1))
-        hostapi = ""
-        if 0 <= hostapi_index < len(hostapis):
-            hostapi = str(hostapis[hostapi_index].get("name", ""))
-        rows.append({
-            "index": index,
-            "name": info.get("name", ""),
-            "hostapi": hostapi,
-            "max_input_channels": int(info.get("max_input_channels", 0)),
-            "default_samplerate": int(info.get("default_samplerate", 0)),
-            "is_default": index == default_input,
-        })
-
-    return rows
