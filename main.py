@@ -62,6 +62,7 @@ from app.audio_devices import (
     match_input_devices,
     normalize_device_ref,
 )
+from app.input_override import InputChange, InputDeviceOverride
 from app.recorder import AudioRecorder, audio_levels
 from app.transcriber import Transcriber
 from app.inserter import TextInserter
@@ -180,8 +181,12 @@ class App:
         # Shared file logger — voice + screen events in one place.
         self.log = get_logger(Path(config.screen.output_dir).expanduser())
 
-        # Voice subsystem
-        self._input_device = normalize_device_ref(config.input_device)
+        # Voice subsystem. The tray can override the configured microphone
+        # at runtime through a sentinel file (see app/input_override.py).
+        self._input_override = InputDeviceOverride(log=self.log)
+        self._input_device = self._resolve_input_device(
+            self._input_override.read()
+        )
         self.audio_recorder = self._create_audio_recorder()
         self.transcriber = Transcriber(
             model_size=config.model_size,
@@ -297,6 +302,12 @@ class App:
             keepalive_ms=self.config.input_keepalive_ms,
             log=self.log,
         )
+
+    def _resolve_input_device(self, override: str | None) -> str | int | None:
+        """Microphone reference in force: a tray override beats config.yaml."""
+        if override is None:
+            return normalize_device_ref(self.config.input_device)
+        return normalize_device_ref(override)
 
     def _describe_input_device(self, device: str | int | None) -> str:
         """Best available name for a microphone reference."""
@@ -424,6 +435,10 @@ class App:
 
     def _poll_runtime(self) -> None:
         self.inserter.poll_and_paste()
+        self._poll_input_override()
+        self._poll_shutdown_sentinel()
+
+    def _poll_shutdown_sentinel(self) -> None:
         if self.shutdown_file is None:
             return
         try:
@@ -433,6 +448,51 @@ class App:
                 self.hotkey_mgr.stop()
         except Exception:
             self.log.exception("SHUTDOWN     | sentinel check failed")
+
+    def _poll_input_override(self) -> None:
+        """Adopt a microphone the tray picked while we were idle."""
+        with self._lock:
+            busy = self._recording or self._processing
+        # Leave the change unread while busy: the next idle tick picks it
+        # up, instead of switching the device mid-dictation.
+        if busy:
+            return
+        change = self._input_override.poll()
+        if change is not None:
+            self._apply_input_change(change)
+
+    def _apply_input_change(self, change: InputChange) -> None:
+        device = self._resolve_input_device(change.override)
+        if device == self._input_device:
+            return
+        self._input_device = device
+        try:
+            self.audio_recorder.set_device(device)
+        except Exception:
+            self.log.exception("AUDIO_ERROR  | microphone switch failed")
+            return
+
+        label = self._describe_input_device(device)
+        self.log.info("AUDIO_INPUT  | switched to %s", label)
+        print_status(f"Microphone switched: {label}", Fore.CYAN)
+        self._notify(
+            title="Microphone Switched",
+            message="Voice input now records from this device.",
+            ok=True,
+            subject_label="Input",
+            subject=label,
+        )
+        threading.Thread(
+            target=self._warmup_after_switch,
+            name="audio-switch-warmup",
+            daemon=True,
+        ).start()
+
+    def _warmup_after_switch(self) -> None:
+        try:
+            self._warmup_microphone()
+        except Exception:
+            self.log.exception("AUDIO_ERROR  | warmup after switch failed")
 
     def _auto_enable_focus_lock(self) -> None:
         if not self.config.focus_lock_auto_enable:
