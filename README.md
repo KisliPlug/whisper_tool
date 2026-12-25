@@ -306,6 +306,8 @@ and for remote desktop.
 - `tiny` and `base` are too weak for Russian. The `large` models are too slow for dictation on a processor.
 - `float16` and `float32` use the full weights, `int8` and `int8_float16` smaller, rounded ones, which exist for every model but
   `large-v1`. On a processor `float16` means `int8`.
+- With several `allowed_languages` the program expects the language of the phrase before. The first phrase in another one
+  takes up to twice as long.
 - `device: auto` takes the NVIDIA card and falls back to the processor when it cannot be used. `activity.log` says which one
   it was.
 - Models are kept in `%LOCALAPPDATA%\WhisperScreenTools\models`, on Linux in `~/.local/share/whisper-screen-tools/models`.
