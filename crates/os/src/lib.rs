@@ -12,5 +12,5 @@ pub mod worker;
 
 pub use clock::SystemClock;
 pub use error_text::{error_text, screen_error};
-pub use processor::physical_cores;
+pub use processor::{Cores, cores};
 pub use waiting::join_while_answering;

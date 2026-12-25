@@ -3,7 +3,7 @@
 use std::ffi::c_int;
 use std::ptr;
 
-use tool_os::physical_cores;
+use tool_os::{Cores, cores};
 use whisper_rs::whisper_rs_sys as sys;
 
 use super::messages;
@@ -11,6 +11,10 @@ use crate::service::LoadError;
 
 /// The card does the work. More threads only wait for a processor core, which takes long on a busy computer.
 const THREADS_BESIDE_CARD: u16 = 1;
+
+/// With 6 fast and 8 slow cores on a busy computer, 10 threads need a sixth less time than 6. 14 threads are no faster,
+/// and they take a third more processor time.
+const ENOUGH_THREADS: usize = 10;
 
 pub(super) struct Hardware {
     /// The number whisper.cpp gives the graphics card. `None` is the processor.
@@ -23,8 +27,7 @@ impl Hardware {
     /// process when the model does not fit. So the card is tried first.
     pub(super) fn choose(model_size: u64) -> Result<Self, LoadError> {
         if !cfg!(feature = "cuda") {
-            let threads = u16::try_from(physical_cores()).unwrap_or(u16::MAX);
-            return Ok(Self { card: None, threads });
+            return Ok(Self { card: None, threads: threads_on(cores()) });
         }
         let cards = cards();
         let Some((number, card)) = first_dedicated(&cards) else {
@@ -37,6 +40,11 @@ impl Hardware {
         }
         Ok(Self { card: Some(number), threads: THREADS_BESIDE_CARD })
     }
+}
+
+/// Slow cores only help out where a processor has few fast ones.
+fn threads_on(cores: Cores) -> u16 {
+    u16::try_from(cores.fast.max(ENOUGH_THREADS).min(cores.all)).unwrap_or(u16::MAX)
 }
 
 struct Card {
@@ -105,10 +113,16 @@ mod tests {
     }
 
     #[test]
+    fn slow_cores_only_help_out() {
+        for (fast, all, threads) in [(4, 4, 4), (12, 12, 12), (2, 10, 10), (6, 14, 10), (8, 24, 10)] {
+            assert_eq!(threads_on(Cores { all, fast }), threads, "{fast} of {all}");
+        }
+    }
+
+    #[test]
     #[cfg(not(feature = "cuda"))]
-    fn the_processor_works_with_all_its_cores() {
+    fn without_cuda_the_processor_works() {
         let hardware = Hardware::choose(1).unwrap();
-        assert_eq!(hardware.card, None);
-        assert_eq!(usize::from(hardware.threads), physical_cores());
+        assert_eq!((hardware.card, hardware.threads), (None, threads_on(cores())));
     }
 }
