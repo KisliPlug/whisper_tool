@@ -1,0 +1,103 @@
+{
+ "function": "app.inserter.TextInserter.paste_now (non-Windows branch)",
+ "source": "app/inserter.py:485-500",
+ "cases": [
+  {
+   "name": "text is pasted",
+   "input": {
+    "text": "hello",
+    "failing_step": null
+   },
+   "output": {
+    "returned": true,
+    "trace": [
+     [
+      "copy",
+      "hello"
+     ],
+     [
+      "sleep",
+      0.02
+     ],
+     [
+      "keystroke"
+     ],
+     [
+      "sleep",
+      0.05
+     ]
+    ],
+    "log": [],
+    "stdout": ""
+   }
+  },
+  {
+   "name": "empty text",
+   "input": {
+    "text": "",
+    "failing_step": null
+   },
+   "output": {
+    "returned": false,
+    "trace": [],
+    "log": [],
+    "stdout": ""
+   }
+  },
+  {
+   "name": "clipboard fails",
+   "input": {
+    "text": "hello",
+    "failing_step": "copy"
+   },
+   "output": {
+    "returned": false,
+    "trace": [
+     [
+      "copy",
+      "hello"
+     ]
+    ],
+    "log": [
+     {
+      "level": "ERROR",
+      "format": "PASTE_ERROR  | platform paste failed",
+      "message": "PASTE_ERROR  | platform paste failed"
+     }
+    ],
+    "stdout": "Paste error: copy failed\n"
+   }
+  },
+  {
+   "name": "keystroke fails",
+   "input": {
+    "text": "hello",
+    "failing_step": "keystroke"
+   },
+   "output": {
+    "returned": false,
+    "trace": [
+     [
+      "copy",
+      "hello"
+     ],
+     [
+      "sleep",
+      0.02
+     ],
+     [
+      "keystroke"
+     ]
+    ],
+    "log": [
+     {
+      "level": "ERROR",
+      "format": "PASTE_ERROR  | platform paste failed",
+      "message": "PASTE_ERROR  | platform paste failed"
+     }
+    ],
+    "stdout": "Paste error: keystroke failed\n"
+   }
+  }
+ ]
+}

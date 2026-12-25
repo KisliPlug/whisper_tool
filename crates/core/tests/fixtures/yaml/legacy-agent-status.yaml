@@ -1,0 +1,4 @@
+agent_status:
+  enabled: true
+  port: 8080
+hotkey: f22

@@ -1,0 +1,165 @@
+{
+    "function":  "Test-RestartBudget",
+    "source":  "whisper-tray.ps1:271-277",
+    "note":  "MaxRestarts=5, WindowSeconds=60. Every call records its own time stamp, even when refused.",
+    "cases":  [
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         1,
+                                                         2,
+                                                         3,
+                                                         4,
+                                                         5
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     false
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         13,
+                                                         26,
+                                                         39,
+                                                         52,
+                                                         65
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         12,
+                                                         24,
+                                                         36,
+                                                         48,
+                                                         60
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         12,
+                                                         24,
+                                                         36,
+                                                         48,
+                                                         59.999
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     false
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         0,
+                                                         0,
+                                                         0,
+                                                         0,
+                                                         0,
+                                                         0
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     false,
+                                                     false
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         100,
+                                                         200,
+                                                         300
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true
+                                                 ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "exit_times_s":  [
+                                                         0,
+                                                         10,
+                                                         20,
+                                                         30,
+                                                         40,
+                                                         50,
+                                                         61,
+                                                         62,
+                                                         63
+                                                     ]
+                                },
+                      "output":  {
+                                     "allowed":  [
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     true,
+                                                     false,
+                                                     false,
+                                                     false,
+                                                     false
+                                                 ]
+                                 }
+                  }
+              ]
+}

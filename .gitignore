@@ -1,19 +1,3 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Distribution / packaging
-dist/
-build/
-*.egg-info/
-*.egg
-
-# Virtual environments
-venv/
-.venv/
-env/
-
 # IDE / editor
 .vscode/
 .idea/
@@ -42,9 +26,11 @@ Desktop.ini
 # Logs
 *.log
 
-# Node / Electron annotator
-node_modules/
-npm-debug.log*
+# Rust build output
+target/
 
-# Agent scratch state
+# Installed programs, see install.ps1 and install.sh
+/bin/
+
+# Local state of other tools
 .omo/

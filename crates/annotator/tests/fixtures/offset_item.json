@@ -1,0 +1,203 @@
+{
+ "function": "offsetItem(item, dx, dy)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Moves whatever geometry the item has.",
+ "cases": [
+  {
+   "input": {
+    "item": {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    "dx": 28,
+    "dy": 28
+   },
+   "output": {
+    "id": "r",
+    "noteId": 1,
+    "type": "rect",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 128,
+     "y": 128,
+     "w": 80,
+     "h": 40
+    }
+   }
+  },
+  {
+   "input": {
+    "item": {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 1,
+      "y": 2
+     },
+     "end": {
+      "x": 3,
+      "y": 4
+     }
+    },
+    "dx": -5,
+    "dy": 7.5
+   },
+   "output": {
+    "id": "l",
+    "noteId": 1,
+    "type": "line",
+    "color": "#1e90ff",
+    "colorName": "blue",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": -4,
+     "y": 9.5
+    },
+    "end": {
+     "x": -2,
+     "y": 11.5
+    }
+   }
+  },
+  {
+   "input": {
+    "item": {
+     "id": "a",
+     "noteId": 1,
+     "type": "arrow",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 1,
+      "y": 2
+     },
+     "end": {
+      "x": 3,
+      "y": 4
+     }
+    },
+    "dx": 24,
+    "dy": 24
+   },
+   "output": {
+    "id": "a",
+    "noteId": 1,
+    "type": "arrow",
+    "color": "#1e90ff",
+    "colorName": "blue",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 25,
+     "y": 26
+    },
+    "end": {
+     "x": 27,
+     "y": 28
+    }
+   }
+  },
+  {
+   "input": {
+    "item": {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 1.25,
+       "y": 2.5
+      }
+     ]
+    },
+    "dx": 20,
+    "dy": -40
+   },
+   "output": {
+    "id": "p",
+    "noteId": 1,
+    "type": "pen",
+    "color": "#22c55e",
+    "colorName": "green",
+    "width": 4,
+    "points": [
+     {
+      "x": 20,
+      "y": -40
+     },
+     {
+      "x": 21.25,
+      "y": -37.5
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "item": {
+     "id": "t",
+     "noteId": 1,
+     "type": "text",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     },
+     "text": "keep me"
+    },
+    "dx": 0,
+    "dy": 0
+   },
+   "output": {
+    "id": "t",
+    "noteId": 1,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    "text": "keep me"
+   }
+  }
+ ]
+}

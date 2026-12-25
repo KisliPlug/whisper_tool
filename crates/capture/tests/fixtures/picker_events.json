@@ -1,0 +1,1488 @@
+{
+ "function": "select_region (event script)",
+ "source": "app/screen/selector.py:110-162",
+ "notes": "Events carry absolute screen coordinates; canvas_calls use window coordinates. 'timer' fires the pending 10 ms destroy; it also fires after the last event. still_open true means the original would keep waiting.",
+ "cases": [
+  {
+   "name": "two clicks",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "move",
+      50,
+      60
+     ],
+     [
+      "click",
+      110,
+      60
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": 10,
+     "y": 10,
+     "w": 100,
+     "h": 50
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      2,
+      [
+       10,
+       10,
+       50,
+       60
+      ]
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       50,
+       60
+      ]
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "two clicks",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "move",
+      -1870,
+      60
+     ],
+     [
+      "click",
+      -1810,
+      60
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": -1910,
+     "y": 10,
+     "w": 100,
+     "h": 50
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       50,
+       60
+      ]
+     ],
+     [
+      "coords",
+      4,
+      [
+       10,
+       10,
+       50,
+       60
+      ]
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "move before the first click is ignored",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "move",
+      5,
+      5
+     ],
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      90,
+      90
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": 10,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "move before the first click is ignored",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "move",
+      -1915,
+      5
+     ],
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1830,
+      90
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": -1910,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape before any click",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape before any click",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape after the first click",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "move",
+      30,
+      30
+     ],
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      2,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape after the first click",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "move",
+      -1890,
+      30
+     ],
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "coords",
+      4,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape inside the 10 ms after the second click",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      90,
+      90
+     ],
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "escape inside the 10 ms after the second click",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1830,
+      90
+     ],
+     [
+      "escape"
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "third click inside the 10 ms",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      90,
+      90
+     ],
+     [
+      "click",
+      91,
+      91
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "third click inside the 10 ms",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1830,
+      90
+     ],
+     [
+      "click",
+      -1829,
+      91
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "timer closes the window before a third click",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      90,
+      90
+     ],
+     [
+      "timer"
+     ],
+     [
+      "click",
+      91,
+      91
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": 10,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "timer closes the window before a third click",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1830,
+      90
+     ],
+     [
+      "timer"
+     ],
+     [
+      "click",
+      -1829,
+      91
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": -1910,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "motion after the second click does not move the rectangle",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      90,
+      90
+     ],
+     [
+      "move",
+      200,
+      200
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": 10,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "motion after the second click does not move the rectangle",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1830,
+      90
+     ],
+     [
+      "move",
+      -1720,
+      200
+     ]
+    ]
+   },
+   "output": {
+    "region": {
+     "x": -1910,
+     "y": 10,
+     "w": 80,
+     "h": 80
+    },
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "too small",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "click",
+      14,
+      90
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "too small",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "click",
+      -1906,
+      90
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": false,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "after",
+      10
+     ],
+     [
+      "destroy"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "one click leaves the window open",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": [
+     [
+      "click",
+      10,
+      10
+     ],
+     [
+      "move",
+      30,
+      30
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": true,
+    "canvas_calls": [
+     [
+      "delete",
+      1
+     ],
+     [
+      "create_rectangle",
+      2,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      2,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "one click leaves the window open",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": [
+     [
+      "click",
+      -1910,
+      10
+     ],
+     [
+      "move",
+      -1890,
+      30
+     ]
+    ]
+   },
+   "output": {
+    "region": null,
+    "still_open": true,
+    "canvas_calls": [
+     [
+      "delete",
+      2
+     ],
+     [
+      "create_rectangle",
+      3,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "white",
+       "width": 9
+      }
+     ],
+     [
+      "create_rectangle",
+      4,
+      [
+       10,
+       10,
+       10,
+       10
+      ],
+      {
+       "outline": "#ff0033",
+       "width": 4
+      }
+     ],
+     [
+      "coords",
+      3,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ],
+     [
+      "coords",
+      4,
+      [
+       10,
+       10,
+       30,
+       30
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "no event leaves the window open",
+   "input": {
+    "mode": "live",
+    "monitor": null,
+    "events": []
+   },
+   "output": {
+    "region": null,
+    "still_open": true,
+    "canvas_calls": []
+   }
+  },
+  {
+   "name": "no event leaves the window open",
+   "input": {
+    "mode": "frozen",
+    "monitor": {
+     "left": -1920,
+     "top": 0,
+     "width": 40,
+     "height": 30
+    },
+    "events": []
+   },
+   "output": {
+    "region": null,
+    "still_open": true,
+    "canvas_calls": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[package]
+name = "tool-engine"
+description = "The recognition process: whisper.cpp behind the protocol of tool-speech"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "whisper-engine"
+path = "src/main.rs"
+
+[features]
+cuda = ["whisper-rs/cuda"]
+
+[dependencies]
+tool-core.workspace = true
+tool-os.workspace = true
+tool-speech.workspace = true
+whisper-rs = { version = "=0.16.0", features = ["raw-api"] }
+
+[dev-dependencies]
+hound = "3.5"
+tool-fixtures.workspace = true
+
+[lints]
+workspace = true

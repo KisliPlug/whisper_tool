@@ -1,0 +1,151 @@
+{
+    "function":  "Get-InputDevices",
+    "source":  "whisper-tray.ps1:439-463",
+    "note":  "Cache lives 15 s; -Refresh bypasses it.",
+    "cases":  [
+                  {
+                      "name":  "two devices",
+                      "input":  "[{\"index\":0,\"name\":\"A\"},{\"index\":1,\"name\":\"B\"}]",
+                      "output":  {
+                                     "steps":  [
+                                                   {
+                                                       "at_s":  0,
+                                                       "refresh":  false,
+                                                       "device_count":  2,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  14,
+                                                       "refresh":  false,
+                                                       "device_count":  2,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  15,
+                                                       "refresh":  false,
+                                                       "device_count":  2,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  16,
+                                                       "refresh":  true,
+                                                       "device_count":  2,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  30.9,
+                                                       "refresh":  false,
+                                                       "device_count":  2,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  31.099999999999998,
+                                                       "refresh":  false,
+                                                       "device_count":  2,
+                                                       "listed_again":  true
+                                                   }
+                                               ],
+                                     "arguments":  [
+                                                       "-m",
+                                                       "app.audio_devices"
+                                                   ]
+                                 }
+                  },
+                  {
+                      "name":  "one device",
+                      "input":  "[{\"index\":0,\"name\":\"A\"}]",
+                      "output":  {
+                                     "steps":  [
+                                                   {
+                                                       "at_s":  0,
+                                                       "refresh":  false,
+                                                       "device_count":  1,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  14,
+                                                       "refresh":  false,
+                                                       "device_count":  1,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  15,
+                                                       "refresh":  false,
+                                                       "device_count":  1,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  16,
+                                                       "refresh":  true,
+                                                       "device_count":  1,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  30.9,
+                                                       "refresh":  false,
+                                                       "device_count":  1,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  31.099999999999998,
+                                                       "refresh":  false,
+                                                       "device_count":  1,
+                                                       "listed_again":  true
+                                                   }
+                                               ],
+                                     "arguments":  [
+                                                       "-m",
+                                                       "app.audio_devices"
+                                                   ]
+                                 }
+                  },
+                  {
+                      "name":  "no devices",
+                      "input":  "[]",
+                      "output":  {
+                                     "steps":  [
+                                                   {
+                                                       "at_s":  0,
+                                                       "refresh":  false,
+                                                       "device_count":  0,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  14,
+                                                       "refresh":  false,
+                                                       "device_count":  0,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  15,
+                                                       "refresh":  false,
+                                                       "device_count":  0,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  16,
+                                                       "refresh":  true,
+                                                       "device_count":  0,
+                                                       "listed_again":  true
+                                                   },
+                                                   {
+                                                       "at_s":  30.9,
+                                                       "refresh":  false,
+                                                       "device_count":  0,
+                                                       "listed_again":  false
+                                                   },
+                                                   {
+                                                       "at_s":  31.099999999999998,
+                                                       "refresh":  false,
+                                                       "device_count":  0,
+                                                       "listed_again":  true
+                                                   }
+                                               ],
+                                     "arguments":  [
+                                                       "-m",
+                                                       "app.audio_devices"
+                                                   ]
+                                 }
+                  }
+              ]
+}

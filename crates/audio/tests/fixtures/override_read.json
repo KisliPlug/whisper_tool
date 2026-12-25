@@ -1,0 +1,32 @@
+{
+  "function": "InputDeviceOverride.read",
+  "source": "app/input_override.py:74",
+  "note": "input is the file content as hex, or null when the file is absent",
+  "cases": [
+    {"name": "absent", "input": null, "output": null},
+    {"name": "empty", "input": "", "output": null},
+    {"name": "BOM only", "input": "efbbbf", "output": null},
+    {"name": "written by the tray", "input": "4850203332300d0a", "output": "HP 320"},
+    {"name": "no newline", "input": "485020333230", "output": "HP 320"},
+    {"name": "old Mac newline", "input": "4850203332300d69676e6f726564", "output": "HP 320"},
+    {"name": "BOM and Cyrillic", "input": "efbbbfd09cd0b8d0bad180d0bed184d0bed0bd2028485020333230290d0a", "output": "\u041c\u0438\u043a\u0440\u043e\u0444\u043e\u043d (HP 320)"},
+    {"name": "two BOMs keep the second", "input": "efbbbfefbbbf485020333230", "output": "\ufeffHP 320"},
+    {"name": "leading blank lines", "input": "0a2020200a090d0a5265616c74656b0a69676e6f7265640a", "output": "Realtek"},
+    {"name": "only blanks", "input": "0a20200a", "output": null},
+    {"name": "padded", "input": "202048502033323020200a", "output": "HP 320"},
+    {"name": "inner spaces kept", "input": "48502020203332300a", "output": "HP   320"},
+    {"name": "no-break space is stripped", "input": "c2a0485020333230c2a00a", "output": "HP 320"},
+    {"name": "vertical tab ends the line", "input": "48500b3332300a", "output": "HP"},
+    {"name": "form feed ends the line", "input": "48500c3332300a", "output": "HP"},
+    {"name": "file separator ends the line", "input": "48501c3332300a", "output": "HP"},
+    {"name": "unit separator does not end the line", "input": "48501f3332300a", "output": "HP\u001f320"},
+    {"name": "next-line character ends the line", "input": "4850c2853332300a", "output": "HP"},
+    {"name": "line separator ends the line", "input": "4850e280a83332300a", "output": "HP"},
+    {"name": "NUL kept", "input": "485020333230000a", "output": "HP 320\u0000"},
+    {"name": "follow the system default", "input": "64656661756c740d0a", "output": "default"},
+    {"name": "numeric index", "input": "31320d0a", "output": "12"},
+    {"name": "Windows-1251 text", "input": "cce8eaf0eef4eeed202848502033323029", "error": {"type": "UnicodeDecodeError", "message": "'utf-8' codec can't decode byte 0xcc in position 0: invalid continuation byte"}, "known_bug": "override-not-utf8"},
+    {"name": "UTF-16 with BOM", "input": "fffe4800500020003300320030000d000a00", "error": {"type": "UnicodeDecodeError", "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"}, "known_bug": "override-not-utf8"},
+    {"name": "truncated UTF-8 sequence", "input": "d09cd0", "error": {"type": "UnicodeDecodeError", "message": "'utf-8' codec can't decode byte 0xd0 in position 2: unexpected end of data"}, "known_bug": "override-not-utf8"}
+  ]
+}

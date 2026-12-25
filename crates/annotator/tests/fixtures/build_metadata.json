@@ -1,0 +1,487 @@
+{
+ "function": "buildMetadata(state, size)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "The object that ends up in annotations.json. Key order matters for byte-equal files. Item ids restart at 1 in every note. Notes with neither items nor non-blank text are left out. Text is stored untrimmed.",
+ "cases": [
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    },
+    {
+     "width": 640,
+     "height": 400
+    }
+   ],
+   "output": {
+    "version": 1,
+    "image": "screenshot.png",
+    "size": {
+     "width": 640,
+     "height": 400
+    },
+    "coordinate_space": "screenshot_pixels",
+    "notes": []
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      },
+      {
+       "id": 2,
+       "name": "Header",
+       "text": "  Fix \"this\"\nплиз "
+      },
+      {
+       "id": 3,
+       "name": "Empty",
+       "text": "   \n"
+      },
+      {
+       "id": 5,
+       "name": "Shapes",
+       "text": ""
+      }
+     ],
+     "activeNoteId": 5,
+     "items": [
+      {
+       "id": "i1",
+       "noteId": 1,
+       "type": "rect",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": -2.5,
+        "y": 2.5,
+        "w": 10,
+        "h": 10
+       }
+      },
+      {
+       "id": "i2",
+       "noteId": 5,
+       "type": "pen",
+       "color": "#22c55e",
+       "colorName": "green",
+       "width": 4,
+       "points": [
+        {
+         "x": 1.5,
+         "y": 2.5
+        },
+        {
+         "x": -1.5,
+         "y": -2.5
+        },
+        {
+         "x": 10.49,
+         "y": 10.5
+        }
+       ]
+      },
+      {
+       "id": "i3",
+       "noteId": 5,
+       "type": "line",
+       "color": "#1e90ff",
+       "colorName": "blue",
+       "width": 4,
+       "fontSize": 20,
+       "start": {
+        "x": 10,
+        "y": 20
+       },
+       "end": {
+        "x": 30.6,
+        "y": 5.4
+       }
+      },
+      {
+       "id": "i4",
+       "noteId": 5,
+       "type": "arrow",
+       "color": "#1e90ff",
+       "colorName": "blue",
+       "width": 12,
+       "fontSize": 20,
+       "start": {
+        "x": 0,
+        "y": 0
+       },
+       "end": {
+        "x": -100,
+        "y": 40
+       }
+      },
+      {
+       "id": "i5",
+       "noteId": 5,
+       "type": "triangle",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 21,
+        "h": 21
+       }
+      },
+      {
+       "id": "i6",
+       "noteId": 1,
+       "type": "ellipse",
+       "color": "#111111",
+       "colorName": "black",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 10,
+        "y": 10,
+        "w": 30.5,
+        "h": 30.5
+       }
+      },
+      {
+       "id": "i7",
+       "noteId": 5,
+       "type": "text",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 36,
+       "box": {
+        "x": 40,
+        "y": 60,
+        "w": 280,
+        "h": 120
+       },
+       "text": "multi\nline"
+      },
+      {
+       "id": "i8",
+       "noteId": 5,
+       "type": "text",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+       },
+       "text": ""
+      }
+     ]
+    },
+    {
+     "width": 1280,
+     "height": 720
+    }
+   ],
+   "output": {
+    "version": 1,
+    "image": "screenshot.png",
+    "size": {
+     "width": 1280,
+     "height": 720
+    },
+    "coordinate_space": "screenshot_pixels",
+    "notes": [
+     {
+      "id": 1,
+      "name": "Note 1",
+      "text": "",
+      "items": [
+       {
+        "id": 1,
+        "color": "#ff2a2a",
+        "color_name": "red",
+        "type": "rectangle",
+        "bbox": [
+         -2,
+         3,
+         8,
+         13
+        ],
+        "width": 4
+       },
+       {
+        "id": 2,
+        "color": "#111111",
+        "color_name": "black",
+        "type": "ellipse",
+        "bbox": [
+         10,
+         10,
+         41,
+         41
+        ],
+        "width": 4
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Header",
+      "text": "  Fix \"this\"\nплиз ",
+      "items": []
+     },
+     {
+      "id": 5,
+      "name": "Shapes",
+      "text": "",
+      "items": [
+       {
+        "id": 1,
+        "color": "#22c55e",
+        "color_name": "green",
+        "type": "freehand",
+        "points": [
+         [
+          2,
+          3
+         ],
+         [
+          -1,
+          -2
+         ],
+         [
+          10,
+          11
+         ]
+        ],
+        "width": 4,
+        "bbox": [
+         -1,
+         -2,
+         10,
+         11
+        ]
+       },
+       {
+        "id": 2,
+        "color": "#1e90ff",
+        "color_name": "blue",
+        "type": "line",
+        "points": [
+         [
+          10,
+          20
+         ],
+         [
+          31,
+          5
+         ]
+        ],
+        "width": 4,
+        "bbox": [
+         10,
+         5,
+         31,
+         20
+        ]
+       },
+       {
+        "id": 3,
+        "color": "#1e90ff",
+        "color_name": "blue",
+        "type": "arrow",
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          -100,
+          40
+         ]
+        ],
+        "width": 12,
+        "bbox": [
+         -100,
+         0,
+         0,
+         40
+        ]
+       },
+       {
+        "id": 4,
+        "color": "#ff2a2a",
+        "color_name": "red",
+        "type": "triangle",
+        "points": [
+         [
+          11,
+          0
+         ],
+         [
+          21,
+          21
+         ],
+         [
+          0,
+          21
+         ]
+        ],
+        "bbox": [
+         0,
+         0,
+         21,
+         21
+        ],
+        "width": 4
+       },
+       {
+        "id": 5,
+        "color": "#ff2a2a",
+        "color_name": "red",
+        "type": "text",
+        "xy": [
+         40,
+         60
+        ],
+        "bbox": [
+         40,
+         60,
+         320,
+         180
+        ],
+        "text": "multi\nline",
+        "font_size": 36
+       },
+       {
+        "id": 6,
+        "color": "#ff2a2a",
+        "color_name": "red",
+        "type": "text",
+        "xy": [
+         0,
+         0
+        ],
+        "bbox": [
+         0,
+         0,
+         20,
+         20
+        ],
+        "text": "",
+        "font_size": 20
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "only text"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    },
+    {
+     "width": 1,
+     "height": 1
+    }
+   ],
+   "output": {
+    "version": 1,
+    "image": "screenshot.png",
+    "size": {
+     "width": 1,
+     "height": 1
+    },
+    "coordinate_space": "screenshot_pixels",
+    "notes": [
+     {
+      "id": 1,
+      "name": "Note 1",
+      "text": "only text",
+      "items": []
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": [
+      {
+       "id": "c",
+       "noteId": 1,
+       "type": "clear",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 100,
+        "y": 100,
+        "w": 80,
+        "h": 40
+       }
+      }
+     ]
+    },
+    {
+     "width": 100,
+     "height": 100
+    }
+   ],
+   "output": {
+    "version": 1,
+    "image": "screenshot.png",
+    "size": {
+     "width": 100,
+     "height": 100
+    },
+    "coordinate_space": "screenshot_pixels",
+    "notes": [
+     {
+      "id": 1,
+      "name": "Note 1",
+      "text": "",
+      "items": [
+       {
+        "id": 1,
+        "color": "#ff2a2a",
+        "color_name": "red"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

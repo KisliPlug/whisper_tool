@@ -1,0 +1,40 @@
+[package]
+name = "tool-annotator"
+description = "The editor window for screenshots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tool_annotator"
+doctest = false
+
+[[bin]]
+name = "whisper-annotator"
+path = "src/main.rs"
+# No tests are in this file. One that is written into it later would not be built.
+test = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["clipboard", "default_fonts", "glow", "wayland", "x11"] }
+egui_system_font_provider = "0.38.1"
+epaint = "0.38.1"
+kurbo = "0.13.2"
+serde.workspace = true
+serde_json.workspace = true
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+tool-core.workspace = true
+tool-editor.workspace = true
+tool-os.workspace = true
+unicode-linebreak = "0.1.5"
+unicode-segmentation = "1.14"
+# The version of `eframe`, which gives access to its window.
+winit = { version = "0.30.13", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true
+tool-fixtures.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,2 @@
+input_device: "Mic #2"  # comment
+model_size: a#b # c

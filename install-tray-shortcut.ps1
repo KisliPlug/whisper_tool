@@ -1,39 +1,39 @@
-# Creates a "Whisper Tray" shortcut so the tray launcher shows up in Windows
-# search (Start menu / quick search) as an app, the same way MANGEN Tray does.
-#
-# The shortcut runs whisper-tray.vbs through wscript.exe, which starts Whisper
-# Screen Tools detached in the system tray with no console window.
+# Creates shortcuts for Whisper Screen Tools on the desktop, in the Start menu and in Quick Launch.
 #
 # Run once:  powershell -NoProfile -ExecutionPolicy Bypass -File .\install-tray-shortcut.ps1
 [CmdletBinding()]
 param(
-  # Shortcut display name. Search for this text in the Start menu.
+  # Name of the shortcuts. This is the text to search for in the Start menu.
   [string]$Name = "Whisper Tray"
 )
 
 $ErrorActionPreference = "Stop"
 
-$root = $PSScriptRoot
-if (-not $root) { $root = (Get-Location).Path }
-
-$vbs = Join-Path $root "whisper-tray.vbs"
-if (-not (Test-Path -LiteralPath $vbs)) {
-  throw "whisper-tray.vbs was not found at $vbs. Run this from the Whisper repo root."
+$program = Join-Path $PSScriptRoot "bin\whisper-tool.exe"
+if (-not (Test-Path -LiteralPath $program)) {
+  throw "$program is missing. Run install.ps1 first."
 }
 
-$wscript = Join-Path $env:WINDIR "System32\wscript.exe"
-$desktop = [Environment]::GetFolderPath('Desktop')
-$lnkPath = Join-Path $desktop "$Name.lnk"
+$folders = @(
+  [Environment]::GetFolderPath("Desktop")
+  Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
+  Join-Path $env:APPDATA "Microsoft\Internet Explorer\Quick Launch"
+)
 
-$sh = New-Object -ComObject WScript.Shell
-$lnk = $sh.CreateShortcut($lnkPath)
-$lnk.TargetPath = $wscript
-$lnk.Arguments = '"' + $vbs + '"'
-$lnk.WorkingDirectory = $root
-$lnk.IconLocation = "$wscript,0"
-$lnk.Description = "Start Whisper Screen Tools detached in the Windows tray"
-$lnk.Save()
-
-Write-Host "Created shortcut: $lnkPath"
-Write-Host "  Target : $($lnk.TargetPath) $($lnk.Arguments)"
-Write-Host "Search '$Name' in the Start menu to launch Whisper."
+# WScript.Shell would need fewer lines, but it does not keep all letters of a path.
+$shell = New-Object -ComObject Shell.Application
+Write-Host "Created shortcuts:"
+foreach ($folder in $folders) {
+  $file = Join-Path $folder "$Name.lnk"
+  New-Item -ItemType Directory -Path $folder -Force | Out-Null
+  # An empty file is a shortcut without a target.
+  New-Item -ItemType File -Path $file -Force | Out-Null
+  $shortcut = $shell.Namespace($folder).ParseName("$Name.lnk").GetLink
+  $shortcut.Path = $program
+  $shortcut.WorkingDirectory = $PSScriptRoot
+  $shortcut.SetIconLocation($program, 0)
+  $shortcut.Description = "Dictation, voice commands and screen capture"
+  $shortcut.Save()
+  Write-Host "  $file"
+}
+Write-Host "Start '$Name' from the desktop or the Start menu."

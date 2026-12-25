@@ -1,0 +1,232 @@
+{
+ "function": "itemBox(item)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Box items return their box as is. Pen uses all points, line and arrow use the two ends. An unknown type without geometry gives null. Stroke width is not included.",
+ "cases": [
+  {
+   "input": {
+    "id": "r",
+    "noteId": 1,
+    "type": "rect",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 10,
+     "y": 20,
+     "w": 30,
+     "h": 40
+    }
+   },
+   "output": {
+    "x": 10,
+    "y": 20,
+    "w": 30,
+    "h": 40
+   }
+  },
+  {
+   "input": {
+    "id": "triangle",
+    "noteId": 1,
+    "type": "triangle",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 1,
+     "y": 2,
+     "w": 3,
+     "h": 4
+    }
+   },
+   "output": {
+    "x": 1,
+    "y": 2,
+    "w": 3,
+    "h": 4
+   }
+  },
+  {
+   "input": {
+    "id": "ellipse",
+    "noteId": 1,
+    "type": "ellipse",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 50
+    }
+   },
+   "output": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 50
+   }
+  },
+  {
+   "input": {
+    "id": "t",
+    "noteId": 1,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 5,
+     "y": 6,
+     "w": 280,
+     "h": 120
+    },
+    "text": "hi"
+   },
+   "output": {
+    "x": 5,
+    "y": 6,
+    "w": 280,
+    "h": 120
+   }
+  },
+  {
+   "input": {
+    "id": "l",
+    "noteId": 1,
+    "type": "line",
+    "color": "#1e90ff",
+    "colorName": "blue",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 100,
+     "y": 50
+    },
+    "end": {
+     "x": 20,
+     "y": 80
+    }
+   },
+   "output": {
+    "x": 20,
+    "y": 50,
+    "w": 80,
+    "h": 30
+   }
+  },
+  {
+   "input": {
+    "id": "a",
+    "noteId": 1,
+    "type": "arrow",
+    "color": "#1e90ff",
+    "colorName": "blue",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 0,
+     "y": 0
+    },
+    "end": {
+     "x": -40,
+     "y": 60
+    }
+   },
+   "output": {
+    "x": -40,
+    "y": 0,
+    "w": 40,
+    "h": 60
+   }
+  },
+  {
+   "input": {
+    "id": "p",
+    "noteId": 1,
+    "type": "pen",
+    "color": "#22c55e",
+    "colorName": "green",
+    "width": 4,
+    "points": [
+     {
+      "x": 3,
+      "y": 9
+     },
+     {
+      "x": -1,
+      "y": 4
+     },
+     {
+      "x": 12,
+      "y": 7.5
+     }
+    ]
+   },
+   "output": {
+    "x": -1,
+    "y": 4,
+    "w": 13,
+    "h": 5
+   }
+  },
+  {
+   "input": {
+    "id": "p",
+    "noteId": 1,
+    "type": "pen",
+    "color": "#22c55e",
+    "colorName": "green",
+    "width": 4,
+    "points": [
+     {
+      "x": 3,
+      "y": 9
+     }
+    ]
+   },
+   "output": {
+    "x": 3,
+    "y": 9,
+    "w": 0,
+    "h": 0
+   }
+  },
+  {
+   "input": {
+    "id": "p",
+    "noteId": 1,
+    "type": "pen",
+    "color": "#22c55e",
+    "colorName": "green",
+    "width": 4,
+    "points": []
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "id": "c",
+    "noteId": 1,
+    "type": "clear",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "h": 40
+    }
+   },
+   "output": null
+  }
+ ]
+}

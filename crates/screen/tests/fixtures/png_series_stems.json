@@ -1,0 +1,257 @@
+{
+ "function": "ScreenController._png_series_stem (whole batch)",
+ "source": "app/screen/controller.py:579-592",
+ "notes": "Stem comparison is case sensitive ('A' and 'a' give two stems); on NTFS the second file then gets a numeric suffix from the path check instead.",
+ "cases": [
+  {
+   "input": {
+    "note_names": [
+     null
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "x"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "  "
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "First Note",
+     "Second"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_First_Note",
+     "screenshot_Second"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "Same",
+     "Same",
+     "Same"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_Same",
+     "screenshot_Same_2",
+     "screenshot_Same_3"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "",
+     null,
+     "   "
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_note_1",
+     "screenshot_note_2",
+     "screenshot_note_3"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "a",
+     "a_2",
+     "a"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_a",
+     "screenshot_a_2",
+     "screenshot_a_3"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "a",
+     "a",
+     "a_2",
+     "a_2"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_a",
+     "screenshot_a_2",
+     "screenshot_a_2_2",
+     "screenshot_a_2_3"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "note_2",
+     null
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_note_2",
+     "screenshot_note_2_2"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     null,
+     "note_1"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_note_1",
+     "screenshot_note_1_2"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "A",
+     "a"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_A",
+     "screenshot_a"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "Примечание",
+     "Примечание 2"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_Примечание",
+     "screenshot_Примечание_2"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "/",
+     "//"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_note_1",
+     "screenshot_note_2"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "screenshot_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_2"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_note_1",
+     "screenshot_note_2",
+     "screenshot_note_3",
+     "screenshot_note_4",
+     "screenshot_note_5",
+     "screenshot_note_6",
+     "screenshot_note_7",
+     "screenshot_note_8",
+     "screenshot_note_9",
+     "screenshot_note_10",
+     "screenshot_note_11",
+     "screenshot_note_12"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "a/b",
+     "a b",
+     "a_b"
+    ]
+   },
+   "output": {
+    "stems": [
+     "screenshot_a_b",
+     "screenshot_a_b_2",
+     "screenshot_a_b_3"
+    ]
+   }
+  }
+ ]
+}

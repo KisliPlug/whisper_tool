@@ -1,0 +1,7 @@
+screen:
+  enabled: null
+  video_hotkey: ~
+  screenshot_hotkey:
+  screenshot_edit_hotkey: null
+  video_fps: null
+  output_dir: null

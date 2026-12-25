@@ -1,0 +1,110 @@
+{
+ "function": "Transcriber._normalize_language",
+ "note": "false/true stand for unquoted YAML 1.1 words such as `no` and `on`, which PyYAML reads as booleans",
+ "cases": [
+  {
+   "input": null,
+   "output": null
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": " ",
+   "output": null
+  },
+  {
+   "input": "\t\n",
+   "output": null
+  },
+  {
+   "input": "ru",
+   "output": "ru"
+  },
+  {
+   "input": "RU",
+   "output": "ru"
+  },
+  {
+   "input": " Ru ",
+   "output": "ru"
+  },
+  {
+   "input": "\tEN\n",
+   "output": "en"
+  },
+  {
+   "input": " en　",
+   "output": "en"
+  },
+  {
+   "input": "auto",
+   "output": "auto"
+  },
+  {
+   "input": "AUTO",
+   "output": "auto"
+  },
+  {
+   "input": " Auto ",
+   "output": "auto"
+  },
+  {
+   "input": "en-US",
+   "output": "en-us"
+  },
+  {
+   "input": "zh-CN",
+   "output": "zh-cn"
+  },
+  {
+   "input": "Russian",
+   "output": "russian"
+  },
+  {
+   "input": "e n",
+   "output": "e n"
+  },
+  {
+   "input": "РУ",
+   "output": "ру"
+  },
+  {
+   "input": "ß",
+   "output": "ß"
+  },
+  {
+   "input": "İ",
+   "output": "i̇"
+  },
+  {
+   "input": 0,
+   "output": "0"
+  },
+  {
+   "input": 5,
+   "output": "5"
+  },
+  {
+   "input": 1.5,
+   "output": "1.5"
+  },
+  {
+   "input": false,
+   "output": "false"
+  },
+  {
+   "input": true,
+   "output": "true"
+  },
+  {
+   "input": "no",
+   "output": "no"
+  },
+  {
+   "input": "None",
+   "output": "none"
+  }
+ ]
+}

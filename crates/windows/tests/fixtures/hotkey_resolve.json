@@ -1,0 +1,1100 @@
+{
+ "function": "app.hotkey._resolve_hotkey",
+ "revision": "f7e34b7",
+ "notes": "ok.mod_vks is a set in the original; it is sorted ascending here. Error messages use Python repr() of the token and of the whole spec.",
+ "cases": [
+  {
+   "input": "f1",
+   "output": {
+    "ok": {
+     "main_vk": 112,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f2",
+   "output": {
+    "ok": {
+     "main_vk": 113,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f3",
+   "output": {
+    "ok": {
+     "main_vk": 114,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f4",
+   "output": {
+    "ok": {
+     "main_vk": 115,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f5",
+   "output": {
+    "ok": {
+     "main_vk": 116,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f6",
+   "output": {
+    "ok": {
+     "main_vk": 117,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f7",
+   "output": {
+    "ok": {
+     "main_vk": 118,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f8",
+   "output": {
+    "ok": {
+     "main_vk": 119,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f9",
+   "output": {
+    "ok": {
+     "main_vk": 120,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f10",
+   "output": {
+    "ok": {
+     "main_vk": 121,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f11",
+   "output": {
+    "ok": {
+     "main_vk": 122,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f12",
+   "output": {
+    "ok": {
+     "main_vk": 123,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f13",
+   "output": {
+    "ok": {
+     "main_vk": 124,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f14",
+   "output": {
+    "ok": {
+     "main_vk": 125,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f15",
+   "output": {
+    "ok": {
+     "main_vk": 126,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f16",
+   "output": {
+    "ok": {
+     "main_vk": 127,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f18",
+   "output": {
+    "ok": {
+     "main_vk": 129,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f19",
+   "output": {
+    "ok": {
+     "main_vk": 130,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f20",
+   "output": {
+    "ok": {
+     "main_vk": 131,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f21",
+   "output": {
+    "ok": {
+     "main_vk": 132,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f22",
+   "output": {
+    "ok": {
+     "main_vk": 133,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f23",
+   "output": {
+    "ok": {
+     "main_vk": 134,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "scroll lock",
+   "output": {
+    "ok": {
+     "main_vk": 145,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "pause",
+   "output": {
+    "ok": {
+     "main_vk": 19,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "insert",
+   "output": {
+    "ok": {
+     "main_vk": 45,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "caps lock",
+   "output": {
+    "ok": {
+     "main_vk": 20,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "num lock",
+   "output": {
+    "ok": {
+     "main_vk": 144,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "right ctrl",
+   "output": {
+    "ok": {
+     "main_vk": 163,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "left ctrl",
+   "output": {
+    "ok": {
+     "main_vk": 162,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "right alt",
+   "output": {
+    "ok": {
+     "main_vk": 165,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "left alt",
+   "output": {
+    "ok": {
+     "main_vk": 164,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "right shift",
+   "output": {
+    "ok": {
+     "main_vk": 161,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "left shift",
+   "output": {
+    "ok": {
+     "main_vk": 160,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "ctrl+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "control+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "alt+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "menu+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "shift+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      16
+     ]
+    }
+   }
+  },
+  {
+   "input": "win+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "super+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "meta+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+alt+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      17,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+shift+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      17,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "alt+shift+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "alt+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      18,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "shift+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+alt+shift+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      17,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+alt+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      17,
+      18,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+shift+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      17,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "alt+shift+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      18,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+alt+shift+win+f24",
+   "output": {
+    "ok": {
+     "main_vk": 135,
+     "mod_vks": [
+      16,
+      17,
+      18,
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "F21",
+   "output": {
+    "ok": {
+     "main_vk": 132,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "Ctrl+F17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "CTRL+SHIFT+F17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      16,
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": " ctrl + f17 ",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "\tctrl\t+\nf17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": " f17 ",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "shift+ctrl+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      16,
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+ctrl+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl+control+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "win+super+meta+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "alt+menu+f1",
+   "output": {
+    "ok": {
+     "main_vk": 112,
+     "mod_vks": [
+      18
+     ]
+    }
+   }
+  },
+  {
+   "input": "ctrl++f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "+f17",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "f17+",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "++f17++",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "ctrl+f17+",
+   "output": {
+    "ok": {
+     "main_vk": 128,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "Scroll Lock",
+   "output": {
+    "ok": {
+     "main_vk": 145,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "ctrl+Scroll Lock",
+   "output": {
+    "ok": {
+     "main_vk": 145,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "CAPS LOCK",
+   "output": {
+    "ok": {
+     "main_vk": 20,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "ctrl+right ctrl",
+   "output": {
+    "ok": {
+     "main_vk": 163,
+     "mod_vks": [
+      17
+     ]
+    }
+   }
+  },
+  {
+   "input": "right ctrl",
+   "output": {
+    "ok": {
+     "main_vk": 163,
+     "mod_vks": []
+    }
+   }
+  },
+  {
+   "input": "win+pause",
+   "output": {
+    "ok": {
+     "main_vk": 19,
+     "mod_vks": [
+      91
+     ]
+    }
+   }
+  },
+  {
+   "input": "",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: ''"
+    }
+   }
+  },
+  {
+   "input": " ",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: ' '"
+    }
+   }
+  },
+  {
+   "input": "+",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: '+'"
+    }
+   }
+  },
+  {
+   "input": "++",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: '++'"
+    }
+   }
+  },
+  {
+   "input": " + + ",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: ' + + '"
+    }
+   }
+  },
+  {
+   "input": "ctrl",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ctrl' in 'ctrl'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "ctrl+shift",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'shift' in 'ctrl+shift'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "ctrl+",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ctrl' in 'ctrl+'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "win",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'win' in 'win'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "a",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'a' in 'a'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "f0",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'f0' in 'f0'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "f25",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'f25' in 'f25'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "f1f2",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'f1f2' in 'f1f2'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "f17 f18",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'f17 f18' in 'f17 f18'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "f1+f2",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'f1' in 'f1+f2'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "left ctrl+f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'left ctrl' in 'left ctrl+f17'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "right shift+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'right shift' in 'right shift+f1'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "foo+f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'foo' in 'foo+f17'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "ctrl+foo+f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'foo' in 'ctrl+foo+f17'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "ctrl-f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ctrl-f17' in 'ctrl-f17'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "ctrl,f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ctrl,f17' in 'ctrl,f17'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "scroll  lock",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'scroll  lock' in 'scroll  lock'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "scrolllock",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'scrolllock' in 'scrolllock'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "scroll_lock",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'scroll_lock' in 'scroll_lock'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "print screen",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'print screen' in 'print screen'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "space",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'space' in 'space'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "esc",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'esc' in 'esc'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "сtrl+f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'сtrl' in 'сtrl+f17'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "ctrl+ф1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ф1' in 'ctrl+ф1'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "it's+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier \"it's\" in \"it's+f1\". Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "say \"hi\"+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'say \"hi\"' in 'say \"hi\"+f1'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "a'b\"c+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'a\\'b\"c' in 'a\\'b\"c+f1'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "back\\slash+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'back\\\\slash' in 'back\\\\slash+f1'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  },
+  {
+   "input": "ctrl+​f17",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key '\\u200bf17' in 'ctrl+\\u200bf17'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "ｆ１７",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'ｆ１７' in 'ｆ１７'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": "İ+f1",
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown modifier 'i̇' in 'İ+f1'. Supported modifiers: alt, control, ctrl, menu, meta, shift, super, win"
+    }
+   }
+  }
+ ]
+}

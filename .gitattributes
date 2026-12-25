@@ -1,0 +1,8 @@
+# Rust sources contain multi-line text that must not change with the checkout.
+/Cargo.toml text eol=lf
+/crates/** text=auto eol=lf
+# Recorded behaviour of the original program, compared byte by byte.
+/crates/**/fixtures/** -text
+# These programs insist on one kind of line ending.
+*.sh text eol=lf
+*.cmd text eol=crlf

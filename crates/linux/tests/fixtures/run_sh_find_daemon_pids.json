@@ -1,0 +1,345 @@
+{
+ "function": "run.sh find_daemon_pids",
+ "source": "run.sh:52-74",
+ "notes": "A non-zero status makes 'stop' and 'status' exit without a message under set -e.",
+ "cases": [
+  {
+   "name": "nothing runs",
+   "input": {
+    "repo": "/repo",
+    "processes": []
+   },
+   "output": {
+    "pids": [],
+    "status": 0
+   }
+  },
+  {
+   "name": "daemon",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101
+    ],
+    "status": 0
+   }
+  },
+  {
+   "name": "daemon started from the repository by relative path",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 105,
+      "argv": [
+       "python",
+       "main.py"
+      ],
+      "cwd": "/repo"
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     105
+    ],
+    "status": 0
+   }
+  },
+  {
+   "name": "relative path in another directory",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 106,
+      "argv": [
+       "python",
+       "main.py"
+      ],
+      "cwd": "/other"
+     }
+    ]
+   },
+   "output": {
+    "pids": [],
+    "status": 1
+   }
+  },
+  {
+   "name": "versioned interpreter",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 107,
+      "argv": [
+       "/usr/bin/python3.12",
+       "/repo/main.py"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     107
+    ],
+    "status": 0
+   }
+  },
+  {
+   "name": "trigger client only",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 102,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--trigger",
+       "f21",
+       "press"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [],
+    "status": 1
+   }
+  },
+  {
+   "name": "editor",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 104,
+      "argv": [
+       "vim",
+       "main.py"
+      ],
+      "cwd": "/repo"
+     }
+    ]
+   },
+   "output": {
+    "pids": [],
+    "status": 0
+   }
+  },
+  {
+   "name": "shell wrapper",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 108,
+      "argv": [
+       "bash",
+       "-c",
+       "python /repo/main.py"
+      ],
+      "cwd": "/repo"
+     }
+    ]
+   },
+   "output": {
+    "pids": [],
+    "status": 0
+   }
+  },
+  {
+   "name": "interpreter without arguments",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 109,
+      "argv": [
+       "python"
+      ],
+      "cwd": "/repo"
+     }
+    ]
+   },
+   "output": {
+    "pids": [],
+    "status": 0
+   }
+  },
+  {
+   "name": "daemon, then an unrelated main.py",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     },
+     {
+      "pid": 103,
+      "argv": [
+       "/usr/bin/python3",
+       "/other/main.py"
+      ],
+      "cwd": "/other"
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101
+    ],
+    "status": 1
+   }
+  },
+  {
+   "name": "unrelated main.py, then daemon",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 103,
+      "argv": [
+       "/usr/bin/python3",
+       "/other/main.py"
+      ],
+      "cwd": "/other"
+     },
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101
+    ],
+    "status": 0
+   }
+  },
+  {
+   "name": "daemon, then a trigger client",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     },
+     {
+      "pid": 102,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--trigger",
+       "f21",
+       "press"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101
+    ],
+    "status": 1
+   }
+  },
+  {
+   "name": "daemon, then an editor",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     },
+     {
+      "pid": 104,
+      "argv": [
+       "vim",
+       "main.py"
+      ],
+      "cwd": "/repo"
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101
+    ],
+    "status": 0
+   }
+  },
+  {
+   "name": "two daemons",
+   "input": {
+    "repo": "/repo",
+    "processes": [
+     {
+      "pid": 101,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     },
+     {
+      "pid": 110,
+      "argv": [
+       "/repo/venv/bin/python",
+       "/repo/main.py",
+       "--config",
+       "/repo/config.yaml"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "pids": [
+     101,
+     110
+    ],
+    "status": 0
+   }
+  }
+ ]
+}

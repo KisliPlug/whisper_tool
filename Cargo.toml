@@ -1,0 +1,78 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# `tool-engine` compiles whisper.cpp, which takes minutes. Ask for it with `-p tool-engine`.
+default-members = [
+  "crates/annotator",
+  "crates/app",
+  "crates/audio",
+  "crates/capture",
+  "crates/core",
+  "crates/editor",
+  "crates/fixtures",
+  "crates/linux",
+  "crates/measure",
+  "crates/os",
+  "crates/screen",
+  "crates/speech",
+  "crates/ui",
+  "crates/windows",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.dependencies]
+tool-audio = { path = "crates/audio" }
+tool-capture = { path = "crates/capture" }
+tool-core = { path = "crates/core" }
+tool-editor = { path = "crates/editor" }
+tool-fixtures = { path = "crates/fixtures" }
+tool-linux = { path = "crates/linux" }
+tool-os = { path = "crates/os" }
+tool-screen = { path = "crates/screen" }
+tool-speech = { path = "crates/speech" }
+tool-ui = { path = "crates/ui" }
+tool-windows = { path = "crates/windows" }
+whisper-tool = { path = "crates/app" }
+
+jiff = "1.1"
+png = "0.18.1"
+regex = "1.13"
+rustix = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+sha2 = "0.11"
+tempfile = "3.27"
+thiserror = "2"
+windows-sys = "0.61.2"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+dbg_macro = "warn"
+todo = "warn"
+# At most as many lines as `clippy.toml` says.
+too_many_lines = "warn"
+unwrap_used = "warn"
+needless_pass_by_value = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# Function names and lines for a crash report. On Windows they lie in `whisper_tool.pdb` next to the program.
+debug = "line-tables-only"
+
+# Picture tests resize whole screenshots; without this they take minutes.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"

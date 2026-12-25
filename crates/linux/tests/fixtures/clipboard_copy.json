@@ -1,0 +1,1485 @@
+{
+ "function": "app.platform.linux.clipboard_copy",
+ "source": "app/platform/linux.py:110-151",
+ "notes": "library_copied lists what reached the Python clipboard library, the last fallback.",
+ "cases": [
+  {
+   "name": "wayland: no tools",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [
+     "hello"
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: wl-copy",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: wl-copy+xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: wl-copy+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: xclip+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wayland: wl-copy+xclip+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: no tools",
+   "input": {
+    "env": {},
+    "tools": [],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [
+     "hello"
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: wl-copy",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [
+     "hello"
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: xclip",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: wl-copy+xclip",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy",
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: xsel",
+   "input": {
+    "env": {},
+    "tools": [
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: wl-copy+xsel",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: xclip+xsel",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "x11: wl-copy+xclip+xsel",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy",
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: no tools",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [
+     "hello"
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: wl-copy",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [
+     "hello"
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: wl-copy+xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "wl-copy",
+     "xclip"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: wl-copy+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: xclip+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "empty variable: wl-copy+xclip+xsel",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": ""
+    },
+    "tools": [
+     "wl-copy",
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text ''",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": ""
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'plain'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "plain",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "plain"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'две строки\\nтекста'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "две строки\nтекста",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "две строки\nтекста"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'trailing newline\\n'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "trailing newline\n",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "trailing newline\n"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'a\\r\\nb'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "a\r\nb",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "a\r\nb"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'emoji 🙂'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "emoji 🙂",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "emoji 🙂"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text '  spaces  '",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "  spaces  ",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "  spaces  "
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text '-n --clear'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "-n --clear",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "-n --clear"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text '\\x00'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "\u0000",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "\u0000"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "text 'quote \\' and \" and \\\\'",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "text": "quote ' and \" and \\",
+    "results": {},
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "quote ' and \" and \\"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wl-copy {'returncode': 1}",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "wl-copy": {
+      "returncode": 1
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wl-copy {'raise': 'TimeoutExpired'}",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "wl-copy": {
+      "raise": "TimeoutExpired"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['wl-copy']' timed out after 2 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "wl-copy {'raise': 'FileNotFoundError'}",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "wl-copy": {
+      "raise": "FileNotFoundError"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "FileNotFoundError",
+     "message": "[Errno 2] No such file or directory: 'wl-copy'"
+    },
+    "calls": [
+     {
+      "argv": [
+       "wl-copy"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xclip {'returncode': 1}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xclip": {
+      "returncode": 1
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xclip {'raise': 'TimeoutExpired'}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xclip": {
+      "raise": "TimeoutExpired"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['xclip', '-selection', 'clipboard']' timed out after 2 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xclip {'raise': 'FileNotFoundError'}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xclip": {
+      "raise": "FileNotFoundError"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "FileNotFoundError",
+     "message": "[Errno 2] No such file or directory: 'xclip'"
+    },
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xsel {'returncode': 1}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xsel",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xsel": {
+      "returncode": 1
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xsel {'raise': 'TimeoutExpired'}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xsel",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xsel": {
+      "raise": "TimeoutExpired"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['xsel', '--clipboard', '--input']' timed out after 2 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "xsel {'raise': 'FileNotFoundError'}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xsel",
+     "xsel"
+    ],
+    "text": "hello",
+    "results": {
+     "xsel": {
+      "raise": "FileNotFoundError"
+     }
+    },
+    "library_error": null
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "FileNotFoundError",
+     "message": "[Errno 2] No such file or directory: 'xsel'"
+    },
+    "calls": [
+     {
+      "argv": [
+       "xsel",
+       "--clipboard",
+       "--input"
+      ],
+      "stdin": {
+       "text": "hello"
+      },
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "library_copied": [],
+    "log": []
+   }
+  },
+  {
+   "name": "no tools and the library fails",
+   "input": {
+    "env": {},
+    "tools": [],
+    "text": "hello",
+    "results": {},
+    "library_error": "no copy mechanism"
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [],
+    "library_copied": [],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "clipboard_copy: no backend (%s)",
+      "message": "clipboard_copy: no backend (no copy mechanism)"
+     }
+    ]
+   }
+  }
+ ]
+}

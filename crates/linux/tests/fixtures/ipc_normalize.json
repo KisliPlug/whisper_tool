@@ -1,0 +1,98 @@
+{
+ "function": "app.platform.linux_ipc._normalize",
+ "source": "app/platform/linux_ipc.py:266-267",
+ "cases": [
+  {
+   "input": null,
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "f21",
+   "output": "f21"
+  },
+  {
+   "input": "F21",
+   "output": "f21"
+  },
+  {
+   "input": " F21 ",
+   "output": "f21"
+  },
+  {
+   "input": "\tF21\n",
+   "output": "f21"
+  },
+  {
+   "input": "ctrl+f17",
+   "output": "ctrl+f17"
+  },
+  {
+   "input": "Ctrl+F17",
+   "output": "ctrl+f17"
+  },
+  {
+   "input": "ctrl + f17",
+   "output": "ctrl + f17"
+  },
+  {
+   "input": "scroll lock",
+   "output": "scroll lock"
+  },
+  {
+   "input": "Super+B",
+   "output": "super+b"
+  },
+  {
+   "input": "ГОЛОС",
+   "output": "голос"
+  },
+  {
+   "input": "ΑΣ",
+   "output": "ας"
+  },
+  {
+   "input": "İ",
+   "output": "i̇"
+  },
+  {
+   "input": "ß",
+   "output": "ß"
+  },
+  {
+   "input": "ǅ",
+   "output": "ǆ"
+  },
+  {
+   "input": " f21 ",
+   "output": "f21"
+  },
+  {
+   "input": "　f21",
+   "output": "f21"
+  },
+  {
+   "input": "\u001cf21\u001f",
+   "output": "f21"
+  },
+  {
+   "input": "f21",
+   "output": "f21"
+  },
+  {
+   "input": "​f21",
+   "output": "​f21"
+  },
+  {
+   "input": "f21\u0000",
+   "output": "f21\u0000"
+  }
+ ]
+}

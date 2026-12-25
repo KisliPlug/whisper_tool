@@ -1,0 +1,874 @@
+{
+ "function": "app.inserter._send_paste",
+ "revision": "f7e34b7",
+ "notes": "send_results are the SendInput return values in call order. MapVirtualKeyW is stubbed with the real US/RU layout values 0x10->0x2A 0x11->0x1D 0x12->0x38 0x2D->0x52 0x56->0x2F. raw_hex is the 40-byte x64 INPUT structure. When any event is rejected the whole chord is repeated through keybd_event.",
+ "cases": [
+  {
+   "input": {
+    "hotkey": "shift_insert"
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000010002a0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "01000000000000002d00520000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "01000000000000002d00520002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000010002a0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=shift_insert sent=4/4 last_error=0"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "ctrl_v"
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "ctrl_shift_v"
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000010002a0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000010002a0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_shift_v sent=6/6 last_error=0"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "ctrl_shift_v",
+    "send_results": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000011001d0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000010002a0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000056002f0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000056002f0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000010002a0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000011001d0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_shift_v sent=0/6 last_error=5"
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       16,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       16,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "shift_insert",
+    "send_results": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "last_error": 87
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000010002a0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "01000000000000002d00520000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "01000000000000002d00520002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000010002a0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=shift_insert sent=0/4 last_error=87"
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       16,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       45,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       45,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       16,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "ctrl_v",
+    "send_results": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000011001d0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=3/4 last_error=5"
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "hotkey": "ctrl_v",
+    "send_results": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0,
+      "raw_hex": "010000000000000011001d0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000056002f0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1,
+      "raw_hex": "010000000000000011001d0002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=3/4 last_error=5"
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "function": "distanceToSegment(p, a, b)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Distance to the closest point of the segment, not of the infinite line.",
+ "cases": [
+  {
+   "input": [
+    {
+     "x": 5,
+     "y": 5
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    }
+   ],
+   "output": 5
+  },
+  {
+   "input": [
+    {
+     "x": -3,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    }
+   ],
+   "output": 5
+  },
+  {
+   "input": [
+    {
+     "x": 13,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    }
+   ],
+   "output": 5
+  },
+  {
+   "input": [
+    {
+     "x": 3,
+     "y": 4
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "output": 5
+  },
+  {
+   "input": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "output": 7.0710678118654755
+  },
+  {
+   "input": [
+    {
+     "x": 33.5,
+     "y": -7.25
+    },
+    {
+     "x": -4,
+     "y": 12
+    },
+    {
+     "x": 90,
+     "y": 41
+    }
+   ],
+   "output": 29.44951349682977
+  },
+  {
+   "input": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "output": 0
+  }
+ ]
+}

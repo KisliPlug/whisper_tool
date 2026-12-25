@@ -1,0 +1,381 @@
+{
+ "function": "app.platform.linux.clipboard_copy_image",
+ "source": "app/platform/linux.py:178-208",
+ "cases": [
+  {
+   "name": "wayland: no tools",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "no image-clipboard backend: install wl-copy (Wayland) or xclip (X11)"
+    },
+    "calls": []
+   }
+  },
+  {
+   "name": "x11: no tools",
+   "input": {
+    "env": {},
+    "tools": [],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "no image-clipboard backend: install wl-copy (Wayland) or xclip (X11)"
+    },
+    "calls": []
+   }
+  },
+  {
+   "name": "wayland: wl-copy",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy",
+       "--type",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "x11: wl-copy",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "no image-clipboard backend: install wl-copy (Wayland) or xclip (X11)"
+    },
+    "calls": []
+   }
+  },
+  {
+   "name": "wayland: xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard",
+       "-t",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "x11: xclip",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard",
+       "-t",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "wayland: wl-copy+xclip",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy",
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wl-copy",
+       "--type",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "x11: wl-copy+xclip",
+   "input": {
+    "env": {},
+    "tools": [
+     "wl-copy",
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard",
+       "-t",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "wl-copy {'returncode': 1}",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {
+     "wl-copy": {
+      "returncode": 1
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "CalledProcessError",
+     "message": "Command '['wl-copy', '--type', 'image/png']' returned non-zero exit status 1."
+    },
+    "calls": [
+     {
+      "argv": [
+       "wl-copy",
+       "--type",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "wl-copy {'raise': 'TimeoutExpired'}",
+   "input": {
+    "env": {
+     "WAYLAND_DISPLAY": "wayland-1"
+    },
+    "tools": [
+     "wl-copy"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {
+     "wl-copy": {
+      "raise": "TimeoutExpired"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['wl-copy', '--type', 'image/png']' timed out after 5 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "wl-copy",
+       "--type",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "xclip {'returncode': 1}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {
+     "xclip": {
+      "returncode": 1
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "CalledProcessError",
+     "message": "Command '['xclip', '-selection', 'clipboard', '-t', 'image/png']' returned non-zero exit status 1."
+    },
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard",
+       "-t",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "xclip {'raise': 'TimeoutExpired'}",
+   "input": {
+    "env": {},
+    "tools": [
+     "xclip"
+    ],
+    "file_base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0=",
+    "results": {
+     "xclip": {
+      "raise": "TimeoutExpired"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['xclip', '-selection', 'clipboard', '-t', 'image/png']' timed out after 5 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "xclip",
+       "-selection",
+       "clipboard",
+       "-t",
+       "image/png"
+      ],
+      "stdin": {
+       "base64": "iVBORw0KGgotbm90LWEtcmVhbC1pbWFnZS0="
+      },
+      "timeout_s": 5,
+      "check": true,
+      "capture_output": false
+     }
+    ]
+   }
+  }
+ ]
+}

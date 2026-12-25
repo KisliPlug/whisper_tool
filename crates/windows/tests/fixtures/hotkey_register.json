@@ -1,0 +1,245 @@
+{
+ "function": "app.hotkey.HotkeyManager.add_hold/add_toggle",
+ "revision": "f7e34b7",
+ "notes": "input is the ordered list of [mode, spec]; the first failure is reported.",
+ "cases": [
+  {
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "hold",
+     "f19"
+    ],
+    [
+     "toggle",
+     "ctrl+f17"
+    ],
+    [
+     "toggle",
+     "f20"
+    ],
+    [
+     "toggle",
+     "f17"
+    ],
+    [
+     "toggle",
+     "f18"
+    ]
+   ],
+   "output": {
+    "ok": [
+     {
+      "name": "f21",
+      "mode": "hold",
+      "vk": 132,
+      "mod_vks": []
+     },
+     {
+      "name": "f19",
+      "mode": "hold",
+      "vk": 130,
+      "mod_vks": []
+     },
+     {
+      "name": "ctrl+f17",
+      "mode": "toggle",
+      "vk": 128,
+      "mod_vks": [
+       17
+      ]
+     },
+     {
+      "name": "f20",
+      "mode": "toggle",
+      "vk": 131,
+      "mod_vks": []
+     },
+     {
+      "name": "f17",
+      "mode": "toggle",
+      "vk": 128,
+      "mod_vks": []
+     },
+     {
+      "name": "f18",
+      "mode": "toggle",
+      "vk": 129,
+      "mod_vks": []
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "hold",
+     "f21"
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey conflict: 'f21' is already bound to 'f21' (mode=hold)"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "toggle",
+     "F21"
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey conflict: 'F21' is already bound to 'f21' (mode=hold)"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "toggle",
+     "ctrl+f17"
+    ],
+    [
+     "toggle",
+     " Control + F17 "
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey conflict: ' Control + F17 ' is already bound to 'ctrl+f17' (mode=toggle)"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "toggle",
+     "ctrl+shift+f17"
+    ],
+    [
+     "hold",
+     "shift+ctrl+f17"
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey conflict: 'shift+ctrl+f17' is already bound to 'ctrl+shift+f17' (mode=toggle)"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "toggle",
+     "win+f1"
+    ],
+    [
+     "toggle",
+     "super+f1"
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey conflict: 'super+f1' is already bound to 'win+f1' (mode=toggle)"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "toggle",
+     "f17"
+    ],
+    [
+     "toggle",
+     "ctrl+f17"
+    ],
+    [
+     "toggle",
+     "alt+f17"
+    ]
+   ],
+   "output": {
+    "ok": [
+     {
+      "name": "f17",
+      "mode": "toggle",
+      "vk": 128,
+      "mod_vks": []
+     },
+     {
+      "name": "ctrl+f17",
+      "mode": "toggle",
+      "vk": 128,
+      "mod_vks": [
+       17
+      ]
+     },
+     {
+      "name": "alt+f17",
+      "mode": "toggle",
+      "vk": 128,
+      "mod_vks": [
+       18
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "toggle",
+     "nope"
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "Unknown main key 'nope' in 'nope'. Supported: caps lock, f1, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f2, f20, f21, f22, f23, f24, f3, f4, f5, f6, f7, f8, f9, insert, left alt, left ctrl, left shift, num lock, pause, right alt, right ctrl, right shift, scroll lock"
+    }
+   }
+  },
+  {
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "toggle",
+     ""
+    ]
+   ],
+   "output": {
+    "error": {
+     "type": "ValueError",
+     "message": "empty hotkey spec: ''"
+    }
+   }
+  }
+ ]
+}

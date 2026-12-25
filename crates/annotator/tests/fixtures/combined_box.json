@@ -1,0 +1,186 @@
+{
+ "function": "combinedBox(items)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Union of the item boxes; items without a box are skipped; null when nothing is left.",
+ "cases": [
+  {
+   "input": [],
+   "output": null
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    }
+   ],
+   "output": {
+    "x": 100,
+    "y": 100,
+    "w": 80,
+    "h": 40
+   }
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 10,
+      "y": 200,
+      "w": 5,
+      "h": 5
+     }
+    }
+   ],
+   "output": {
+    "x": 10,
+    "y": 100,
+    "w": 170,
+    "h": 105
+   }
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 400,
+      "y": 10
+     },
+     "end": {
+      "x": 20,
+      "y": 30
+     }
+    },
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": -5,
+       "y": 500
+      },
+      {
+       "x": 6,
+       "y": 7
+      }
+     ]
+    }
+   ],
+   "output": {
+    "x": -5,
+    "y": 7,
+    "w": 405,
+    "h": 493
+   }
+  },
+  {
+   "input": [
+    {
+     "id": "c",
+     "type": "clear",
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    }
+   ],
+   "output": null
+  },
+  {
+   "input": [
+    {
+     "id": "c",
+     "type": "clear",
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 1,
+      "y": 2,
+      "w": 3,
+      "h": 4
+     }
+    }
+   ],
+   "output": {
+    "x": 1,
+    "y": 2,
+    "w": 3,
+    "h": 4
+   }
+  }
+ ]
+}

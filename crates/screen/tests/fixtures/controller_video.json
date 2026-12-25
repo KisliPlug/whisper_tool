@@ -1,0 +1,1653 @@
+{
+ "function": "ScreenController (video)",
+ "source": "app/screen/controller.py:123-293",
+ "notes": "Ordered side effects. <OUT> is the output folder (Windows separators). perf_counter advances 12.5 ms per reading, so every logged millisecond value is synthetic. 'state' is the controller state after the event was handled.",
+ "cases": [
+  {
+   "name": "record and stop",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved",
+       "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "record and stop, 7 frames at 30 fps",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "frames": 7,
+     "fps": 30
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      30
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 7,
+       "fps": 30
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=7 duration=0.23s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved",
+       "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "region cancelled",
+   "input": {
+    "events": [
+     "video"
+    ],
+    "script": {
+     "regions": [
+      null
+     ]
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_CANCEL | selection aborted"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "no frames",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "frames": 0
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "log",
+      "WARNING",
+      "VIDEO_EMPTY  | no frames captured"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Failed",
+       "message": "No frames were captured for this recording.",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "screen-record",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "clipboard locked",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "clipboard": "[WinError 5] Access is denied."
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607 (clipboard failed: [WinError 5] Access is denied.)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved, Clipboard Failed",
+       "message": "GIF, MP4 and frame grid saved, but folder path was not copied: [WinError 5] Access is denied.",
+       "ok": false,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "export raises",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "export_all": "[Errno 28] No space left on device"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | export failed: [Errno 28] No space left on device"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Failed",
+       "message": "Failed to export recording: [Errno 28] No space left on device",
+       "ok": false,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": "Folder path copied to clipboard."
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "export raises and clipboard locked",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "export_all": "[Errno 28] No space left on device",
+      "clipboard": "[WinError 5] Access is denied."
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | export failed: [Errno 28] No space left on device"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607 (clipboard failed: [WinError 5] Access is denied.)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Failed",
+       "message": "Failed to export recording: [Errno 28] No space left on device",
+       "ok": false,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": "Clipboard copy also failed: [WinError 5] Access is denied."
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "shutdown while recording",
+   "input": {
+    "events": [
+     "video",
+     "__shutdown__"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "__shutdown__"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved",
+       "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "shutdown while recording fails",
+   "input": {
+    "events": [
+     "video",
+     "__shutdown__"
+    ],
+    "script": {
+     "errors": {
+      "recorder.stop": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "__shutdown__"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | shutdown cleanup failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "shutdown while idle ignores later events",
+   "input": {
+    "events": [
+     "__shutdown__",
+     "video"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "__shutdown__"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "BUG: stop() between two queue reads loses the recording",
+   "input": {
+    "events": [
+     "video"
+    ],
+    "script": {
+     "stop_while_pumping": true
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "stop() called while the loop pumps window messages"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "selector crashes",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "select_region": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | handler for ev=video failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | handler for ev=video failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "border crashes after the recorder started",
+   "input": {
+    "events": [
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "border.show": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | handler for ev=video failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "recorder stop crashes",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {
+     "errors": {
+      "recorder.stop": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "log",
+      "ERROR",
+      "VIDEO_ERROR  | handler for ev=video failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "screenshot while recording is refused",
+   "input": {
+    "events": [
+     "video",
+     "shot_plain",
+     "shot_edit",
+     "video"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_IGNORED | video recording in progress"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Stop the active video recording before taking a screenshot.",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "screenshot",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_IGNORED | video recording in progress"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Stop the active video recording before taking a screenshot.",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "screenshot",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved",
+       "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "folder of the same second is reused",
+   "input": {
+    "events": [
+     "video",
+     "video"
+    ],
+    "script": {},
+    "existing_folders": [
+     "20260304_050607"
+    ]
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "video"
+     ],
+     [
+      "select_region",
+      "live",
+      null
+     ],
+     [
+      "make_video_recorder",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ],
+      15
+     ],
+     [
+      "recorder.start"
+     ],
+     [
+      "make_border_indicator",
+      [
+       -1900,
+       40,
+       641,
+       481
+      ]
+     ],
+     [
+      "border.show"
+     ],
+     [
+      "sound",
+      "video_start"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_START  | region=641x481 at (-1900,40)"
+     ],
+     [
+      "state",
+      "recording_video"
+     ],
+     [
+      "event",
+      "video"
+     ],
+     [
+      "sound",
+      "video_stop"
+     ],
+     [
+      "border.hide"
+     ],
+     [
+      "recorder.stop"
+     ],
+     [
+      "export_all",
+      {
+       "frames": 30,
+       "fps": 15
+      },
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "VIDEO_END    | frames=30 duration=2.00s region=641x481 path=<OUT>\\20260304_050607"
+     ],
+     [
+      "toast",
+      {
+       "title": "Recording Saved",
+       "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "unknown event is ignored",
+   "input": {
+    "events": [
+     "something",
+     "shot_plain"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "something"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607"
+    ]
+   }
+  }
+ ]
+}

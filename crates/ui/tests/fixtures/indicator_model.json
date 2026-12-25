@@ -1,0 +1,731 @@
+{
+ "function": "CommandNotifier._show_recording_window",
+ "source": "app/notifier.py:370-445",
+ "note": "Fake screen 1920x1080, fake requested size 356x160. The first tick runs synchronously.",
+ "cases": [
+  {
+   "input": {
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      782,
+      780,
+      356,
+      160
+     ],
+     [
+      "after",
+      40,
+      "_tick_recording"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 2,
+        "pady": 2
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#f0fdf4"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "● Recording voice",
+            "font": [
+             "Segoe UI",
+             11,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#f0fdf4"
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             8,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Microphone (USB Audio) · MME",
+            "font": [
+             "Segoe UI",
+             9
+            ],
+            "fg": "#4b5563",
+            "bg": "#f0fdf4",
+            "justify": "center",
+            "wraplength": 320
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             6
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Canvas",
+           "options": {
+            "width": 320,
+            "height": 72,
+            "bg": "#f0fdf4",
+            "highlightthickness": 0
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             10
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "level_count": 60
+   }
+  },
+  {
+   "input": {
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#9333ea"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      782,
+      780,
+      356,
+      160
+     ],
+     [
+      "after",
+      40,
+      "_tick_recording"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#9333ea"
+     },
+     "pack": null,
+     "bindings": [],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#9333ea",
+        "padx": 2,
+        "pady": 2
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#faf5ff"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "● Recording command",
+            "font": [
+             "Segoe UI",
+             11,
+             "bold"
+            ],
+            "fg": "#6b21a8",
+            "bg": "#faf5ff"
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             8,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "system default",
+            "font": [
+             "Segoe UI",
+             9
+            ],
+            "fg": "#4b5563",
+            "bg": "#faf5ff",
+            "justify": "center",
+            "wraplength": 320
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             6
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Canvas",
+           "options": {
+            "width": 320,
+            "height": 72,
+            "bg": "#faf5ff",
+            "highlightthickness": 0
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             10
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "level_count": 60
+   }
+  },
+  {
+   "input": {
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      782,
+      780,
+      356,
+      160
+     ],
+     [
+      "after",
+      40,
+      "_tick_recording"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 2,
+        "pady": 2
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#f0fdf4"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "● Recording voice",
+            "font": [
+             "Segoe UI",
+             11,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#f0fdf4"
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             8,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Canvas",
+           "options": {
+            "width": 320,
+            "height": 72,
+            "bg": "#f0fdf4",
+            "highlightthickness": 0
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             10
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "level_count": 60
+   }
+  },
+  {
+   "input": {
+    "mode": "voice",
+    "device_label": ""
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      782,
+      780,
+      356,
+      160
+     ],
+     [
+      "after",
+      40,
+      "_tick_recording"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 2,
+        "pady": 2
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#f0fdf4"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "● Recording voice",
+            "font": [
+             "Segoe UI",
+             11,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#f0fdf4"
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             8,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Canvas",
+           "options": {
+            "width": 320,
+            "height": 72,
+            "bg": "#f0fdf4",
+            "highlightthickness": 0
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             10
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "level_count": 60
+   }
+  },
+  {
+   "input": {
+    "mode": "dictation",
+    "device_label": "unknown mode"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      782,
+      780,
+      356,
+      160
+     ],
+     [
+      "after",
+      40,
+      "_tick_recording"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 2,
+        "pady": 2
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#f0fdf4"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "● Recording",
+            "font": [
+             "Segoe UI",
+             11,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#f0fdf4"
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             8,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "unknown mode",
+            "font": [
+             "Segoe UI",
+             9
+            ],
+            "fg": "#4b5563",
+            "bg": "#f0fdf4",
+            "justify": "center",
+            "wraplength": 320
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             6
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Canvas",
+           "options": {
+            "width": 320,
+            "height": 72,
+            "bg": "#f0fdf4",
+            "highlightthickness": 0
+           },
+           "pack": {
+            "padx": 16,
+            "pady": [
+             0,
+             10
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "level_count": 60
+   }
+  }
+ ]
+}

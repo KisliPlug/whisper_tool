@@ -1,0 +1,67 @@
+{
+    "function":  "click handlers of the Microphone submenu",
+    "source":  "whisper-tray.ps1:527-563",
+    "note":  "Menu of the last microphone_menu.json case.",
+    "cases":  [
+                  {
+                      "input":  "Mic \u0026 Line",
+                      "output":  {
+                                     "override_after":  "Mic \u0026 Line",
+                                     "events":  [
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "log",
+                                                        "message":  "Tray: microphone override set to \u0027Mic \u0026 Line\u0027"
+                                                    },
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "balloon",
+                                                        "icon":  "Info",
+                                                        "text":  "Voice input switches to: Mic \u0026 Line",
+                                                        "title":  "Microphone"
+                                                    }
+                                                ]
+                                 }
+                  },
+                  {
+                      "input":  "Follow Windows default",
+                      "output":  {
+                                     "override_after":  "default",
+                                     "events":  [
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "log",
+                                                        "message":  "Tray: microphone override set to \u0027default\u0027"
+                                                    },
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "balloon",
+                                                        "icon":  "Info",
+                                                        "text":  "Voice input switches to: default",
+                                                        "title":  "Microphone"
+                                                    }
+                                                ]
+                                 }
+                  },
+                  {
+                      "input":  "Use config.yaml (3)",
+                      "output":  {
+                                     "override_after":  null,
+                                     "events":  [
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "log",
+                                                        "message":  "Tray: microphone override cleared"
+                                                    },
+                                                    {
+                                                        "t_ms":  0,
+                                                        "kind":  "balloon",
+                                                        "icon":  "Info",
+                                                        "text":  "Voice input follows config.yaml again.",
+                                                        "title":  "Microphone"
+                                                    }
+                                                ]
+                                 }
+                  }
+              ]
+}

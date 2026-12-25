@@ -1,0 +1,118 @@
+{
+ "function": "install.sh argument parsing",
+ "source": "install.sh:15-37",
+ "cases": [
+  {
+   "input": {
+    "argv": []
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv=venv cuda=1",
+    "stderr": ""
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--no-cuda"
+    ]
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv=venv cuda=0",
+    "stderr": ""
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--venv",
+     "env"
+    ]
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv=env cuda=1",
+    "stderr": ""
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--venv",
+     "/opt/env",
+     "--no-cuda"
+    ]
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv=/opt/env cuda=0",
+    "stderr": ""
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--venv",
+     ""
+    ]
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv= cuda=1",
+    "stderr": ""
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--venv"
+    ]
+   },
+   "output": {
+    "exit_code": 1,
+    "settings": null,
+    "stderr": "unbound variable"
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--unknown"
+    ]
+   },
+   "output": {
+    "exit_code": 2,
+    "settings": null,
+    "stderr": "Unknown option: --unknown"
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--no-cuda",
+     "extra"
+    ]
+   },
+   "output": {
+    "exit_code": 2,
+    "settings": null,
+    "stderr": "Unknown option: extra"
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--venv",
+     "--no-cuda"
+    ]
+   },
+   "output": {
+    "exit_code": 0,
+    "settings": "venv=--no-cuda cuda=1",
+    "stderr": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+beam_size: !!int "7"
+min_duration: !!float 2
+model_size: !!str 123
+sound_feedback: !!bool "no"

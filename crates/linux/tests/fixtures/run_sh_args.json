@@ -1,0 +1,515 @@
+{
+ "function": "run.sh argument parsing",
+ "source": "run.sh:27,244-280",
+ "notes": "The original shell code with every cmd_* function replaced by a stub.",
+ "cases": [
+  {
+   "input": {
+    "argv": [],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--bg"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "-b"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "start"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "start",
+     "--bg"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--bg",
+     "start"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "stop"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=stop"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "status"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=status"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "-s"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=status"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "restart"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=stop",
+     "action=start background=0 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "restart",
+     "--bg"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=stop",
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--bg",
+     "restart"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=stop",
+     "action=start background=1 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config",
+     "x.yaml"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=x.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "-c",
+     "x.yaml",
+     "--bg"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=1 config=x.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=--config requires a path",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config",
+     "--bg"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=--bg"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config=x.yaml"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: --config=x.yaml",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config",
+     "a.yaml",
+     "--config",
+     "b.yaml"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=b.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--config",
+     "with space.yaml"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=with space.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "stop",
+     "status"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=status"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "status",
+     "start"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=/repo/config.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "-h"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--help"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--help",
+     "stop"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=stop"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "nonsense"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: nonsense",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "stop",
+     "nonsense"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: nonsense",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "nonsense",
+     "stop"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: nonsense",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "--BG"
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: --BG",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     ""
+    ],
+    "env": {},
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "error=Unknown argument: ",
+     "action=help"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [],
+    "env": {
+     "WHISPER_TOOL_CONFIG": "/etc/w.yaml"
+    },
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=/etc/w.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [
+     "-c",
+     "x.yaml"
+    ],
+    "env": {
+     "WHISPER_TOOL_CONFIG": "/etc/w.yaml"
+    },
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=x.yaml"
+    ]
+   }
+  },
+  {
+   "input": {
+    "argv": [],
+    "env": {
+     "WHISPER_TOOL_CONFIG": ""
+    },
+    "repo": "/repo"
+   },
+   "output": {
+    "exit_code": 0,
+    "steps": [
+     "action=start background=0 config=/repo/config.yaml"
+    ]
+   }
+  }
+ ]
+}

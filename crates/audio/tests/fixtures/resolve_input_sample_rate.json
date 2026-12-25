@@ -1,0 +1,17 @@
+{
+  "function": "AudioRecorder._resolve_input_sample_rate",
+  "source": "app/recorder.py:198",
+  "note": "device_default_rate null means no device has been opened yet",
+  "cases": [
+    {"input": {"input_sample_rate": "auto", "device_default_rate": 44100, "sample_rate": 16000}, "output": 44100},
+    {"input": {"input_sample_rate": "auto", "device_default_rate": 16000, "sample_rate": 16000}, "output": 16000},
+    {"input": {"input_sample_rate": "auto", "device_default_rate": 0, "sample_rate": 16000}, "output": 16000},
+    {"input": {"input_sample_rate": "auto", "device_default_rate": -1, "sample_rate": 16000}, "output": 16000},
+    {"input": {"input_sample_rate": "auto", "device_default_rate": null, "sample_rate": 16000}, "output": 16000},
+    {"input": {"input_sample_rate": 48000, "device_default_rate": 44100, "sample_rate": 16000}, "output": 48000},
+    {"input": {"input_sample_rate": 48000, "device_default_rate": 16000, "sample_rate": 16000}, "output": 48000},
+    {"input": {"input_sample_rate": 48000, "device_default_rate": 0, "sample_rate": 16000}, "output": 48000},
+    {"input": {"input_sample_rate": 48000, "device_default_rate": -1, "sample_rate": 16000}, "output": 48000},
+    {"input": {"input_sample_rate": 48000, "device_default_rate": null, "sample_rate": 16000}, "output": 48000}
+  ]
+}

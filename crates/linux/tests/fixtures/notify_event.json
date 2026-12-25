@@ -1,0 +1,788 @@
+{
+ "function": "app.platform.linux._NotifySendNotifier.show_event",
+ "source": "app/platform/linux.py:652-703",
+ "cases": [
+  {
+   "name": "message only",
+   "input": {
+    "call": {
+     "title": "Ready",
+     "message": "Listening",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "Ready",
+       "Listening"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "label and subject",
+   "input": {
+    "call": {
+     "title": "Focus Lock Enabled",
+     "message": "Done",
+     "ok": true,
+     "subject_label": "Feature",
+     "subject": "focus-lock"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "Focus Lock Enabled",
+       "Feature: focus-lock\nDone"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "subject without label",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "subject": "s"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "s\nm"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "label without subject",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "subject_label": "L"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "empty label",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "subject_label": "",
+     "subject": "s"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "s\nm"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "detail",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "detail": "d"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "d\nm"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "everything",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "subject_label": "L",
+     "subject": "s",
+     "detail": "d",
+     "ttl_ms": 5000
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "5000",
+       "T",
+       "L: s\nd\nm"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "failure looks the same",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": false
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "empty message",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       ""
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "empty title",
+   "input": {
+    "call": {
+     "title": "",
+     "message": "m",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "zero lifetime means default",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "ttl_ms": 0
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "fractional lifetime is cut",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "ttl_ms": 1500.9
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "1500",
+       "T",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "negative lifetime is passed",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "m",
+     "ok": true,
+     "ttl_ms": -1
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "-1",
+       "T",
+       "m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "markup is not escaped",
+   "input": {
+    "call": {
+     "title": "a & b",
+     "message": "<b>x</b> & y",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "a & b",
+       "<b>x</b> & y"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "backslashes are not escaped",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "a\\nb",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "a\\nb"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "leading dash",
+   "input": {
+    "call": {
+     "title": "-T",
+     "message": "-m",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "-T",
+       "-m"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "line breaks",
+   "input": {
+    "call": {
+     "title": "T",
+     "message": "one\ntwo",
+     "ok": true,
+     "detail": "d\ne"
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "T",
+       "d\ne\none\ntwo"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "non-ascii",
+   "input": {
+    "call": {
+     "title": "Готово",
+     "message": "Текст вставлен",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "Готово",
+       "Текст вставлен"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "notify-send is not installed",
+   "input": {
+    "call": {
+     "title": "Ready",
+     "message": "Listening",
+     "ok": true
+    },
+    "tools": [],
+    "notify-send": {}
+   },
+   "output": {
+    "error": null,
+    "calls": [],
+    "log": []
+   }
+  },
+  {
+   "name": "notify-send {'raise': 'TimeoutExpired'}",
+   "input": {
+    "call": {
+     "title": "Ready",
+     "message": "Listening",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {
+     "raise": "TimeoutExpired"
+    }
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "Ready",
+       "Listening"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "notify-send failed: %s",
+      "message": "notify-send failed: Command '['notify-send', '-a', 'Whisper Screen Tools', '-u', 'normal', '-t', '2000', 'Ready', 'Listening']' timed out after 2 seconds"
+     }
+    ]
+   }
+  },
+  {
+   "name": "notify-send {'returncode': 1}",
+   "input": {
+    "call": {
+     "title": "Ready",
+     "message": "Listening",
+     "ok": true
+    },
+    "tools": [
+     "notify-send"
+    ],
+    "notify-send": {
+     "returncode": 1
+    }
+   },
+   "output": {
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "notify-send",
+       "-a",
+       "Whisper Screen Tools",
+       "-u",
+       "normal",
+       "-t",
+       "2000",
+       "Ready",
+       "Listening"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  }
+ ]
+}

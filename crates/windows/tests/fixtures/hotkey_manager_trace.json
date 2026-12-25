@@ -1,0 +1,1396 @@
+{
+ "function": "app.hotkey.HotkeyManager.wait",
+ "revision": "f7e34b7",
+ "notes": "frames[i] lists every VK that GetAsyncKeyState reports as down during poll i. events[].frame is the poll that produced the edge; sleeps are the seconds slept after each poll.",
+ "cases": [
+  {
+   "input": {
+    "name": "tap",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      128
+     ],
+     [
+      128
+     ],
+     [],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "f17",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "hold press and release",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      132
+     ],
+     [
+      132
+     ],
+     [
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 4,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "ctrl+f17 beats f17",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      17,
+      162
+     ],
+     [
+      17,
+      162,
+      128
+     ],
+     [
+      17,
+      162,
+      128
+     ],
+     [
+      17,
+      162
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "ctrl+f17",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "extra modifier matches nothing",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      17,
+      162,
+      16,
+      160
+     ],
+     [
+      17,
+      162,
+      16,
+      160,
+      128
+     ],
+     [
+      17,
+      162,
+      16,
+      160
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [],
+    "ticks": 4,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "voice key with shift held does not fire",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      16,
+      160
+     ],
+     [
+      16,
+      160,
+      132
+     ],
+     [
+      132
+     ],
+     [],
+     [
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 4,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 5,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 6,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "modifier released mid-hold keeps the armed hold",
+    "bindings": [
+     [
+      "hold",
+      "ctrl+f21"
+     ],
+     [
+      "hold",
+      "f21"
+     ]
+    ],
+    "frames": [
+     [
+      17,
+      162
+     ],
+     [
+      17,
+      162,
+      132
+     ],
+     [
+      132
+     ],
+     [
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "ctrl+f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 4,
+      "hotkey": "ctrl+f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "modifier added mid-hold does not cancel or re-arm",
+    "bindings": [
+     [
+      "hold",
+      "ctrl+f21"
+     ],
+     [
+      "hold",
+      "f21"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [
+      17,
+      162,
+      132
+     ],
+     [
+      17,
+      162
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 4,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "modifier added after a tap does not tap again",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      128
+     ],
+     [
+      17,
+      162,
+      128
+     ],
+     [
+      17,
+      162
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "f17",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "quick re-press",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [],
+     [
+      132
+     ],
+     [],
+     [
+      128
+     ],
+     [],
+     [
+      128
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 3,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 4,
+      "hotkey": "f17",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 6,
+      "hotkey": "f17",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 8,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "overlapping holds",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [
+      132,
+      130
+     ],
+     [
+      132
+     ],
+     [],
+     [
+      130
+     ],
+     [
+      132,
+      130
+     ],
+     [
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f19",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f19",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 3,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 4,
+      "hotkey": "f19",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 5,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 6,
+      "hotkey": "f19",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 7,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 8,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "same-frame edges follow binding order",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      129,
+      128,
+      131,
+      130,
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f19",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f17",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f20",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 1,
+      "hotkey": "f18",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f19",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "key already down at start counts as a press",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [
+      132
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "stop while held never releases",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      132
+     ],
+     [
+      132
+     ]
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "either win key matches win",
+    "bindings": [
+     [
+      "toggle",
+      "win+f13"
+     ]
+    ],
+    "frames": [
+     [
+      91,
+      124
+     ],
+     [],
+     [
+      92,
+      124
+     ],
+     [],
+     [
+      91,
+      92,
+      124
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "win+f13",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "win+f13",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 4,
+      "hotkey": "win+f13",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 6,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "right ctrl alone never matches its own binding",
+    "bindings": [
+     [
+      "toggle",
+      "right ctrl"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      17,
+      163
+     ],
+     [
+      17,
+      163
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [],
+    "ticks": 4,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "ctrl+right ctrl matches right ctrl alone",
+    "bindings": [
+     [
+      "toggle",
+      "ctrl+right ctrl"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      17,
+      163
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "ctrl+right ctrl",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "left shift alone never matches its own binding",
+    "bindings": [
+     [
+      "hold",
+      "left shift"
+     ]
+    ],
+    "frames": [
+     [],
+     [
+      16,
+      160
+     ],
+     [
+      16,
+      160
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [],
+    "ticks": 4,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "AltGr reads as ctrl+alt",
+    "bindings": [
+     [
+      "toggle",
+      "alt+f17"
+     ],
+     [
+      "toggle",
+      "ctrl+alt+f17"
+     ]
+    ],
+    "frames": [
+     [
+      17,
+      162,
+      18,
+      165
+     ],
+     [
+      17,
+      162,
+      18,
+      165,
+      128
+     ],
+     [
+      17,
+      162,
+      18,
+      165
+     ],
+     [
+      18,
+      164,
+      128
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 1,
+      "hotkey": "ctrl+alt+f17",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 3,
+      "hotkey": "alt+f17",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 5,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "scroll lock and pause as main keys",
+    "bindings": [
+     [
+      "toggle",
+      "scroll lock"
+     ],
+     [
+      "toggle",
+      "pause"
+     ]
+    ],
+    "frames": [
+     [
+      145
+     ],
+     [],
+     [
+      19
+     ],
+     []
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "scroll lock",
+      "event": "tap",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "pause",
+      "event": "tap",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 4,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": []
+   }
+  },
+  {
+   "input": {
+    "name": "tick failure is logged and polling continues",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [
+      132
+     ],
+     []
+    ],
+    "tick_raises_at": [
+     0,
+     1
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 2,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "log": [
+     {
+      "log": "ERROR",
+      "message": "TICK_EXC     | tick callback raised",
+      "exc": "ValueError: injected tick failure"
+     },
+     {
+      "log": "ERROR",
+      "message": "TICK_EXC     | tick callback raised",
+      "exc": "ValueError: injected tick failure"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "poll failure is logged, backs off 0.1 s, state survives",
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "frames": [
+     [
+      132
+     ],
+     [
+      132
+     ],
+     [
+      132
+     ],
+     []
+    ],
+    "poll_raises_at": [
+     1
+    ]
+   },
+   "output": {
+    "events": [
+     {
+      "frame": 0,
+      "hotkey": "f21",
+      "event": "press",
+      "dispatch": "thread"
+     },
+     {
+      "frame": 3,
+      "hotkey": "f21",
+      "event": "release",
+      "dispatch": "thread"
+     }
+    ],
+    "ticks": 3,
+    "sleeps": [
+     0.01,
+     0.1,
+     0.01,
+     0.01
+    ],
+    "log": [
+     {
+      "log": "ERROR",
+      "message": "POLL_EXC     | hotkey poll iteration raised, continuing",
+      "exc": "OSError: injected poll failure"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "function": "preserveLiveText(target, current)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Applied to the snapshot on undo and redo. Notes and text items that still exist keep the text (and, for notes, the name) they have right now; only structure comes from the snapshot. A note without a name keeps name undefined, which JSON drops. Text of an item that is no longer present comes from the snapshot.",
+ "cases": [
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "old"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "new"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": "new"
+     }
+    ],
+    "activeNoteId": 1,
+    "items": []
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "old",
+       "name": "Was"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "new",
+       "name": "Now"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": "new",
+      "name": "Now"
+     }
+    ],
+    "activeNoteId": 1,
+    "items": []
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": [
+      {
+       "id": "t",
+       "noteId": 1,
+       "type": "text",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 100,
+        "y": 100,
+        "w": 80,
+        "h": 40
+       },
+       "text": "at snapshot"
+      }
+     ]
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": [
+      {
+       "id": "t",
+       "noteId": 1,
+       "type": "text",
+       "color": "#ffffff",
+       "colorName": "white",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 50,
+        "h": 50
+       },
+       "text": "live"
+      }
+     ]
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "activeNoteId": 1,
+    "items": [
+     {
+      "id": "t",
+      "noteId": 1,
+      "type": "text",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 80,
+       "h": 40
+      },
+      "text": "live"
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": [
+      {
+       "id": "t",
+       "noteId": 1,
+       "type": "text",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 100,
+        "y": 100,
+        "w": 80,
+        "h": 40
+       },
+       "text": "at snapshot"
+      }
+     ]
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": ""
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "activeNoteId": 1,
+    "items": [
+     {
+      "id": "t",
+      "noteId": 1,
+      "type": "text",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 80,
+       "h": 40
+      },
+      "text": "at snapshot"
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "a"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": [
+      {
+       "id": "r",
+       "noteId": 1,
+       "type": "rect",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 100,
+        "y": 100,
+        "w": 80,
+        "h": 40
+       }
+      }
+     ]
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "b"
+      },
+      {
+       "id": 2,
+       "name": "Note 2",
+       "text": "gone after undo"
+      }
+     ],
+     "activeNoteId": 2,
+     "items": [
+      {
+       "id": "r",
+       "noteId": 1,
+       "type": "rect",
+       "color": "#ff2a2a",
+       "colorName": "red",
+       "width": 4,
+       "fontSize": 20,
+       "box": {
+        "x": 1,
+        "y": 1,
+        "w": 30,
+        "h": 30
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": "b"
+     }
+    ],
+    "activeNoteId": 1,
+    "items": [
+     {
+      "id": "r",
+      "noteId": 1,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 80,
+       "h": 40
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": [
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "a"
+      },
+      {
+       "id": 2,
+       "name": "Note 2",
+       "text": ""
+      }
+     ],
+     "activeNoteId": 2,
+     "items": []
+    },
+    {
+     "notes": [
+      {
+       "id": 1,
+       "text": "b"
+      }
+     ],
+     "activeNoteId": 1,
+     "items": []
+    }
+   ],
+   "output": {
+    "notes": [
+     {
+      "id": 1,
+      "text": "b"
+     },
+     {
+      "id": 2,
+      "name": "Note 2",
+      "text": ""
+     }
+    ],
+    "activeNoteId": 2,
+    "items": []
+   }
+  }
+ ]
+}

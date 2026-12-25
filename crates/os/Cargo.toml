@@ -1,0 +1,38 @@
+[package]
+name = "tool-os"
+description = "Safe wrappers around the operating system calls that several crates need"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+jiff.workspace = true
+tool-core.workspace = true
+wait-timeout = "0.2"
+which = "8"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process", "stdio"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_JobObjects",
+  "Win32_System_LibraryLoader",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tool-fixtures.workspace = true
+
+[lints]
+workspace = true

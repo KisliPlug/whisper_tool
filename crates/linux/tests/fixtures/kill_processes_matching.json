@@ -1,0 +1,790 @@
+{
+ "function": "app.platform.linux.kill_processes_matching",
+ "source": "app/platform/linux.py:314-367",
+ "notes": "Commands are ps first, then one kill per match in table order.",
+ "cases": [
+  {
+   "name": "target firefox",
+   "input": {
+    "target": "firefox",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "firefox",
+     "firefox"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1201"
+     ],
+     [
+      "kill",
+      "-9",
+      "1202"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target FIREFOX",
+   "input": {
+    "target": "FIREFOX",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "firefox",
+     "firefox"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1201"
+     ],
+     [
+      "kill",
+      "-9",
+      "1202"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target revit",
+   "input": {
+    "target": "revit",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 3,
+    "names": [
+     "revit_sync.py",
+     "revit_sync.py",
+     "revit.exe"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1302"
+     ],
+     [
+      "kill",
+      "-9",
+      "1306"
+     ],
+     [
+      "kill",
+      "-9",
+      "1402"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target revit_sync",
+   "input": {
+    "target": "revit_sync",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "revit_sync.py",
+     "revit_sync.py"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1302"
+     ],
+     [
+      "kill",
+      "-9",
+      "1306"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target app",
+   "input": {
+    "target": "app",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "app.py"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1301"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target python3",
+   "input": {
+    "target": "python3",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "python3.12",
+     "python3"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1303"
+     ],
+     [
+      "kill",
+      "-9",
+      "1305"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target python",
+   "input": {
+    "target": "python",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "python3.12",
+     "python3"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1303"
+     ],
+     [
+      "kill",
+      "-9",
+      "1305"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target bash",
+   "input": {
+    "target": "bash",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "bash"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1501"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target vim",
+   "input": {
+    "target": "vim",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "vim"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1502"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target kthread",
+   "input": {
+    "target": "kthread",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "[kthreadd]"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "2"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "target nothing-here",
+   "input": {
+    "target": "nothing-here",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "target fox",
+   "input": {
+    "target": "fox",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": []
+   },
+   "output": {
+    "count": 2,
+    "names": [
+     "firefox",
+     "firefox"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1201"
+     ],
+     [
+      "kill",
+      "-9",
+      "1202"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "empty table",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "blank lines",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "\n\n   \n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "pid is not a number",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "abc /usr/bin/target\n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "pid without a command",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "77\n  78 \n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "same pid twice",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "90 /usr/bin/target\n90 /usr/bin/target\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "target"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "90"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "tab after the pid",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "91\t/usr/bin/target\n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "trailing slash in the path",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "92 /opt/target/\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "target"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "92"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "windows path under wine",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "93 C:\\Program Files\\Target\\target.exe\n",
+    "refused": []
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ]
+    ],
+    "timeouts_s": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "login shell",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "94 -target\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "-target"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "94"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "command renamed itself",
+   "input": {
+    "target": "target",
+    "own_pid": 4242,
+    "ps_output": "95 target: worker process\n",
+    "refused": []
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "target:"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "95"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "one kill is refused",
+   "input": {
+    "target": "firefox",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": [
+     "1201"
+    ]
+   },
+   "output": {
+    "count": 1,
+    "names": [
+     "firefox"
+    ],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1201"
+     ],
+     [
+      "kill",
+      "-9",
+      "1202"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "name": "every kill is refused",
+   "input": {
+    "target": "firefox",
+    "own_pid": 4242,
+    "ps_output": "      1 /sbin/init splash\n      2 [kthreadd]\n   1201 /usr/lib/firefox/firefox -contentproc\n   1202 /usr/lib/firefox/firefox -contentproc\n   1301 /usr/bin/python3 /opt/revit-helper/app.py --revit\n   1302 python /home/user/revit_sync.py\n   1303 /usr/bin/python3.12 /home/user/revit_sync.py\n   1304 /usr/bin/python3 -m revit\n   1305 python3\n   1306 cpython /home/user/revit_sync.py\n   1401 /opt/Autodesk Revit/Revit --foo\n   1402 /opt/revit/REVIT.exe\n   1501 bash -c revit\n   1502 vim /tmp/revit.txt\n   4242 /usr/bin/revit-own\n",
+    "refused": [
+     "1201",
+     "1202"
+    ]
+   },
+   "output": {
+    "count": 0,
+    "names": [],
+    "commands": [
+     [
+      "ps",
+      "-e",
+      "-o",
+      "pid=,args="
+     ],
+     [
+      "kill",
+      "-9",
+      "1201"
+     ],
+     [
+      "kill",
+      "-9",
+      "1202"
+     ]
+    ],
+    "timeouts_s": [
+     5,
+     5,
+     5
+    ]
+   }
+  }
+ ]
+}

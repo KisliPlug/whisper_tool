@@ -1,0 +1,287 @@
+{
+ "function": "save_png",
+ "source": "app/screen/png_io.py:16-18",
+ "notes": "Compare decoded pixels, IHDR and the chunk sequence. The compressed bytes come from zlib-ng level 1 and are not expected to match another deflate encoder.",
+ "cases": [
+  {
+   "name": "1x1 black",
+   "input": {
+    "width": 1,
+    "height": 1,
+    "rgb_b64": "AAAA"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4AWNgYGAAAAAEAAHklIQGAAAAAElFTkSuQmCC",
+    "ihdr": {
+     "width": 1,
+     "height": 1,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      12
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "1x1 white",
+   "input": {
+    "width": 1,
+    "height": 1,
+    "rgb_b64": "////"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4AWP4//8/AAX+Av4fbPrrAAAAAElFTkSuQmCC",
+    "ihdr": {
+     "width": 1,
+     "height": 1,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      12
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "3x1 noise",
+   "input": {
+    "width": 3,
+    "height": 1,
+    "rgb_b64": "qOW4q+6rFM71"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAABCAIAAACUgoPjAAAAEklEQVR4AWNc8XQHM+fnzAdeABl8BNm6R+vGAAAAAElFTkSuQmCC",
+    "ihdr": {
+     "width": 3,
+     "height": 1,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      18
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "1x4 noise",
+   "input": {
+    "width": 1,
+    "height": 4,
+    "rgb_b64": "JTXVzsCtBng/YOyD"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAAECAIAAADAusJtAAAAGklEQVR4AQKMQdX0KsO5A2sZ2CrsGRLeNAMALhEF973YJzwAAAAASUVORK5CYII=",
+    "ihdr": {
+     "width": 1,
+     "height": 4,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      26
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "2x3 noise",
+   "input": {
+    "width": 2,
+    "height": 3,
+    "rgb_b64": "dgRXoXxHKkntEML6CmfODY8C"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAH0lEQVR4AQKMsYwlXLviA4OW51uBQ7+YHsg9/HuWAwBVNwlFwTvVCQAAAABJRU5ErkJggg==",
+    "ihdr": {
+     "width": 2,
+     "height": 3,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      31
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "17x5 noise",
+   "input": {
+    "width": 17,
+    "height": 5,
+    "rgb_b64": "hXYkYsQjOZIys5FozjWNIbUnlwu0ikIApWJ7DJC4GCaBAcr/VTbkMH+pAadt9xDATtwIPL21QEgIuVhvv4pjQzBEZPlDKH8tITPO5dlVNcx4hh/YDn+gHdChdGRTl8agrcE2fn45dqprgzutNIu1qT/EkA+KiYf1D4w7jvyMTOcz2n1Fl3WMXL3RMOFH2dgvfFtwEC1YuF9I196tJJJLH74evt6+S09X/4sxOoUJYYuHGDzlNGtJ4sIzSN9KvXROXIu9BLhdNMfzbR61zcJexVmfTgBtL7EJ+nXcgA+tzFV0aclvlOtp7rtgCDQStSmH73AvU+LrgkvAIGTO6Vs5"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAABEAAAAFCAIAAAAsSJAgAAABGklEQVR4AQKMobVMJemIsuUko80TM86Z9ipuVZ/OvaXLiWFpUjXPhB0Sao2Mp/6Hmj0xqF/JuDz3u8ABvzscjDZ7t7J0B1cKpLMZfWlZ9lDx5P8jba9+bll4ZFl7wGflwOCEjoQT/IGM4VM2KSf5iv2ednEvM5PV223On5dWG7u92proe99NtW/Tc16+3JP70vnuLd14VjBsi5+dobDgstSSO0+nXkjOUbJ6yM9w/d5alUne8vvk9t3b5+0f/r/b0KqVM7G7XcLmqUm256NDxh73vfaW+MV072XZEWty/HOu3FaGs4fijkbO92PI1d/I+av0TgP/2jOhJZkn86e8zny3O4HDRGirZvv7Av3gR6+bvA8opJx7GW0JALqwegNLHXWAAAAAAElFTkSuQmCC",
+    "ihdr": {
+     "width": 17,
+     "height": 5,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      282
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "16x16 gradient",
+   "input": {
+    "width": 16,
+    "height": 16,
+    "rgb_b64": "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjSAAoUQAtWgAyYwA3bAA8dQBBfgBGhwBLAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oSA0tUQ0yWg03Yw08bA1BdQ1Gfg1Lhw1QABoKCRoPEhoUGxoZJBoeLRojNhooPxotSBoyURo3Who8YxpBbBpGdRpLfhpQhxpVACcPCScUEicZGyceJCcjLScoNictPycySCc3USc8WidBYydGbCdLdSdQfidVhydaADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3SDQ8UTRBWjRGYzRLbDRQdTRVfjRahzRfAEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8SEFBUUFGWkFLY0FQbEFVdUFafkFfh0FkAE4eCU4jEk4oG04tJE4yLU43Nk48P05BSE5GUU5LWk5QY05VbE5adU5ffk5kh05pAFsjCVsoElstG1syJFs3LVs8NltBP1tGSFtLUVtQWltVY1tabFtfdVtkfltph1tuAGgoCWgtEmgyG2g3JGg8LWhBNmhGP2hLSGhQUWhVWmhaY2hfbGhkdWhpfmhuh2hzAHUtCXUyEnU3G3U8JHVBLXVGNnVLP3VQSHVVUXVaWnVfY3VkbHVpdXVufnVzh3V4AIIyCYI3EoI8G4JBJIJGLYJLNoJQP4JVSIJaUYJfWoJkY4JpbIJudYJzfoJ4h4J9AI83CY88Eo9BG49GJI9LLY9QNo9VP49aSI9fUY9kWo9pY49ubI9zdY94fo99h4+CAJw8CZxBEpxGG5xLJJxQLZxVNpxaP5xfSJxkUZxpWpxuY5xzbJx4dZx9fpyCh5yHAKlBCalGEqlLG6lQJKlVLalaNqlfP6lkSKlpUaluWqlzY6l4bKl9damCfqmHh6mMALZGCbZLErZQG7ZVJLZaLbZfNrZkP7ZpSLZuUbZzWrZ4Y7Z9bLaCdbaHfraMh7aRAMNLCcNQEsNVG8NaJMNfLcNkNsNpP8NuSMNzUcN4WsN9Y8OCbMOHdcOMfsORh8OW"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAJElEQVR4AWJkYGDgZGAlHrEw8LIyMJCARjUQE1yjoQTY4AglAK+oBoMmkj3NAAAAAElFTkSuQmCC",
+    "ihdr": {
+     "width": 16,
+     "height": 16,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      36
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  },
+  {
+   "name": "40x3 flat",
+   "input": {
+    "width": 40,
+    "height": 3,
+    "rgb_b64": "/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz/wAz"
+   },
+   "output": {
+    "png_b64": "iVBORw0KGgoAAAANSUhEUgAAACgAAAADCAIAAABu99rPAAAAGUlEQVR4AWL8z2DMMBAAMKaBsBRk54BZDAC2CQE4j1kYMAAAAABJRU5ErkJggg==",
+    "ihdr": {
+     "width": 40,
+     "height": 3,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      25
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "text_or_physical_metadata": {}
+   }
+  }
+ ]
+}

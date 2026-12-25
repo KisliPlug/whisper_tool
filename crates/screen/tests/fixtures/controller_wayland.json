@@ -1,0 +1,397 @@
+{
+ "function": "ScreenController (slurp/grim path)",
+ "source": "app/screen/controller.py:362-382",
+ "notes": "Ordered side effects. <OUT> is the output folder (Windows separators). perf_counter advances 12.5 ms per reading, so every logged millisecond value is synthetic. 'state' is the controller state after the event was handled.",
+ "cases": [
+  {
+   "name": "Wayland plain",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "platform": "linux",
+     "root": null,
+     "grab_region": "scripted"
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=4x3 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "Wayland cancelled",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "platform": "linux",
+     "root": null,
+     "grab_region": "scripted"
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_CANCEL  | selection aborted (mode=plain)"
+     ],
+     [
+      "state",
+      "idle"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "Wayland grim fails",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "platform": "linux",
+     "root": null,
+     "grab_region": "scripted"
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | capture failed: grim failed for region '1,2 3x4': no output"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Could not capture the screen: grim failed for region '1,2 3x4': no output",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "plain",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "Wayland edit copies two pictures",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "platform": "linux",
+     "root": null,
+     "grab_region": "scripted",
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "a"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 2,
+        "note_name": "b"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": true,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=4x3, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       3,
+       4,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_a_20260304_050607.png"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_b_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy_image",
+      "<OUT>\\screenshot_a_20260304_050607.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=4x3 files=2 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_a_20260304_050607.png (first image copied to clipboard)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "2 flattened PNG(s) saved. First image copied to clipboard.",
+       "ok": true,
+       "subject_label": "Files",
+       "subject": "<OUT>\\screenshot_a_20260304_050607.png, <OUT>\\screenshot_b_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ]
+    ],
+    "files": [
+     "screenshot_a_20260304_050607.png",
+     "screenshot_b_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "Wayland edit copies one picture",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "platform": "linux",
+     "root": null,
+     "grab_region": "scripted",
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "a"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": true,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=4x3, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       3,
+       4,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy_image",
+      "<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=4x3 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607.png (image copied to clipboard)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Flattened PNG saved and copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  }
+ ]
+}

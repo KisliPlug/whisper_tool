@@ -1,0 +1,697 @@
+{
+ "function": "hitTest(item, point)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Tolerance: pen width + 5, line and arrow width + 6 (inclusive, measured from the centre line), everything else the box grown by 5 px. Shapes are hit anywhere inside the box, not only on the outline. A pen item with fewer than two points is never hit.",
+ "cases": [
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 50,
+     "y": 9
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 50,
+     "y": 9.01
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 50,
+     "y": -9
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 109,
+     "y": 50
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 50,
+     "y": 50
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 106.3,
+     "y": -6.3
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 0
+      },
+      {
+       "x": 100,
+       "y": 100
+      }
+     ]
+    },
+    {
+     "x": 106.4,
+     "y": -6.4
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 4,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 9
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 40,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 10,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 45
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "p",
+     "noteId": 1,
+     "type": "pen",
+     "color": "#22c55e",
+     "colorName": "green",
+     "width": 40,
+     "points": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 10,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 45.5
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 0
+     }
+    },
+    {
+     "x": 50,
+     "y": 10
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 0
+     }
+    },
+    {
+     "x": 50,
+     "y": 10.01
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 0
+     }
+    },
+    {
+     "x": 110,
+     "y": 0
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "l",
+     "noteId": 1,
+     "type": "line",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 0
+     }
+    },
+    {
+     "x": 110.5,
+     "y": 0
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "a",
+     "noteId": 1,
+     "type": "arrow",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 100
+     }
+    },
+    {
+     "x": 50,
+     "y": 50
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "a",
+     "noteId": 1,
+     "type": "arrow",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 100
+     }
+    },
+    {
+     "x": 60,
+     "y": 40
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "a",
+     "noteId": 1,
+     "type": "arrow",
+     "color": "#1e90ff",
+     "colorName": "blue",
+     "width": 4,
+     "fontSize": 20,
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 100
+     }
+    },
+    {
+     "x": 50,
+     "y": 70
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 140,
+     "y": 120
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 95,
+     "y": 95
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 94,
+     "y": 95
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "r",
+     "noteId": 1,
+     "type": "rect",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 40,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 88,
+     "y": 100
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "id": "ellipse",
+     "noteId": 1,
+     "type": "ellipse",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 101,
+     "y": 101
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "triangle",
+     "noteId": 1,
+     "type": "triangle",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 101,
+     "y": 101
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "id": "t",
+     "noteId": 1,
+     "type": "text",
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20,
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     },
+     "text": ""
+    },
+    {
+     "x": 185,
+     "y": 145
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "type": "clear",
+     "box": {
+      "x": 100,
+      "y": 100,
+      "w": 80,
+      "h": 40
+     }
+    },
+    {
+     "x": 140,
+     "y": 120
+    }
+   ],
+   "output": false
+  }
+ ]
+}

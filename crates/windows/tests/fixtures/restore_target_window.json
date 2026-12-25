@@ -1,0 +1,1135 @@
+{
+ "function": "app.inserter.TextInserter._restore_target_window",
+ "revision": "f7e34b7",
+ "notes": "Scenario defaults: {\"foreground\": 101, \"is_window\": true, \"is_iconic\": false, \"restore_activates\": false, \"set_foreground_works\": true, \"my_tid\": 77, \"thread_of\": {\"101\": 1001, \"202\": 2002}, \"attach_ok\": true}. set_foreground_works makes the fake foreground follow the call.",
+ "cases": [
+  {
+   "input": {
+    "name": "no captured target",
+    "target": null
+   },
+   "output": {
+    "trace": []
+   }
+  },
+  {
+   "input": {
+    "name": "target window is gone",
+    "target": 101,
+    "is_window": false,
+    "foreground": 202
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 0
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "target already in front",
+    "target": 101
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "minimized target restored to front by ShowWindow",
+    "target": 101,
+    "foreground": 202,
+    "is_iconic": true,
+    "restore_activates": true
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "ShowWindow",
+      "args": [
+       101,
+       9
+      ],
+      "ret": 1
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "minimized target needs activation",
+    "target": 101,
+    "foreground": 202,
+    "is_iconic": true
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "ShowWindow",
+      "args": [
+       101,
+       9
+      ],
+      "ret": 1
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "focus moved, restore works",
+    "target": 101,
+    "foreground": 202
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "focus moved, SetForegroundWindow refused",
+    "target": 101,
+    "foreground": 202,
+    "set_foreground_works": false
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0xCA match=False"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "no foreground window",
+    "target": 101,
+    "foreground": 0
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 0
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 0
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "same UI thread for both windows",
+    "target": 101,
+    "foreground": 202,
+    "thread_of": {
+     "101": 1001,
+     "202": 1001
+    }
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "target owned by the calling thread",
+    "target": 101,
+    "foreground": 202,
+    "thread_of": {
+     "101": 77,
+     "202": 2002
+    }
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 77
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "AttachThreadInput refused",
+    "target": 101,
+    "foreground": 202,
+    "attach_ok": false
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 0
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 0
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "Win32 call raises",
+    "target": 101,
+    "foreground": 202,
+    "raise_in": "SetForegroundWindow"
+   },
+   "output": {
+    "trace": [
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "log": "ERROR",
+      "message": "PASTE_WARN   | restore target window failed",
+      "exc": "OSError: injected failure in SetForegroundWindow"
+     }
+    ]
+   }
+  }
+ ]
+}

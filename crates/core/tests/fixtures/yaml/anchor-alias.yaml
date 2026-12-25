@@ -1,0 +1,2 @@
+hotkey: &key f13
+command_language: *key

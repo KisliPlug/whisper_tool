@@ -1,0 +1,99 @@
+{
+ "function": "GridOverlay({ width, height, size })",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Grid lines start one step from the edge and stop before the far edge. x lists vertical lines, y lists horizontal lines.",
+ "cases": [
+  {
+   "input": {
+    "width": 100,
+    "height": 60,
+    "size": 20
+   },
+   "output": {
+    "x": [
+     20,
+     40,
+     60,
+     80
+    ],
+    "y": [
+     20,
+     40
+    ]
+   }
+  },
+  {
+   "input": {
+    "width": 101,
+    "height": 61,
+    "size": 20
+   },
+   "output": {
+    "x": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "y": [
+     20,
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "input": {
+    "width": 19,
+    "height": 20,
+    "size": 20
+   },
+   "output": {
+    "x": [],
+    "y": []
+   }
+  },
+  {
+   "input": {
+    "width": 640,
+    "height": 400,
+    "size": 80
+   },
+   "output": {
+    "x": [
+     80,
+     160,
+     240,
+     320,
+     400,
+     480,
+     560
+    ],
+    "y": [
+     80,
+     160,
+     240,
+     320
+    ]
+   }
+  },
+  {
+   "input": {
+    "width": 12,
+    "height": 11,
+    "size": 5
+   },
+   "output": {
+    "x": [
+     5,
+     10
+    ],
+    "y": [
+     5,
+     10
+    ]
+   }
+  }
+ ]
+}

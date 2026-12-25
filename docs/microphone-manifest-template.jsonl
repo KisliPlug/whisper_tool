@@ -1,0 +1,80 @@
+{"id":"001","audio":"audio/001.wav","mode":"dictation","category":"ru","reference":"Открой папку с сегодняшними чертежами."}
+{"id":"002","audio":"audio/002.wav","mode":"dictation","category":"ru","reference":"Сохрани копию проекта перед обновлением."}
+{"id":"003","audio":"audio/003.wav","mode":"dictation","category":"ru","reference":"Проверь, на каком этаже находится этот узел."}
+{"id":"004","audio":"audio/004.wav","mode":"dictation","category":"ru","reference":"Пришли итоговый файл после обеда."}
+{"id":"005","audio":"audio/005.wav","mode":"dictation","category":"ru","reference":"В журнале пока не видно последней операции."}
+{"id":"006","audio":"audio/006.wav","mode":"dictation","category":"ru","reference":"На этом участке нужно передвинуть опору."}
+{"id":"007","audio":"audio/007.wav","mode":"dictation","category":"ru","reference":"Сначала сравни два варианта прокладки."}
+{"id":"008","audio":"audio/008.wav","mode":"dictation","category":"ru","reference":"Поставь отметку рядом с входом в помещение."}
+{"id":"009","audio":"audio/009.wav","mode":"dictation","category":"ru","reference":"Пока оставим старую схему в архиве."}
+{"id":"010","audio":"audio/010.wav","mode":"dictation","category":"ru","reference":"Эту заметку можно добавить к общему списку."}
+{"id":"011","audio":"audio/011.wav","mode":"dictation","category":"ru","reference":"Вчера мы поменяли порядок листов, поэтому сначала проверь оглавление и номера страниц."}
+{"id":"012","audio":"audio/012.wav","mode":"dictation","category":"ru","reference":"После изменения трассы пересчитай длину участка и пришли результат на проверку."}
+{"id":"013","audio":"audio/013.wav","mode":"dictation","category":"ru","reference":"Посмотри, совпадают ли оси на плане и на разрезе, прежде чем обновлять чертёж."}
+{"id":"014","audio":"audio/014.wav","mode":"dictation","category":"ru","reference":"Если окно закрывается само, запусти программу повторно и посмотри журнал."}
+{"id":"015","audio":"audio/015.wav","mode":"dictation","category":"ru","reference":"Мы обсудим этот вариант на встрече, когда будут готовы остальные схемы."}
+{"id":"016","audio":"audio/016.wav","mode":"dictation","category":"ru","reference":"Укажи на плане, где проходит труба и к какой системе она относится."}
+{"id":"017","audio":"audio/017.wav","mode":"dictation","category":"ru","reference":"Запиши вопрос в общий список, чтобы вернуться к нему после проверки."}
+{"id":"018","audio":"audio/018.wav","mode":"dictation","category":"ru","reference":"Если размеры изменились после обновления, сохрани отдельную копию для сравнения."}
+{"id":"019","audio":"audio/019.wav","mode":"dictation","category":"ru","reference":"Сними выделение с объектов, а потом проверь видимость соседней системы."}
+{"id":"020","audio":"audio/020.wav","mode":"dictation","category":"ru","reference":"В конце недели соберём замечания и отправим инженеру один общий файл."}
+{"id":"021","audio":"audio/021.wav","mode":"dictation","category":"en","reference":"Open the latest drawing."}
+{"id":"022","audio":"audio/022.wav","mode":"dictation","category":"en","reference":"Save a copy before the update."}
+{"id":"023","audio":"audio/023.wav","mode":"dictation","category":"en","reference":"Check the microphone input."}
+{"id":"024","audio":"audio/024.wav","mode":"dictation","category":"en","reference":"Put the notes in the shared folder."}
+{"id":"025","audio":"audio/025.wav","mode":"dictation","category":"en","reference":"Where is the current model stored?"}
+{"id":"026","audio":"audio/026.wav","mode":"dictation","category":"en","reference":"Could you send me the revised plan?"}
+{"id":"027","audio":"audio/027.wav","mode":"dictation","category":"en","reference":"Move the support closer to the wall."}
+{"id":"028","audio":"audio/028.wav","mode":"dictation","category":"en","reference":"The first export took longer than expected."}
+{"id":"029","audio":"audio/029.wav","mode":"dictation","category":"en","reference":"Check the dimensions before you release the drawing."}
+{"id":"030","audio":"audio/030.wav","mode":"dictation","category":"en","reference":"Start with the floor plan and compare it with the section view."}
+{"id":"031","audio":"audio/031.wav","mode":"dictation","category":"en","reference":"If the measurements disagree, keep both versions for review."}
+{"id":"032","audio":"audio/032.wav","mode":"dictation","category":"en","reference":"We need a short summary of the issues we found during the test."}
+{"id":"033","audio":"audio/033.wav","mode":"command","category":"command","reference":"Task kill Chrome","expected_target":"chrome"}
+{"id":"034","audio":"audio/034.wav","mode":"command","category":"command","reference":"Task kill Revit","expected_target":"revit"}
+{"id":"035","audio":"audio/035.wav","mode":"command","category":"command","reference":"Task kill Notepad","expected_target":"notepad"}
+{"id":"036","audio":"audio/036.wav","mode":"command","category":"command","reference":"Task kill Firefox please","expected_target":"firefox"}
+{"id":"037","audio":"audio/037.wav","mode":"command","category":"command","reference":"Таск килл ревит","expected_target":"revit"}
+{"id":"038","audio":"audio/038.wav","mode":"command","category":"command","reference":"Таск килл калькулятор","expected_target":"calculator"}
+{"id":"039","audio":"audio/039.wav","mode":"command","category":"command","reference":"Таск килл автокад","expected_target":"acad"}
+{"id":"040","audio":"audio/040.wav","mode":"command","category":"command","reference":"Таск килл хром","expected_target":"chrome"}
+{"id":"041","audio":"audio/041.wav","mode":"command","category":"command","reference":"Task build Revit","expected_target":null}
+{"id":"042","audio":"audio/042.wav","mode":"command","category":"command","reference":"Open Chrome","expected_target":null}
+{"id":"043","audio":"audio/043.wav","mode":"command","category":"command","reference":"Закрой окно настроек","expected_target":null}
+{"id":"044","audio":"audio/044.wav","mode":"command","category":"command","reference":"Start a new task","expected_target":null}
+{"id":"045","audio":"audio/045.wav","mode":"dictation","category":"terms","reference":"Сравни изометрию трубопровода с монтажной схемой.","terms":["изометрию"]}
+{"id":"046","audio":"audio/046.wav","mode":"dictation","category":"terms","reference":"Проверь координаты отвода в файле PCF.","terms":["PCF"]}
+{"id":"047","audio":"audio/047.wav","mode":"dictation","category":"terms","reference":"Открой коллизию в Navisworks.","terms":["Navisworks"]}
+{"id":"048","audio":"audio/048.wav","mode":"dictation","category":"terms","reference":"Экспортируй спецификацию из Revit.","terms":["Revit"]}
+{"id":"049","audio":"audio/049.wav","mode":"dictation","category":"terms","reference":"Укажи проходной диаметр редуктора.","terms":["редуктора"]}
+{"id":"050","audio":"audio/050.wav","mode":"dictation","category":"terms","reference":"Проверь, какой CUDA runtime установлен.","terms":["CUDA runtime"]}
+{"id":"051","audio":"audio/051.wav","mode":"dictation","category":"terms","reference":"The CTranslate2 backend uses float16 on this GPU.","terms":["CTranslate2","float16","GPU"]}
+{"id":"052","audio":"audio/052.wav","mode":"dictation","category":"terms","reference":"Review the isometric drawing and the spool number.","terms":["isometric drawing","spool number"]}
+{"id":"053","audio":"audio/053.wav","mode":"dictation","category":"terms","reference":"The flange must align with the centerline.","terms":["flange","centerline"]}
+{"id":"054","audio":"audio/054.wav","mode":"dictation","category":"terms","reference":"Open the Navisworks clash report.","terms":["Navisworks"]}
+{"id":"055","audio":"audio/055.wav","mode":"dictation","category":"numbers","reference":"Диаметр трубы 42 мм."}
+{"id":"056","audio":"audio/056.wav","mode":"dictation","category":"numbers","reference":"Давление на входе 3,5 бара."}
+{"id":"057","audio":"audio/057.wav","mode":"dictation","category":"numbers","reference":"Оставь зазор 0,25 мм с этой стороны."}
+{"id":"058","audio":"audio/058.wav","mode":"dictation","category":"numbers","reference":"Перенеси проверку на 12 декабря."}
+{"id":"059","audio":"audio/059.wav","mode":"dictation","category":"numbers","reference":"Set the offset to 128 millimeters."}
+{"id":"060","audio":"audio/060.wav","mode":"dictation","category":"numbers","reference":"The second reading was 10.75 degrees."}
+{"id":"061","audio":"audio/061.wav","mode":"dictation","category":"numbers","reference":"Check room 204 on level 3."}
+{"id":"062","audio":"audio/062.wav","mode":"dictation","category":"numbers","reference":"Repeat the test at 60 and 90 seconds."}
+{"id":"063","audio":"audio/063.wav","mode":"dictation","category":"mixed","reference":"Открой новый view в Revit."}
+{"id":"064","audio":"audio/064.wav","mode":"dictation","category":"mixed","reference":"Проверь clash report перед экспортом."}
+{"id":"065","audio":"audio/065.wav","mode":"dictation","category":"mixed","reference":"Сегодня тестируем medium model на CUDA."}
+{"id":"066","audio":"audio/066.wav","mode":"dictation","category":"mixed","reference":"Сохрани drawing в папку с изометрией."}
+{"id":"067","audio":"audio/067.wav","mode":"dictation","category":"mixed","reference":"Open the чертёж with the marked support."}
+{"id":"068","audio":"audio/068.wav","mode":"dictation","category":"mixed","reference":"Please add отвод to the parts list."}
+{"id":"069","audio":"audio/069.wav","mode":"dictation","category":"mixed","reference":"Check уровень пола in the section view."}
+{"id":"070","audio":"audio/070.wav","mode":"dictation","category":"mixed","reference":"The file with замечания is ready for review."}
+{"id":"071","audio":"audio/071.wav","mode":"dictation","category":"silence","reference":""}
+{"id":"072","audio":"audio/072.wav","mode":"dictation","category":"silence","reference":""}
+{"id":"073","audio":"audio/073.wav","mode":"dictation","category":"silence","reference":""}
+{"id":"074","audio":"audio/074.wav","mode":"dictation","category":"silence","reference":""}
+{"id":"075","audio":"audio/075.wav","mode":"dictation","category":"silence","reference":""}
+{"id":"076","audio":"audio/076.wav","mode":"dictation","category":"noise","reference":""}
+{"id":"077","audio":"audio/077.wav","mode":"dictation","category":"noise","reference":""}
+{"id":"078","audio":"audio/078.wav","mode":"dictation","category":"noise","reference":""}
+{"id":"079","audio":"audio/079.wav","mode":"dictation","category":"noise","reference":""}
+{"id":"080","audio":"audio/080.wav","mode":"dictation","category":"noise","reference":""}

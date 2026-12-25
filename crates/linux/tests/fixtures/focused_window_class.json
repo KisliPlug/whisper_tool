@@ -1,0 +1,451 @@
+{
+ "function": "app.platform.linux._focused_window_class",
+ "source": "app/platform/linux.py:255-267",
+ "cases": [
+  {
+   "name": "kitty",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": \"kitty\", \"title\": \"~\"}"
+    }
+   },
+   "output": {
+    "returned": "kitty",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "browser",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": \"firefox\"}"
+    }
+   },
+   "output": {
+    "returned": "firefox",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "class differs in case",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": \"Kitty\"}"
+    }
+   },
+   "output": {
+    "returned": "Kitty",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty class",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": \"\"}"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "null class",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": null}"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "no class key",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"title\": \"x\"}"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "no active window",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{}"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty output",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": ""
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "not json",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "Invalid"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "json null",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "null"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "json empty list",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "[]"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "json list",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "[1]"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "numeric class",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": 7}"
+    }
+   },
+   "output": {
+    "returned": 7,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "failed but printed json",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"class\": \"foot\"}",
+     "returncode": 1
+    }
+   },
+   "output": {
+    "returned": "foot",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "failed",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "",
+     "returncode": 4
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "timeout",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "raise": "TimeoutExpired"
+    }
+   },
+   "output": {
+    "returned": "",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "hyprctl is not installed",
+   "input": {
+    "tools": [],
+    "hyprctl": {}
+   },
+   "output": {
+    "returned": "",
+    "calls": []
+   }
+  }
+ ]
+}

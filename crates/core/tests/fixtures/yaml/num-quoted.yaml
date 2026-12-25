@@ -1,0 +1,3 @@
+beam_size: "5"
+min_duration: '0.5'
+input_keepalive_ms: "1000"

@@ -1,0 +1,16 @@
+{
+  "function": "default_override_path",
+  "source": "app/input_override.py:42",
+  "cases": [
+    {"input": {"platform": "win32", "home": "C:\\Users\\me", "env": {"LOCALAPPDATA": "C:\\Users\\me\\AppData\\Local"}}, "output": "C:\\Users\\me\\AppData\\Local\\WhisperScreenTools\\whisper.input_device"},
+    {"input": {"platform": "win32", "home": "C:\\Users\\me", "env": {}}, "output": "C:\\Users\\me\\WhisperScreenTools\\whisper.input_device"},
+    {"input": {"platform": "win32", "home": "C:\\Users\\me", "env": {"LOCALAPPDATA": ""}}, "output": "C:\\Users\\me\\WhisperScreenTools\\whisper.input_device"},
+    {"input": {"platform": "win32", "home": "C:\\Users\\me", "env": {"LOCALAPPDATA": "C:\\L", "WHISPER_INPUT_DEVICE_FILE": "D:\\run\\mic.txt"}}, "output": "D:\\run\\mic.txt"},
+    {"input": {"platform": "win32", "home": "C:\\Users\\me", "env": {"WHISPER_INPUT_DEVICE_FILE": "", "LOCALAPPDATA": "C:\\L"}}, "output": "C:\\L\\WhisperScreenTools\\whisper.input_device"},
+    {"input": {"platform": "linux", "home": "/home/me", "env": {"XDG_STATE_HOME": "/var/state/me"}}, "output": "/var/state/me/whisper-screen-tools/whisper.input_device"},
+    {"input": {"platform": "linux", "home": "/home/me", "env": {}}, "output": "/home/me/.local/state/whisper-screen-tools/whisper.input_device"},
+    {"input": {"platform": "linux", "home": "/home/me", "env": {"XDG_STATE_HOME": ""}}, "output": "/home/me/.local/state/whisper-screen-tools/whisper.input_device"},
+    {"input": {"platform": "linux", "home": "/home/me", "env": {"WHISPER_INPUT_DEVICE_FILE": "/run/mic"}}, "output": "/run/mic"},
+    {"input": {"platform": "darwin", "home": "/Users/me", "env": {}}, "output": "/Users/me/.local/state/whisper-screen-tools/whisper.input_device"}
+  ]
+}

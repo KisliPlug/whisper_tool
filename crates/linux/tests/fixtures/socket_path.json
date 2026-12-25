@@ -1,0 +1,217 @@
+{
+ "function": "app.platform.linux_ipc.socket_path",
+ "source": "app/platform/linux_ipc.py:44-52",
+ "notes": "Only the separator normalization differs from plain string joining; the kernel treats both spellings as the same file.",
+ "cases": [
+  {
+   "name": "nothing set",
+   "input": {
+    "env": {},
+    "uid": 1000
+   },
+   "output": "/tmp/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir set",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir empty",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": ""
+    },
+    "uid": 1000
+   },
+   "output": "/tmp/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir trailing slash",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/user/1000/"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir doubled inner slash",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run//user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir two leading slashes",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "//run/user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "//run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir three leading slashes",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "///run/user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir dot segment",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/./user/1000/."
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir parent segment",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/user/../tmp"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/../tmp/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir relative",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "run"
+    },
+    "uid": 1000
+   },
+   "output": "run/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir is dot",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "."
+    },
+    "uid": 1000
+   },
+   "output": "whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir with space",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/my user"
+    },
+    "uid": 1000
+   },
+   "output": "/run/my user/whisper-tool.1000.sock"
+  },
+  {
+   "name": "runtime dir non-ascii",
+   "input": {
+    "env": {
+     "XDG_RUNTIME_DIR": "/run/пользователь"
+    },
+    "uid": 1000
+   },
+   "output": "/run/пользователь/whisper-tool.1000.sock"
+  },
+  {
+   "name": "override",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "/custom/path.sock"
+    },
+    "uid": 1000
+   },
+   "output": "/custom/path.sock"
+  },
+  {
+   "name": "override wins over runtime dir",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "/custom/path.sock",
+     "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "/custom/path.sock"
+  },
+  {
+   "name": "override empty falls back",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "",
+     "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "uid": 1000
+   },
+   "output": "/run/user/1000/whisper-tool.1000.sock"
+  },
+  {
+   "name": "override blank is used as is",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": " "
+    },
+    "uid": 1000
+   },
+   "output": " "
+  },
+  {
+   "name": "override relative",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "whisper.sock"
+    },
+    "uid": 1000
+   },
+   "output": "whisper.sock"
+  },
+  {
+   "name": "override tilde is not expanded",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "~/whisper.sock"
+    },
+    "uid": 1000
+   },
+   "output": "~/whisper.sock"
+  },
+  {
+   "name": "override variable is not expanded",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "$HOME/whisper.sock"
+    },
+    "uid": 1000
+   },
+   "output": "$HOME/whisper.sock"
+  },
+  {
+   "name": "override trailing slash",
+   "input": {
+    "env": {
+     "WHISPER_TOOL_SOCKET": "/tmp/whisper.sock/"
+    },
+    "uid": 1000
+   },
+   "output": "/tmp/whisper.sock"
+  }
+ ]
+}

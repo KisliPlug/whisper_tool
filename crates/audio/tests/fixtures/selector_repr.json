@@ -1,0 +1,23 @@
+{
+  "function": "'%r' % selector",
+  "source": "app/recorder.py:156",
+  "note": "the selector as it appears after 'for' in the AUDIO_INPUT line",
+  "cases": [
+    {"input": "HP 320", "output": "'HP 320'"},
+    {"input": null, "output": "None"},
+    {"input": 12, "output": "12"},
+    {"input": -3, "output": "-3"},
+    {"input": "", "output": "''"},
+    {"input": "Bob's mic", "output": "\"Bob's mic\""},
+    {"input": "say \"hi\"", "output": "'say \"hi\"'"},
+    {"input": "both ' and \"", "output": "'both \\' and \"'"},
+    {"input": "back\\slash", "output": "'back\\\\slash'"},
+    {"input": "tab\there", "output": "'tab\\there'"},
+    {"input": "\u041c\u0438\u043a\u0440\u043e\u0444\u043e\u043d", "output": "'\u041c\u0438\u043a\u0440\u043e\u0444\u043e\u043d'"},
+    {"input": "Intel\u00ae", "output": "'Intel\u00ae'"},
+    {"input": "zero\u200bwidth", "output": "'zero\\u200bwidth'"},
+    {"input": "nbsp\u00a0x", "output": "'nbsp\\xa0x'"},
+    {"input": "\u007f", "output": "'\\x7f'"},
+    {"input": "emoji \ud83c\udfa4", "output": "'emoji \ud83c\udfa4'"}
+  ]
+}

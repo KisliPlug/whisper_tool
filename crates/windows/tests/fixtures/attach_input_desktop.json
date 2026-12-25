@@ -1,0 +1,315 @@
+{
+ "function": "app.inserter._attach_thread_to_input_desktop",
+ "revision": "f7e34b7",
+ "notes": "1 = rebound, 0 = same handle, -1 = failure. 0x1A1 (417) = READOBJECTS|JOURNALPLAYBACK|WRITEOBJECTS|SWITCHDESKTOP.",
+ "cases": [
+  {
+   "input": {
+    "name": "distinct handle, same desktop (the normal case)"
+   },
+   "output": {
+    "result": 1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "identical handle",
+    "thread_desktop": 900
+   },
+   "output": {
+    "result": 0,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 900
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "CloseDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "thread has no desktop",
+    "thread_desktop": null
+   },
+   "output": {
+    "result": 1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=<null> -> input=Default"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "OpenInputDesktop denied",
+    "input_desktop": null,
+    "last_error": 5
+   },
+   "output": {
+    "result": -1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": null
+     },
+     {
+      "log": "WARNING",
+      "message": "DESKTOP      | OpenInputDesktop failed last_error=5"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "SetThreadDesktop fails",
+    "set_desktop_ok": false,
+    "last_error": 170
+   },
+   "output": {
+    "result": -1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": false
+     },
+     {
+      "log": "WARNING",
+      "message": "DESKTOP      | SetThreadDesktop failed last_error=170 current=Default target=Default"
+     },
+     {
+      "call": "CloseDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "SetThreadDesktop fails, unnamed desktops",
+    "set_desktop_ok": false,
+    "last_error": 170,
+    "thread_desktop": null,
+    "desktop_names": {}
+   },
+   "output": {
+    "result": -1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": false
+     },
+     {
+      "log": "WARNING",
+      "message": "DESKTOP      | SetThreadDesktop failed last_error=170 current=<null> target=<?>"
+     },
+     {
+      "call": "CloseDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "different desktops",
+    "desktop_names": {
+     "800": "Default",
+     "900": "Winlogon"
+    }
+   },
+   "output": {
+    "result": 1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Winlogon"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "Win32 call raises",
+    "raise_in": "OpenInputDesktop"
+   },
+   "output": {
+    "result": -1,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "log": "ERROR",
+      "message": "DESKTOP      | attach to input desktop failed",
+      "exc": "OSError: injected failure in OpenInputDesktop"
+     }
+    ]
+   }
+  }
+ ]
+}

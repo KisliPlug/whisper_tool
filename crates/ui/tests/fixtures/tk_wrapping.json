@@ -1,0 +1,8069 @@
+{
+ "function": "Tk text layout with wraplength",
+ "source": "app/notifier.py:307-339, 408-416",
+ "note": "line_starts are character offsets; a wrapped line keeps its trailing space. All characters exist in Segoe UI and Consolas; others are measured with a fallback font.",
+ "cases": [
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     79,
+     161
+    ],
+    "lines": [
+     "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и ",
+     "вставляет результат в активное окно, а во всплывающем окне показывает сокращённую ",
+     "версию, чтобы можно было убедиться, что распознавание прошло..."
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     95
+    ],
+    "lines": [
+     "Protection was already active from a previous session. This run adopted it and will restore it ",
+     "cleanly on exit."
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "first line\nsecond line\n\nfourth line"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     11,
+     23,
+     24
+    ],
+    "lines": [
+     "first line\n",
+     "second line\n",
+     "\n",
+     "fourth line"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+   },
+   "output": {
+    "line_starts": [
+     0,
+     105
+    ],
+    "lines": [
+     "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      trailing spaces      trailing spaces      "
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     93,
+     186
+    ],
+    "lines": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxx"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "short yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     99
+    ],
+    "lines": [
+     "short ",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": ""
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     ""
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     76
+    ],
+    "lines": [
+     "File: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\scre",
+     "enshot.png"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8,
+     78,
+     148
+    ],
+    "lines": [
+     "Folder: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxx"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Files: C:\\Users\\user\\Pictures\\note_1.png, C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     42,
+     112
+    ],
+    "lines": [
+     "Files: C:\\Users\\user\\Pictures\\note_1.png, ",
+     "C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, ",
+     "C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     51
+    ],
+    "lines": [
+     "Microphone Array (Intel® Smart Sound Technology) · ",
+     "Windows DirectSound"
+    ],
+    "linespace": 15
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "Microphone (USB Audio) · MME"
+    ],
+    "linespace": 15
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 48,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 49,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 52,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 53,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 56,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 57,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 48,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 49,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 52,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 53,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 56,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 57,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 74,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 48,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 49,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 52,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 53,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 56,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 57,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 48,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 49,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 52,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 53,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 56,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 57,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 48,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 49,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 52,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 53,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 56,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 57,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 17
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 55,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 56,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 63,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 64,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 72,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 87,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 88,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 55,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 56,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 63,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 64,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 71,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 72,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 55,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 56,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 63,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 64,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 71,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 72,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 55,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 56,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 63,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 64,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 71,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 72,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 55,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     10
+    ],
+    "lines": [
+     "aaa ",
+     "bbb cc",
+     "c"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 56,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 63,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 64,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 72,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 87,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 96,
+    "font": "popup_subject",
+    "wraplength": 88,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 18
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     62,
+     121,
+     181
+    ],
+    "lines": [
+     "Heard: Проверка длинного текста: приложение записывает голос, ",
+     "распознаёт его и вставляет результат в активное окно, а во ",
+     "всплывающем окне показывает сокращённую версию, чтобы можно ",
+     "было убедиться, что распознавание прошло..."
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     72
+    ],
+    "lines": [
+     "Protection was already active from a previous session. This run adopted ",
+     "it and will restore it cleanly on exit."
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "first line\nsecond line\n\nfourth line"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     11,
+     23,
+     24
+    ],
+    "lines": [
+     "first line\n",
+     "second line\n",
+     "\n",
+     "fourth line"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+   },
+   "output": {
+    "line_starts": [
+     0,
+     84
+    ],
+    "lines": [
+     "trailing spaces      trailing spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     70,
+     140
+    ],
+    "lines": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "short yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     76,
+     146
+    ],
+    "lines": [
+     "short ",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyy tail"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": ""
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     ""
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     62
+    ],
+    "lines": [
+     "File: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edited_202601",
+     "01_120000\\screenshot.png"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8,
+     64,
+     120
+    ],
+    "lines": [
+     "Folder: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edited_202601",
+     "01_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Files: C:\\Users\\user\\Pictures\\note_1.png, C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     42,
+     77,
+     112,
+     147
+    ],
+    "lines": [
+     "Files: C:\\Users\\user\\Pictures\\note_1.png, ",
+     "C:\\Users\\user\\Pictures\\note_2.png, ",
+     "C:\\Users\\user\\Pictures\\note_3.png, ",
+     "C:\\Users\\user\\Pictures\\note_4.png, ",
+     "C:\\Users\\user\\Pictures\\note_5.png"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     37
+    ],
+    "lines": [
+     "Microphone Array (Intel® Smart Sound ",
+     "Technology) · Windows DirectSound"
+    ],
+    "linespace": 20
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "Microphone (USB Audio) · MME"
+    ],
+    "linespace": 20
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 61,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 62,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 66,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 67,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 72,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 91,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 61,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 62,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 66,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 67,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 72,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 61,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 62,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 66,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 67,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 72,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 61,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 62,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 66,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 67,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 72,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 61,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 62,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 66,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 67,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 72,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_text",
+    "wraplength": 91,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 23
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 69,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 79,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 80,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 89,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 109,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 110,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 69,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 70,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 79,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 80,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 89,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 90,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 119,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 120,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 69,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 70,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 79,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 80,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 89,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 90,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 69,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 70,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 79,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 80,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 89,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 90,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 69,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     10
+    ],
+    "lines": [
+     "aaa ",
+     "bbb cc",
+     "c"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 79,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 80,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 89,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 109,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 120,
+    "font": "popup_subject",
+    "wraplength": 110,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 22
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     55,
+     110,
+     161,
+     215
+    ],
+    "lines": [
+     "Heard: Проверка длинного текста: приложение записывает ",
+     "голос, распознаёт его и вставляет результат в активное ",
+     "окно, а во всплывающем окне показывает сокращённую ",
+     "версию, чтобы можно было убедиться, что распознавание ",
+     "прошло..."
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     64
+    ],
+    "lines": [
+     "Protection was already active from a previous session. This run ",
+     "adopted it and will restore it cleanly on exit."
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "first line\nsecond line\n\nfourth line"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     11,
+     23,
+     24
+    ],
+    "lines": [
+     "first line\n",
+     "second line\n",
+     "\n",
+     "fourth line"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+   },
+   "output": {
+    "line_starts": [
+     0,
+     72,
+     147
+    ],
+    "lines": [
+     "trailing spaces      trailing spaces      trailing spaces      trailing ",
+     "spaces      trailing spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      "
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     62,
+     124,
+     186
+    ],
+    "lines": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxx"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "short yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     62,
+     118
+    ],
+    "lines": [
+     "short ",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": ""
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     ""
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     52
+    ],
+    "lines": [
+     "File: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edi",
+     "ted_20260101_120000\\screenshot.png"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8,
+     54,
+     100,
+     146
+    ],
+    "lines": [
+     "Folder: ",
+     "C:\\Users\\user\\Documents\\records\\screenshot_edi",
+     "ted_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxx"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Files: C:\\Users\\user\\Pictures\\note_1.png, C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     42,
+     77,
+     112,
+     147
+    ],
+    "lines": [
+     "Files: C:\\Users\\user\\Pictures\\note_1.png, ",
+     "C:\\Users\\user\\Pictures\\note_2.png, ",
+     "C:\\Users\\user\\Pictures\\note_3.png, ",
+     "C:\\Users\\user\\Pictures\\note_4.png, ",
+     "C:\\Users\\user\\Pictures\\note_5.png"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     37
+    ],
+    "lines": [
+     "Microphone Array (Intel® Smart Sound ",
+     "Technology) · Windows DirectSound"
+    ],
+    "linespace": 25
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "Microphone (USB Audio) · MME"
+    ],
+    "linespace": 25
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 76,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 80,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 81,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 102,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 76,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 80,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 81,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 107,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 108,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 76,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 80,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 81,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 76,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 80,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 81,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 70,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 71,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 75,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 76,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 80,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 81,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 102,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 28
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 83,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 84,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 107,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 108,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 131,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 132,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 83,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 84,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 107,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 108,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 83,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 84,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 107,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 108,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 83,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 84,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 107,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 108,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 83,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     10
+    ],
+    "lines": [
+     "aaa ",
+     "bbb cc",
+     "c"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 84,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 95,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 107,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 108,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 131,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 144,
+    "font": "popup_subject",
+    "wraplength": 132,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 26
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     44,
+     89,
+     138,
+     181
+    ],
+    "lines": [
+     "Heard: Проверка длинного текста: приложение ",
+     "записывает голос, распознаёт его и вставляет ",
+     "результат в активное окно, а во всплывающем окне ",
+     "показывает сокращённую версию, чтобы можно ",
+     "было убедиться, что распознавание прошло..."
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     55
+    ],
+    "lines": [
+     "Protection was already active from a previous session. ",
+     "This run adopted it and will restore it cleanly on exit."
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "first line\nsecond line\n\nfourth line"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     11,
+     23,
+     24
+    ],
+    "lines": [
+     "first line\n",
+     "second line\n",
+     "\n",
+     "fourth line"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+   },
+   "output": {
+    "line_starts": [
+     0,
+     63,
+     126
+    ],
+    "lines": [
+     "trailing spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      trailing spaces      "
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     50,
+     100,
+     150
+    ],
+    "lines": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "short yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     56,
+     106,
+     156
+    ],
+    "lines": [
+     "short ",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyy tail"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": ""
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     ""
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     46
+    ],
+    "lines": [
+     "File: ",
+     "C:\\Users\\user\\Documents\\records\\screensh",
+     "ot_edited_20260101_120000\\screenshot.png"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8,
+     48,
+     88,
+     128
+    ],
+    "lines": [
+     "Folder: ",
+     "C:\\Users\\user\\Documents\\records\\screensh",
+     "ot_edited_20260101_120000_xxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Files: C:\\Users\\user\\Pictures\\note_1.png, C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     7,
+     42,
+     77,
+     112,
+     147
+    ],
+    "lines": [
+     "Files: ",
+     "C:\\Users\\user\\Pictures\\note_1.png, ",
+     "C:\\Users\\user\\Pictures\\note_2.png, ",
+     "C:\\Users\\user\\Pictures\\note_3.png, ",
+     "C:\\Users\\user\\Pictures\\note_4.png, ",
+     "C:\\Users\\user\\Pictures\\note_5.png"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     31,
+     59
+    ],
+    "lines": [
+     "Microphone Array (Intel® Smart ",
+     "Sound Technology) · Windows ",
+     "DirectSound"
+    ],
+    "linespace": 30
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "Microphone (USB Audio) · MME"
+    ],
+    "linespace": 30
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 83,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 84,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 89,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 122,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 123,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 83,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 84,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 89,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 128,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 129,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 83,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 84,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 89,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 83,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 84,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 89,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 83,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 84,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 89,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 90,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 95,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 122,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_text",
+    "wraplength": 123,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 97,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 98,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 125,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 126,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 153,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 154,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 97,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 98,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 125,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 126,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 167,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 168,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 97,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 98,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 125,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 126,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 97,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 98,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 125,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 126,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 97,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     10
+    ],
+    "lines": [
+     "aaa ",
+     "bbb cc",
+     "c"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 98,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 125,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 126,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 153,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 168,
+    "font": "popup_subject",
+    "wraplength": 154,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 31
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     33,
+     73,
+     118,
+     149,
+     186
+    ],
+    "lines": [
+     "Heard: Проверка длинного текста: ",
+     "приложение записывает голос, распознаёт ",
+     "его и вставляет результат в активное окно, а ",
+     "во всплывающем окне показывает ",
+     "сокращённую версию, чтобы можно было ",
+     "убедиться, что распознавание прошло..."
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+   },
+   "output": {
+    "line_starts": [
+     0,
+     46,
+     95
+    ],
+    "lines": [
+     "Protection was already active from a previous ",
+     "session. This run adopted it and will restore it ",
+     "cleanly on exit."
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "first line\nsecond line\n\nfourth line"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     11,
+     23,
+     24
+    ],
+    "lines": [
+     "first line\n",
+     "second line\n",
+     "\n",
+     "fourth line"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      trailing spaces      "
+   },
+   "output": {
+    "line_starts": [
+     0,
+     51,
+     105,
+     156
+    ],
+    "lines": [
+     "trailing spaces      trailing spaces      trailing ",
+     "spaces      trailing spaces      trailing spaces      ",
+     "trailing spaces      trailing spaces      trailing ",
+     "spaces      "
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     46,
+     92,
+     138,
+     184
+    ],
+    "lines": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxx"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": "short yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     49,
+     92,
+     135
+    ],
+    "lines": [
+     "short ",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy tail"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 560,
+    "text": ""
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     ""
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     6,
+     41,
+     76
+    ],
+    "lines": [
+     "File: ",
+     "C:\\Users\\user\\Documents\\records\\scr",
+     "eenshot_edited_20260101_120000\\scre",
+     "enshot.png"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8,
+     43,
+     78,
+     113,
+     148
+    ],
+    "lines": [
+     "Folder: ",
+     "C:\\Users\\user\\Documents\\records\\scr",
+     "eenshot_edited_20260101_120000_xxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxx"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 560,
+    "text": "Files: C:\\Users\\user\\Pictures\\note_1.png, C:\\Users\\user\\Pictures\\note_2.png, C:\\Users\\user\\Pictures\\note_3.png, C:\\Users\\user\\Pictures\\note_4.png, C:\\Users\\user\\Pictures\\note_5.png"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     7,
+     42,
+     77,
+     112,
+     147
+    ],
+    "lines": [
+     "Files: ",
+     "C:\\Users\\user\\Pictures\\note_1.png, ",
+     "C:\\Users\\user\\Pictures\\note_2.png, ",
+     "C:\\Users\\user\\Pictures\\note_3.png, ",
+     "C:\\Users\\user\\Pictures\\note_4.png, ",
+     "C:\\Users\\user\\Pictures\\note_5.png"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     25,
+     51
+    ],
+    "lines": [
+     "Microphone Array (Intel® ",
+     "Smart Sound Technology) · ",
+     "Windows DirectSound"
+    ],
+    "linespace": 32
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "indicator_device",
+    "wraplength": 320,
+    "text": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     25
+    ],
+    "lines": [
+     "Microphone (USB Audio) · ",
+     "MME"
+    ],
+    "linespace": 32
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 97,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 104,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 110,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 139,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 140,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 97,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 104,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 110,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 111,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 146,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 147,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 97,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 104,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 110,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 111,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 97,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 104,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 110,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 111,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 96,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 97,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 103,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 104,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 110,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 139,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_text",
+    "wraplength": 140,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 37
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 127,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 128,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 175,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 176,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 127,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     9
+    ],
+    "lines": [
+     "aaa ",
+     "bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 128,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 191,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     9
+    ],
+    "lines": [
+     "aaa bbb  ",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 192,
+    "text": "aaa bbb  ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb  ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     8
+    ],
+    "lines": [
+     "aaa ",
+     "bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 127,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 128,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb\nccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     8
+    ],
+    "lines": [
+     "aaa bbb\n",
+     "ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 127,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 128,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 111,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4,
+     10
+    ],
+    "lines": [
+     "aaa ",
+     "bbb cc",
+     "c"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 112,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 127,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 128,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 143,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 144,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 175,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0,
+     4
+    ],
+    "lines": [
+     "aaa ",
+     "bbb ccc"
+    ],
+    "linespace": 34
+   }
+  },
+  {
+   "input": {
+    "dpi": 192,
+    "font": "popup_subject",
+    "wraplength": 176,
+    "text": "aaa bbb ccc"
+   },
+   "output": {
+    "line_starts": [
+     0
+    ],
+    "lines": [
+     "aaa bbb ccc"
+    ],
+    "linespace": 34
+   }
+  }
+ ]
+}

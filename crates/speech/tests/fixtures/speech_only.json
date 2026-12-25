@@ -1,0 +1,174 @@
+{
+ "function": "Transcriber._speech_only",
+ "note": "audio is a ramp (sample value == index); `kept` lists the index ranges that remain, neighbours merged",
+ "cases": [
+  {
+   "input": {
+    "audio_len": 0,
+    "spans": []
+   },
+   "output": {
+    "samples": 0,
+    "kept": []
+   }
+  },
+  {
+   "input": {
+    "audio_len": 16000,
+    "spans": []
+   },
+   "output": {
+    "samples": 0,
+    "kept": []
+   }
+  },
+  {
+   "input": {
+    "audio_len": 16000,
+    "spans": [
+     [
+      0,
+      16000
+     ]
+    ]
+   },
+   "output": {
+    "samples": 16000,
+    "kept": [
+     [
+      0,
+      16000
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "audio_len": 16000,
+    "spans": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "output": {
+    "samples": 1,
+    "kept": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "audio_len": 40000,
+    "spans": [
+     [
+      100,
+      900
+     ],
+     [
+      2000,
+      2001
+     ],
+     [
+      39999,
+      40000
+     ]
+    ]
+   },
+   "output": {
+    "samples": 802,
+    "kept": [
+     [
+      100,
+      900
+     ],
+     [
+      2000,
+      2001
+     ],
+     [
+      39999,
+      40000
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "audio_len": 60000,
+    "spans": [
+     [
+      0,
+      14592
+     ],
+     [
+      14592,
+      60000
+     ]
+    ]
+   },
+   "output": {
+    "samples": 60000,
+    "kept": [
+     [
+      0,
+      60000
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "audio_len": 60000,
+    "spans": [
+     [
+      0,
+      16640
+     ],
+     [
+      29184,
+      60000
+     ]
+    ]
+   },
+   "output": {
+    "samples": 47456,
+    "kept": [
+     [
+      0,
+      16640
+     ],
+     [
+      29184,
+      60000
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "audio_len": 512,
+    "spans": [
+     [
+      0,
+      512
+     ]
+    ]
+   },
+   "output": {
+    "samples": 512,
+    "kept": [
+     [
+      0,
+      512
+     ]
+    ]
+   }
+  }
+ ]
+}

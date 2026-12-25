@@ -1,0 +1,169 @@
+{
+ "function": "app.platform.linux._hyprctl_set",
+ "source": "app/platform/linux.py:413-424",
+ "notes": "The original trusts the exit code, which is 0 for every textual refusal.",
+ "cases": [
+  {
+   "name": "accepted",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "ok\n"
+    }
+   },
+   "output": {
+    "returned": true,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "refused by the lua config of 0.55 and 0.56",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "keyword can't work with non-legacy parsers. Use eval.\n"
+    }
+   },
+   "output": {
+    "returned": true,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "unknown request since 0.57",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "unknown request\n"
+    }
+   },
+   "output": {
+    "returned": true,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "failed",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "returncode": 1
+    }
+   },
+   "output": {
+    "returned": false,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "timeout",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "raise": "TimeoutExpired"
+    }
+   },
+   "output": {
+    "returned": false,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "hyprctl keyword %s %s failed: %s"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hyprctl is not installed",
+   "input": {
+    "tools": [],
+    "hyprctl": {}
+   },
+   "output": {
+    "returned": false,
+    "calls": [],
+    "log": []
+   }
+  }
+ ]
+}

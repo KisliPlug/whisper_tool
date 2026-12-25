@@ -1,0 +1,9 @@
+{
+  "function": "main.print_status",
+  "cases": [
+    {"id": "default-white", "input": {"message": "Model ready!", "color": null, "timestamp": "12:34:56"}, "output": {"plain": "  [12:34:56] Model ready!\n", "ansi": "  \u001b[37m[12:34:56]\u001b[0m Model ready!\n"}},
+    {"id": "red", "input": {"message": "Command error: x", "color": "\u001b[31m", "timestamp": "12:34:56"}, "output": {"plain": "  [12:34:56] Command error: x\n", "ansi": "  \u001b[31m[12:34:56]\u001b[0m Command error: x\n"}},
+    {"id": "nested-colours", "input": {"message": "\u001b[31m● Recording...\u001b[0m", "color": null, "timestamp": "12:34:56"}, "output": {"plain": "  [12:34:56] ● Recording...\n", "ansi": "  \u001b[37m[12:34:56]\u001b[0m \u001b[31m● Recording...\u001b[0m\n"}},
+    {"id": "multi-line", "input": {"message": "a\nb", "color": "\u001b[36m", "timestamp": "12:34:56"}, "output": {"plain": "  [12:34:56] a\nb\n", "ansi": "  \u001b[36m[12:34:56]\u001b[0m a\nb\n"}}
+  ]
+}

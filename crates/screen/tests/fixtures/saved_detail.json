@@ -1,0 +1,486 @@
+{
+ "function": "_saved_detail",
+ "source": "app/screen/controller.py:47-62",
+ "cases": [
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "Flattened PNG saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "Flattened PNG saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 5,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Flattened PNG saved and copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "Flattened PNG saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "Flattened PNG saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "2 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "2 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": true,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": true,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": true,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": true,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved. First image copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": false,
+    "png_only": true,
+    "edit": true
+   },
+   "output": "5 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": false,
+    "png_only": true,
+    "edit": false
+   },
+   "output": "5 flattened PNG(s) saved. First file path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": false,
+    "png_only": false,
+    "edit": true
+   },
+   "output": "Image and annotations JSON saved. Folder path copied to clipboard."
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 5,
+    "copied_images": false,
+    "png_only": false,
+    "edit": false
+   },
+   "output": "Image saved. File path copied to clipboard."
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "function": "app.platform.linux_ipc.send_trigger",
+ "source": "app/platform/linux_ipc.py:272-296",
+ "notes": "The socket is /run/user/1000/whisper-tool.1000.sock.",
+ "cases": [
+  {
+   "name": "ok reply",
+   "input": {
+    "action": "press",
+    "name": "f21",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b0a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "press f21\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "reply in pieces",
+   "input": {
+    "action": "press",
+    "name": "f21",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f",
+     "4b",
+     "0a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "press f21\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "reply without newline",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "nothing after the newline is waited for",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b0a",
+     "6c617465"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "text after the newline in the same packet is kept",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b0a6d6f72650a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK\nmore",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "server closed without a reply",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [],
+    "failures": {}
+   },
+   "output": {
+    "returned": "",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "error reply",
+   "input": {
+    "action": "tap",
+    "name": "nope",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "45525220756e6b6e6f776e206e6f70650a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "ERR unknown nope",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap nope\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "invalid utf-8 reply",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "45525220ff0a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "ERR �",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "name is sent verbatim",
+   "input": {
+    "action": "PRESS",
+    "name": " F21 ",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b0a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "PRESS  F21 \n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "non-ascii name",
+   "input": {
+    "action": "tap",
+    "name": "голос",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b0a"
+    ],
+    "failures": {}
+   },
+   "output": {
+    "returned": "OK",
+    "error": null,
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap голос\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "socket file is missing",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": false,
+    "reply_chunks_hex": [],
+    "failures": {}
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "Trigger socket /run/user/1000/whisper-tool.1000.sock not found — is `python main.py` running?"
+    },
+    "client": {
+     "connected_to": null,
+     "sent": null,
+     "timeout_s": null
+    }
+   }
+  },
+  {
+   "name": "socket file is stale",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [],
+    "failures": {
+     "connect": {
+      "type": "ConnectionRefusedError",
+      "message": "[Errno 111] Connection refused"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "ConnectionRefusedError",
+     "message": "[Errno 111] Connection refused"
+    },
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": null,
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "socket belongs to another user",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [],
+    "failures": {
+     "connect": {
+      "type": "PermissionError",
+      "message": "[Errno 13] Permission denied"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "PermissionError",
+     "message": "[Errno 13] Permission denied"
+    },
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": null,
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "server does not answer",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [],
+    "failures": {
+     "recv": {
+      "type": "TimeoutError",
+      "message": "timed out"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutError",
+     "message": "timed out"
+    },
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "partial reply then timeout",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [
+     "4f4b"
+    ],
+    "failures": {
+     "recv": {
+      "type": "TimeoutError",
+      "message": "timed out"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutError",
+     "message": "timed out"
+    },
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  },
+  {
+   "name": "reset while waiting",
+   "input": {
+    "action": "tap",
+    "name": "f17",
+    "socket_exists": true,
+    "reply_chunks_hex": [],
+    "failures": {
+     "recv": {
+      "type": "ConnectionResetError",
+      "message": "[Errno 104] Connection reset by peer"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "ConnectionResetError",
+     "message": "[Errno 104] Connection reset by peer"
+    },
+    "client": {
+     "connected_to": "/run/user/1000/whisper-tool.1000.sock",
+     "sent": "tap f17\n",
+     "timeout_s": 2.0
+    }
+   }
+  }
+ ]
+}

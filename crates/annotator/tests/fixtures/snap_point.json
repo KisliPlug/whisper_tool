@@ -1,0 +1,139 @@
+{
+ "function": "toImagePoint snapping (App.jsx:405-409)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Math.round(value / gridSize) * gridSize on each axis. Points left of or above the image are negative while a drag is captured, so the rounding rule matters.",
+ "cases": [
+  {
+   "input": {
+    "x": 0,
+    "y": 0,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  {
+   "input": {
+    "x": 9.99,
+    "y": 10,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 0,
+    "y": 20
+   }
+  },
+  {
+   "input": {
+    "x": 10,
+    "y": 9.999,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 20,
+    "y": 0
+   }
+  },
+  {
+   "input": {
+    "x": 33,
+    "y": 47,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 40,
+    "y": 40
+   }
+  },
+  {
+   "input": {
+    "x": -10,
+    "y": -30,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 0,
+    "y": -20
+   }
+  },
+  {
+   "input": {
+    "x": -10.01,
+    "y": -29.99,
+    "gridSize": 20
+   },
+   "output": {
+    "x": -20,
+    "y": -20
+   }
+  },
+  {
+   "input": {
+    "x": 637,
+    "y": 399,
+    "gridSize": 20
+   },
+   "output": {
+    "x": 640,
+    "y": 400
+   }
+  },
+  {
+   "input": {
+    "x": 12.5,
+    "y": 7.5,
+    "gridSize": 5
+   },
+   "output": {
+    "x": 15,
+    "y": 10
+   }
+  },
+  {
+   "input": {
+    "x": -12.5,
+    "y": -7.5,
+    "gridSize": 5
+   },
+   "output": {
+    "x": -10,
+    "y": -5
+   }
+  },
+  {
+   "input": {
+    "x": 40,
+    "y": 39.9,
+    "gridSize": 80
+   },
+   "output": {
+    "x": 80,
+    "y": 0
+   }
+  },
+  {
+   "input": {
+    "x": 119,
+    "y": 121,
+    "gridSize": 80
+   },
+   "output": {
+    "x": 80,
+    "y": 160
+   }
+  },
+  {
+   "input": {
+    "x": 22,
+    "y": 23,
+    "gridSize": 45
+   },
+   "output": {
+    "x": 0,
+    "y": 45
+   }
+  }
+ ]
+}

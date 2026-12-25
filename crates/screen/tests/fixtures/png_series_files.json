@@ -1,0 +1,166 @@
+{
+ "function": "ScreenController._write_png_series",
+ "source": "app/screen/controller.py:564-577",
+ "notes": "Captured on NTFS (case-insensitive names). note_names null = no extra images.",
+ "cases": [
+  {
+   "input": {
+    "note_names": [
+     null
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "Only"
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "First Note",
+     "Second"
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_First_Note_20260304_050607.png",
+     "screenshot_Second_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "Same",
+     "Same",
+     "Same"
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_Same_20260304_050607.png",
+     "screenshot_Same_2_20260304_050607.png",
+     "screenshot_Same_3_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     null,
+     ""
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_note_1_20260304_050607.png",
+     "screenshot_note_2_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "A",
+     "a"
+    ],
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_A_20260304_050607.png",
+     "screenshot_a_20260304_050607_2.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     null
+    ],
+    "existing_files": [
+     "screenshot_20260304_050607.png"
+    ],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_20260304_050607_2.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "First",
+     "Second"
+    ],
+    "existing_files": [
+     "screenshot_First_20260304_050607.png"
+    ],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_First_20260304_050607_2.png",
+     "screenshot_Second_20260304_050607.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": [
+     "a",
+     "a"
+    ],
+    "existing_files": [
+     "screenshot_a_20260304_050607.png",
+     "screenshot_a_2_20260304_050607.png"
+    ],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_a_20260304_050607_2.png",
+     "screenshot_a_2_20260304_050607_2.png"
+    ]
+   }
+  },
+  {
+   "input": {
+    "note_names": null,
+    "existing_files": [],
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "written_in_order": [
+     "screenshot_20260304_050607.png"
+    ]
+   }
+  }
+ ]
+}

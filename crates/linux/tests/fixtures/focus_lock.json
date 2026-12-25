@@ -1,0 +1,2525 @@
+{
+ "function": "app.platform.linux.focus_lock_*",
+ "source": "app/platform/linux.py:387-480",
+ "notes": "The compositor is simulated per Hyprland generation. 0.55 and 0.56 with hyprland.conf answer like 0.54. The '0.55 lua', '0.57', 'option off' and 'no hyprctl' cases record defects; see the contract before copying them.",
+ "cases": [
+  {
+   "name": "0.54, option on: enable and restore",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: enable twice",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: toggle on and off",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: restore without lock",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: restore twice",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option on: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: enable and restore",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      0,
+      0,
+      true
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: enable twice",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      0,
+      0,
+      true
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: toggle on and off",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      0,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "false"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: restore without lock",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: restore twice",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      0,
+      0,
+      true
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      0,
+      0,
+      true
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.54, option off: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.54",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      0,
+      0,
+      true
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": "1",
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "keyword",
+       "misc:focus_on_activate",
+       "true"
+      ]
+     ],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: enable and restore",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: enable twice",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: toggle on and off",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: restore without lock",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: restore twice",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option on: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: enable and restore",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: enable twice",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: toggle on and off",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: restore without lock",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: restore twice",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.55 lua, option off: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.55 lua",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: enable and restore",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: enable twice",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: toggle on and off",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: restore without lock",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: restore twice",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option on: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": true,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: enable and restore",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: enable twice",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: toggle on and off",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: restore without lock",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: restore twice",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "restore",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: someone else changes the option while locked",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "external on",
+     "ensure",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "external on",
+     "returned": null,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": true
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": true
+    }
+   ]
+  },
+  {
+   "name": "0.57, option off: toggle off after automatic enable",
+   "input": {
+    "hyprland": "0.57",
+    "focus_on_activate": false,
+    "steps": [
+     "ensure",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [
+      [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ]
+     ],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": false
+    }
+   ]
+  },
+  {
+   "name": "no hyprctl: enable and restore",
+   "input": {
+    "hyprland": null,
+    "focus_on_activate": null,
+    "steps": [
+     "ensure",
+     "is_locked",
+     "restore",
+     "is_locked"
+    ]
+   },
+   "output": [
+    {
+     "step": "ensure",
+     "returned": [
+      -1,
+      0,
+      false
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "is_locked",
+     "returned": true,
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "is_locked",
+     "returned": false,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": null
+    }
+   ]
+  },
+  {
+   "name": "no hyprctl: toggle on and off",
+   "input": {
+    "hyprland": null,
+    "focus_on_activate": null,
+    "steps": [
+     "toggle",
+     "toggle",
+     "toggle",
+     "restore"
+    ]
+   },
+   "output": [
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      false,
+      0,
+      1
+     ],
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "toggle",
+     "returned": [
+      true,
+      -1,
+      0
+     ],
+     "commands": [],
+     "locked": true,
+     "stored": null,
+     "focus_on_activate": null
+    },
+    {
+     "step": "restore",
+     "returned": null,
+     "commands": [],
+     "locked": false,
+     "stored": null,
+     "focus_on_activate": null
+    }
+   ]
+  }
+ ]
+}

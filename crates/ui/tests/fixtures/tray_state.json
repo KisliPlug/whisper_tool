@@ -1,0 +1,199 @@
+{
+    "function":  "Update-TrayState",
+    "source":  "whisper-tray.ps1:588-609",
+    "note":  "First match wins: failed, alive, stopping, stopped.",
+    "cases":  [
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  true,
+                                    "process":  "running"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  true,
+                                    "process":  "adopted"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  true,
+                                    "process":  "exited"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  true,
+                                    "process":  "none"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  false,
+                                    "process":  "running"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  false,
+                                    "process":  "adopted"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  false,
+                                    "process":  "exited"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  true,
+                                    "stopping":  false,
+                                    "process":  "none"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: failed restart budget",
+                                     "icon":  "red",
+                                     "status_item":  "Status: Whisper: failed restart budget"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  true,
+                                    "process":  "running"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: running pid 4242",
+                                     "icon":  "green",
+                                     "status_item":  "Status: Whisper: running pid 4242"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  true,
+                                    "process":  "adopted"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: adopted pid 4242",
+                                     "icon":  "green",
+                                     "status_item":  "Status: Whisper: adopted pid 4242"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  true,
+                                    "process":  "exited"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: stopping",
+                                     "icon":  "yellow",
+                                     "status_item":  "Status: Whisper: stopping"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  true,
+                                    "process":  "none"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: stopping",
+                                     "icon":  "yellow",
+                                     "status_item":  "Status: Whisper: stopping"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  false,
+                                    "process":  "running"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: running pid 4242",
+                                     "icon":  "green",
+                                     "status_item":  "Status: Whisper: running pid 4242"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  false,
+                                    "process":  "adopted"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: adopted pid 4242",
+                                     "icon":  "green",
+                                     "status_item":  "Status: Whisper: adopted pid 4242"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  false,
+                                    "process":  "exited"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: stopped",
+                                     "icon":  "yellow",
+                                     "status_item":  "Status: Whisper: stopped"
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "failed":  false,
+                                    "stopping":  false,
+                                    "process":  "none"
+                                },
+                      "output":  {
+                                     "tooltip":  "Whisper: stopped",
+                                     "icon":  "yellow",
+                                     "status_item":  "Status: Whisper: stopped"
+                                 }
+                  }
+              ]
+}

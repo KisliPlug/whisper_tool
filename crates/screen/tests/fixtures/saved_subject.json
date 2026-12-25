@@ -1,0 +1,238 @@
+{
+ "function": "_saved_subject",
+ "source": "app/screen/controller.py:65-71",
+ "cases": [
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": null,
+    "edit": true,
+    "png_only": true
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": null,
+    "edit": true,
+    "png_only": false
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": null,
+    "edit": false,
+    "png_only": true
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": null,
+    "edit": false,
+    "png_only": false
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": true,
+    "png_only": true
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": true,
+    "png_only": false
+   },
+   "output": {
+    "label": "Folder",
+    "subject": "C:\\r\\screenshot_edited_1"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": false,
+    "png_only": true
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": false,
+    "png_only": false
+   },
+   "output": {
+    "label": "File",
+    "subject": "C:\\r\\a.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": null,
+    "edit": true,
+    "png_only": true
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": null,
+    "edit": true,
+    "png_only": false
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": null,
+    "edit": false,
+    "png_only": true
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": null,
+    "edit": false,
+    "png_only": false
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": true,
+    "png_only": true
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": true,
+    "png_only": false
+   },
+   "output": {
+    "label": "Folder",
+    "subject": "C:\\r\\screenshot_edited_1"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": false,
+    "png_only": true
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  },
+  {
+   "input": {
+    "saved_paths": [
+     "C:\\r\\a.png",
+     "C:\\r\\b c.png"
+    ],
+    "out_dir": "C:\\r\\screenshot_edited_1",
+    "edit": false,
+    "png_only": false
+   },
+   "output": {
+    "label": "Files",
+    "subject": "C:\\r\\a.png, C:\\r\\b c.png"
+   }
+  }
+ ]
+}

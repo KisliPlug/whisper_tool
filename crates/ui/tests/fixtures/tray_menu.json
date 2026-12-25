@@ -1,0 +1,99 @@
+{
+    "function":  "main context menu",
+    "source":  "whisper-tray.ps1:565-586",
+    "note":  "on_click is the original handler source. Double click on the icon: Open-Log (Get-ActivityLogPath).",
+    "cases":  [
+                  {
+                      "input":  "context menu at start",
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Status: starting",
+                                                      "checked":  false,
+                                                      "enabled":  false
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Open logs folder",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Start-Process explorer.exe $script:LogDir"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Open output folder",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Open-PathOrParent (Resolve-ConfiguredOutputDir)"
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Microphone",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Log: activity.log",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Open-Log (Get-ActivityLogPath)"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Log: whisper stdout",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Open-Log $script:OutLog"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Log: whisper stderr",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Open-Log $script:ErrLog"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Log: tray",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Open-Log $script:TrayLog"
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Restart Whisper",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Invoke-Restart"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Stop Whisper",
+                                                      "checked":  false,
+                                                      "enabled":  true,
+                                                      "on_click":  "Invoke-Stop"
+                                                  }
+                                              ],
+                                     "microphone_placeholder":  [
+                                                                    {
+                                                                        "kind":  "item",
+                                                                        "text":  "Loading...",
+                                                                        "checked":  false,
+                                                                        "enabled":  true
+                                                                    }
+                                                                ]
+                                 }
+                  }
+              ]
+}

@@ -1,0 +1,642 @@
+{
+ "function": "app.platform.linux.send_paste_keystroke",
+ "source": "app/platform/linux.py:270-309",
+ "notes": "ydotool gets a copy of the parent environment.",
+ "cases": [
+  {
+   "name": "terminal: no tools",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"kitty\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V.",
+      "message": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V."
+     }
+    ]
+   }
+  },
+  {
+   "name": "terminal: wtype",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "wtype"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"kitty\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-M",
+       "shift",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "shift",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "terminal: ydotool",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "ydotool"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"kitty\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "ydotool",
+       "key",
+       "29:1",
+       "42:1",
+       "47:1",
+       "47:0",
+       "42:0",
+       "29:0"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "terminal: wtype+ydotool",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"kitty\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-M",
+       "shift",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "shift",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "other window: no tools",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"firefox\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V.",
+      "message": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V."
+     }
+    ]
+   }
+  },
+  {
+   "name": "other window: wtype",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "wtype"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"firefox\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "other window: ydotool",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "ydotool"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"firefox\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "ydotool",
+       "key",
+       "29:1",
+       "47:1",
+       "47:0",
+       "29:0"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "other window: wtype+ydotool",
+   "input": {
+    "tools": [
+     "hyprctl",
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "hyprctl": {
+      "stdout": "{\"class\": \"firefox\"}"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "activewindow",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 1,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "window unknown without hyprctl",
+   "input": {
+    "tools": [
+     "wtype"
+    ],
+    "results": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "wtype exits with 1, ydotool is not tried",
+   "input": {
+    "tools": [
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "wtype": {
+      "returncode": 1
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "wtype times out, ydotool is used",
+   "input": {
+    "tools": [
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "wtype": {
+      "raise": "TimeoutExpired"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     },
+     {
+      "argv": [
+       "ydotool",
+       "key",
+       "29:1",
+       "47:1",
+       "47:0",
+       "29:0"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "wtype failed: %s",
+      "message": "wtype failed: Command '['wtype', '-M', 'ctrl', '-P', 'v', '-p', 'v', '-m', 'ctrl']' timed out after 2 seconds"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ydotool exits with 2",
+   "input": {
+    "tools": [
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "wtype": {
+      "raise": "TimeoutExpired"
+     },
+     "ydotool": {
+      "returncode": 2
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     },
+     {
+      "argv": [
+       "ydotool",
+       "key",
+       "29:1",
+       "47:1",
+       "47:0",
+       "29:0"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "wtype failed: %s",
+      "message": "wtype failed: Command '['wtype', '-M', 'ctrl', '-P', 'v', '-p', 'v', '-m', 'ctrl']' timed out after 2 seconds"
+     }
+    ]
+   }
+  },
+  {
+   "name": "both time out",
+   "input": {
+    "tools": [
+     "wtype",
+     "ydotool"
+    ],
+    "results": {
+     "wtype": {
+      "raise": "TimeoutExpired"
+     },
+     "ydotool": {
+      "raise": "TimeoutExpired"
+     }
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "wtype",
+       "-M",
+       "ctrl",
+       "-P",
+       "v",
+       "-p",
+       "v",
+       "-m",
+       "ctrl"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     },
+     {
+      "argv": [
+       "ydotool",
+       "key",
+       "29:1",
+       "47:1",
+       "47:0",
+       "29:0"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": false
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "wtype failed: %s",
+      "message": "wtype failed: Command '['wtype', '-M', 'ctrl', '-P', 'v', '-p', 'v', '-m', 'ctrl']' timed out after 2 seconds"
+     },
+     {
+      "level": "WARNING",
+      "format": "ydotool failed: %s",
+      "message": "ydotool failed: Command '['ydotool', 'key', '29:1', '47:1', '47:0', '29:0']' timed out after 2 seconds"
+     },
+     {
+      "level": "WARNING",
+      "format": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V.",
+      "message": "send_paste_keystroke: neither wtype nor ydotool is available; text was copied to clipboard, paste manually with Ctrl+V."
+     }
+    ]
+   }
+  }
+ ]
+}

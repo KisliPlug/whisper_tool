@@ -1,0 +1,67 @@
+{
+ "function": "capture_screen",
+ "source": "app/screen/selector.py:43-60",
+ "notes": "Rows are top-down and tightly packed (width * 3 bytes); the fourth byte is dropped.",
+ "cases": [
+  {
+   "input": {
+    "monitor": {
+     "left": 0,
+     "top": 0,
+     "width": 1,
+     "height": 1
+    },
+    "bgra_b64": "+MK+zw=="
+   },
+   "output": {
+    "rgb_b64": "vsL4",
+    "monitor": {
+     "left": 0,
+     "top": 0,
+     "width": 1,
+     "height": 1
+    }
+   }
+  },
+  {
+   "input": {
+    "monitor": {
+     "left": -3,
+     "top": 2,
+     "width": 3,
+     "height": 2
+    },
+    "bgra_b64": "kxrtFfXT7y0FnZ88NuxtLsdSIM0kB4be"
+   },
+   "output": {
+    "rgb_b64": "7RqT79P1n50Fbew2IFLHhgck",
+    "monitor": {
+     "left": -3,
+     "top": 2,
+     "width": 3,
+     "height": 2
+    }
+   }
+  },
+  {
+   "input": {
+    "monitor": {
+     "left": 5,
+     "top": -7,
+     "width": 4,
+     "height": 3
+    },
+    "bgra_b64": "OZIIlQ4PFgqQ0BgYBykLVTto4W7iyQifGhujeiEpyUNGpuQoMrMAsYk/Dbz/QF4I"
+   },
+   "output": {
+    "rgb_b64": "CJI5Fg8OGNCQCykH4Wg7CMnioxsaySkh5KZGALMyDT+JXkD/",
+    "monitor": {
+     "left": 5,
+     "top": -7,
+     "width": 4,
+     "height": 3
+    }
+   }
+  }
+ ]
+}

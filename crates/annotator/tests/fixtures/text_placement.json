@@ -1,0 +1,103 @@
+{
+ "function": "ItemSvg text and drawTextOnCanvas",
+ "source": "electron/annotator/src/App.jsx:1399-1419, 1606-1616",
+ "notes": "Distance from the top of the text box to the baseline of the first line, and the step between lines. Measured with Segoe UI at 100% scaling.",
+ "cases": [
+  {
+   "input": {
+    "font_size": 10
+   },
+   "output": {
+    "screen_first_baseline_y": 10,
+    "screen_line_height": 12.5,
+    "export_first_baseline_y": 7.75,
+    "export_line_height": 13,
+    "width_of_Hxg": 17.578
+   }
+  },
+  {
+   "input": {
+    "font_size": 12
+   },
+   "output": {
+    "screen_first_baseline_y": 12,
+    "screen_line_height": 15,
+    "export_first_baseline_y": 9.313,
+    "export_line_height": 15,
+    "width_of_Hxg": 21.094
+   }
+  },
+  {
+   "input": {
+    "font_size": 16
+   },
+   "output": {
+    "screen_first_baseline_y": 16,
+    "screen_line_height": 20,
+    "export_first_baseline_y": 12.406,
+    "export_line_height": 20,
+    "width_of_Hxg": 28.125
+   }
+  },
+  {
+   "input": {
+    "font_size": 20
+   },
+   "output": {
+    "screen_first_baseline_y": 21,
+    "screen_line_height": 25,
+    "export_first_baseline_y": 15.516,
+    "export_line_height": 25,
+    "width_of_Hxg": 35.156
+   }
+  },
+  {
+   "input": {
+    "font_size": 24
+   },
+   "output": {
+    "screen_first_baseline_y": 25,
+    "screen_line_height": 30,
+    "export_first_baseline_y": 18.625,
+    "export_line_height": 30,
+    "width_of_Hxg": 42.188
+   }
+  },
+  {
+   "input": {
+    "font_size": 36
+   },
+   "output": {
+    "screen_first_baseline_y": 37,
+    "screen_line_height": 45,
+    "export_first_baseline_y": 27.922,
+    "export_line_height": 45,
+    "width_of_Hxg": 63.281
+   }
+  },
+  {
+   "input": {
+    "font_size": 64
+   },
+   "output": {
+    "screen_first_baseline_y": 66,
+    "screen_line_height": 80,
+    "export_first_baseline_y": 49.641,
+    "export_line_height": 80,
+    "width_of_Hxg": 112.5
+   }
+  },
+  {
+   "input": {
+    "font_size": 96
+   },
+   "output": {
+    "screen_first_baseline_y": 100,
+    "screen_line_height": 120,
+    "export_first_baseline_y": 74.469,
+    "export_line_height": 120,
+    "width_of_Hxg": 168.75
+   }
+  }
+ ]
+}

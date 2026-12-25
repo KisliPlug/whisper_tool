@@ -1,0 +1,453 @@
+{
+    "function":  "Update-MicrophoneMenu",
+    "source":  "whisper-tray.ps1:502-563",
+    "note":  "Rebuilt on every DropDownOpening.",
+    "cases":  [
+                  {
+                      "name":  "no devices",
+                      "input":  {
+                                    "devices":  [
+
+                                                ],
+                                    "override":  null,
+                                    "config_yaml":  "input_device: null\n"
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (null)",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "No microphones detected",
+                                                      "checked":  false,
+                                                      "enabled":  false
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "one device",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  0,
+                                                        "name":  "HP 320",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  true
+                                                    }
+                                                ],
+                                    "override":  null,
+                                    "config_yaml":  "input_device: null\n"
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (null)",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "HP 320 (Windows default)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "same names on several host APIs",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  0,
+                                                        "name":  "Microsoft Sound Mapper - Input",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  1,
+                                                        "name":  "HP 320",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  true
+                                                    },
+                                                    {
+                                                        "index":  2,
+                                                        "name":  "Array (Intel® Smart",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  5,
+                                                        "name":  "Primary Sound Capture Driver",
+                                                        "hostapi":  "Windows DirectSound",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  6,
+                                                        "name":  "hp 320",
+                                                        "hostapi":  "Windows DirectSound",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  7,
+                                                        "name":  "Array (Intel® Smart Sound Technology)",
+                                                        "hostapi":  "Windows DirectSound",
+                                                        "is_default":  false
+                                                    }
+                                                ],
+                                    "override":  "HP 320",
+                                    "config_yaml":  "input_device: \"HP 320\"  # comment\n"
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (HP 320)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Microsoft Sound Mapper - Input",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "HP 320 (Windows default)",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Array (Intel® Smart",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Primary Sound Capture Driver",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Array (Intel® Smart Sound Technology)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "override in another case",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  1,
+                                                        "name":  "HP 320",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  2,
+                                                        "name":  "Webcam",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  true
+                                                    }
+                                                ],
+                                    "override":  "hp 320",
+                                    "config_yaml":  "input_device: null\n"
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (null)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "HP 320",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Webcam (Windows default)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "override default in upper case",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  1,
+                                                        "name":  "HP 320",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  2,
+                                                        "name":  "Webcam",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    }
+                                                ],
+                                    "override":  "DEFAULT",
+                                    "config_yaml":  ""
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (system default)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "HP 320",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Webcam",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "override is a part of a name",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  1,
+                                                        "name":  "HP 320",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  true
+                                                    },
+                                                    {
+                                                        "index":  2,
+                                                        "name":  "Webcam",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    }
+                                                ],
+                                    "override":  "HP",
+                                    "config_yaml":  null
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (system default)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "HP 320 (Windows default)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Webcam",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  },
+                  {
+                      "name":  "empty name and ampersand",
+                      "input":  {
+                                    "devices":  [
+                                                    {
+                                                        "index":  1,
+                                                        "name":  "",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  true
+                                                    },
+                                                    {
+                                                        "index":  2,
+                                                        "name":  "Mic \u0026 Line",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    },
+                                                    {
+                                                        "index":  3,
+                                                        "name":  " HP 320 ",
+                                                        "hostapi":  "MME",
+                                                        "is_default":  false
+                                                    }
+                                                ],
+                                    "override":  "Mic \u0026 Line",
+                                    "config_yaml":  "input_device: 3\n"
+                                },
+                      "output":  {
+                                     "menu":  [
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Follow Windows default",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Use config.yaml (3)",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Mic \u0026 Line",
+                                                      "checked":  true,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  " HP 320 ",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  },
+                                                  {
+                                                      "kind":  "separator"
+                                                  },
+                                                  {
+                                                      "kind":  "item",
+                                                      "text":  "Refresh device list",
+                                                      "checked":  false,
+                                                      "enabled":  true
+                                                  }
+                                              ]
+                                 }
+                  }
+              ]
+}

@@ -1,0 +1,255 @@
+{
+ "function": "_slugify",
+ "source": "app/screen/controller.py:36-43",
+ "notes": "input null = no name. The 40-character cut counts code points and runs after the underscore trim, so a trailing underscore can survive.",
+ "cases": [
+  {
+   "input": null,
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "\t\n",
+   "output": ""
+  },
+  {
+   "input": "First Note",
+   "output": "First_Note"
+  },
+  {
+   "input": "Note 1",
+   "output": "Note_1"
+  },
+  {
+   "input": "a/b\\c:d*e?f\"g<h>i|j",
+   "output": "a_b_c_d_e_f_g_h_i_j"
+  },
+  {
+   "input": "  padded  ",
+   "output": "padded"
+  },
+  {
+   "input": "__x__",
+   "output": "x"
+  },
+  {
+   "input": "--x--",
+   "output": "--x--"
+  },
+  {
+   "input": "-",
+   "output": "-"
+  },
+  {
+   "input": "_",
+   "output": ""
+  },
+  {
+   "input": "___",
+   "output": ""
+  },
+  {
+   "input": "...",
+   "output": ""
+  },
+  {
+   "input": "a.b",
+   "output": "a_b"
+  },
+  {
+   "input": "foo.bar.png",
+   "output": "foo_bar_png"
+  },
+  {
+   "input": "a--b",
+   "output": "a--b"
+  },
+  {
+   "input": "a__b",
+   "output": "a__b"
+  },
+  {
+   "input": "a _ b",
+   "output": "a___b"
+  },
+  {
+   "input": "a - b",
+   "output": "a_-_b"
+  },
+  {
+   "input": "Примечание 1",
+   "output": "Примечание_1"
+  },
+  {
+   "input": "Ёлка/ёж",
+   "output": "Ёлка_ёж"
+  },
+  {
+   "input": "日本語 メモ",
+   "output": "日本語_メモ"
+  },
+  {
+   "input": "café",
+   "output": "café"
+  },
+  {
+   "input": "café",
+   "output": "cafe"
+  },
+  {
+   "input": "emoji 😀 end",
+   "output": "emoji_end"
+  },
+  {
+   "input": "😀",
+   "output": ""
+  },
+  {
+   "input": "½ x²",
+   "output": "½_x²"
+  },
+  {
+   "input": "Ⅷ ①",
+   "output": "Ⅷ_①"
+  },
+  {
+   "input": "a‿b",
+   "output": "a_b"
+  },
+  {
+   "input": "a‍b",
+   "output": "a_b"
+  },
+  {
+   "input": "a­b",
+   "output": "a_b"
+  },
+  {
+   "input": "हिन्दी",
+   "output": "ह_न_द"
+  },
+  {
+   "input": "ไทย",
+   "output": "ไทย"
+  },
+  {
+   "input": "١٢٣",
+   "output": "١٢٣"
+  },
+  {
+   "input": "İstanbul",
+   "output": "İstanbul"
+  },
+  {
+   "input": "straße",
+   "output": "straße"
+  },
+  {
+   "input": "Ａ１",
+   "output": "Ａ１"
+  },
+  {
+   "input": "a\u0000b",
+   "output": "a_b"
+  },
+  {
+   "input": "CON",
+   "output": "CON"
+  },
+  {
+   "input": "nul",
+   "output": "nul"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx yy",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_"
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx yy",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_y"
+  },
+  {
+   "input": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "input": "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя",
+   "output": "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"
+  },
+  {
+   "input": "𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀",
+   "output": "𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀"
+  },
+  {
+   "input": "0",
+   "output": "0"
+  },
+  {
+   "input": "a b",
+   "output": "a_b"
+  },
+  {
+   "input": "a b",
+   "output": "a_b"
+  },
+  {
+   "input": "a\r\nb",
+   "output": "a_b"
+  },
+  {
+   "input": "ªº",
+   "output": "ªº"
+  },
+  {
+   "input": "ͅ",
+   "output": ""
+  },
+  {
+   "input": "ⓐ",
+   "output": ""
+  },
+  {
+   "input": "〇",
+   "output": "〇"
+  },
+  {
+   "input": "᧚",
+   "output": "᧚"
+  },
+  {
+   "input": "café-über_ñ",
+   "output": "café-über_ñ"
+  },
+  {
+   "input": "#1",
+   "output": "1"
+  },
+  {
+   "input": "1",
+   "output": "1"
+  },
+  {
+   "input": "-1",
+   "output": "-1"
+  }
+ ]
+}

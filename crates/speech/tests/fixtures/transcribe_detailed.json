@@ -1,0 +1,692 @@
+{
+ "function": "Transcriber.transcribe_detailed",
+ "note": "vad_ms, detect_ms and decode_ms are omitted; for silence all of them except vad_ms are 0.0",
+ "cases": [
+  {
+   "name": "restricted auto",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "ru",
+    "language_probability": 0.3,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "detect_language",
+      "samples": 40000
+     },
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "silence never reaches the model",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "",
+    "language": null,
+    "language_probability": null,
+    "speech_seconds": 0.0,
+    "calls": []
+   }
+  },
+  {
+   "name": "two spans are joined",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      16640
+     ],
+     [
+      29184,
+      48000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "ru",
+    "language_probability": 0.3,
+    "speech_seconds": 2.216,
+    "calls": [
+     {
+      "call": "detect_language",
+      "samples": 35456
+     },
+     {
+      "call": "transcribe",
+      "samples": 35456,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "command language forced per call",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": "en",
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Task kill Revit."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Task kill Revit.",
+    "language": "en",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "en"
+     }
+    ]
+   }
+  },
+  {
+   "name": "per-call language is normalised",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": " EN ",
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "en",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "en"
+     }
+    ]
+   }
+  },
+  {
+   "name": "per-call auto overrides a forced default",
+   "input": {
+    "loaded": true,
+    "config_language": "en",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": "auto",
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "ru",
+    "language_probability": 0.3,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "detect_language",
+      "samples": 40000
+     },
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty per-call language uses the default",
+   "input": {
+    "loaded": true,
+    "config_language": "en",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": "",
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "en",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "en"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blank per-call language uses the default",
+   "input": {
+    "loaded": true,
+    "config_language": "ru",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": "  ",
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "ru",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "default language forced",
+   "input": {
+    "loaded": true,
+    "config_language": "ru",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "ru",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no allow-list lets the engine detect",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "Привет.",
+    "language": "es",
+    "language_probability": null,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "engine returns nothing",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "",
+    "language": "ru",
+    "language_probability": 0.3,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "detect_language",
+      "samples": 40000
+     },
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "engine returns blanks",
+   "input": {
+    "loaded": true,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " ",
+     ""
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "text": "",
+    "language": "ru",
+    "language_probability": 0.3,
+    "speech_seconds": 2.5,
+    "calls": [
+     {
+      "call": "detect_language",
+      "samples": 40000
+     },
+     {
+      "call": "transcribe",
+      "samples": 40000,
+      "language": "ru"
+     }
+    ]
+   }
+  },
+  {
+   "name": "model not loaded",
+   "input": {
+    "loaded": false,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [
+     [
+      0,
+      40000
+     ]
+    ],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "error": "RuntimeError",
+    "message": "Model not loaded. Call load_model() first."
+   }
+  },
+  {
+   "name": "model not loaded, silent audio",
+   "input": {
+    "loaded": false,
+    "config_language": "auto",
+    "allowed_languages": [
+     "ru",
+     "en"
+    ],
+    "language": null,
+    "audio_len": 48000,
+    "spans": [],
+    "probabilities": [
+     [
+      "es",
+      0.6
+     ],
+     [
+      "en",
+      0.1
+     ],
+     [
+      "ru",
+      0.3
+     ]
+    ],
+    "segments": [
+     " Привет."
+    ],
+    "info_language": "es"
+   },
+   "output": {
+    "error": "RuntimeError",
+    "message": "Model not loaded. Call load_model() first."
+   }
+  }
+ ]
+}

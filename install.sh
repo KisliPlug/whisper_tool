@@ -1,154 +1,153 @@
 #!/usr/bin/env bash
-# Arch Linux installer for Whisper Screen Tools.
+# Builds and installs Whisper Screen Tools on Arch Linux. Run it again after every update.
 #
-# Idempotent — re-running upgrades pip/npm deps in place and skips
-# already-installed pacman packages. Does NOT touch your Hyprland
-# config or set up ydotoold; those are pointed out at the end so you
-# can decide how strict you want the permissions setup to be.
+#   ./install.sh             with NVIDIA support if there is a card for it
+#   ./install.sh --no-cuda   recognition on the processor only
 #
-# Usage:
-#   ./install.sh            # full install
-#   ./install.sh --no-cuda  # skip the NVIDIA wheels
-#   ./install.sh --venv PATH  # use a custom venv path (default: ./venv)
+# It changes neither the Hyprland configuration nor the permissions for ydotool. What is left to do
+# by hand is printed at the end.
 set -euo pipefail
+shopt -s globstar
 
-VENV=venv
-WITH_CUDA=1
-
-while (( $# )); do
-    case "$1" in
-        --no-cuda)
-            WITH_CUDA=0
-            shift
-            ;;
-        --venv)
-            VENV=$2
-            shift 2
-            ;;
-        -h|--help)
-            sed -n '2,12p' "$0"
-            exit 0
-            ;;
-        *)
-            echo "Unknown option: $1" >&2
-            exit 2
-            ;;
-    esac
+with_cuda=1
+while (($#)); do
+  case "$1" in
+    --no-cuda) with_cuda=0 ;;
+    -h | --help)
+      sed -n '2,/^# by hand/s/^# \{0,1\}//p' "$0"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 2
+      ;;
+  esac
+  shift
 done
 
-bold()  { printf '\033[1m%s\033[0m\n' "$*"; }
-green() { printf '\033[32m%s\033[0m\n' "$*"; }
-red()   { printf '\033[31m%s\033[0m\n' "$*" >&2; }
-yellow(){ printf '\033[33m%s\033[0m\n' "$*"; }
+bold() { printf '\033[1m%s\033[0m\n' "$*"; }
+red()  { printf '\033[31m%s\033[0m\n' "$*" >&2; }
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 if ! command -v pacman >/dev/null; then
-    red "pacman not found — this installer targets Arch Linux only."
-    red "On other distros, follow the Linux Installation section in README.md."
-    exit 1
+  red "pacman not found. This script is for Arch Linux."
+  red "For other distributions see 'Installation (Linux)' in README.md."
+  exit 1
 fi
 
-if ! command -v python3 >/dev/null; then
-    red "python3 not found — install it first (\`sudo pacman -S python\`)."
-    exit 1
+# The generations of the NVIDIA cards in this PC in the words of the compiler, "86-real" for an RTX 30. The compiler of
+# CUDA 13 knows none before 7.5.
+card_generations() {
+  nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null |
+    awk -F. '/^[0-9]+\.[0-9]+$/ && $1 * 10 + $2 >= 75 { print $1 $2 "-real" }' | sort -u | paste -sd ';'
+}
+
+if ((with_cuda)); then
+  generations="$(card_generations || true)"
+  if [ -z "$generations" ]; then
+    bold "No NVIDIA card that CUDA 13 supports (GTX 16, RTX 20 or newer), or no driver for it."
+    bold "Recognition will run on the processor."
+    with_cuda=0
+  fi
 fi
 
-REPO_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-cd "$REPO_ROOT"
+install_packages() {
+  local packages=(
+    base-devel cmake ninja clang portaudio     # build
+    wl-clipboard grim slurp wtype              # Wayland: clipboard, screenshots, paste
+    xclip ydotool                              # X11: clipboard, paste
+    libnotify libpulse                         # popups, beeps
+    libglvnd libxkbcommon                      # image editor
+  )
+  # rustup and the rust package exclude each other.
+  command -v cargo >/dev/null || packages+=(rust)
+  ((with_cuda)) && packages+=(cuda)
 
-# Always-needed system packages. tk is optional but small; we install
-# it so the Tk fallback annotator and Tk overlays work out of the box.
-SYS_PKGS=(
-    wl-clipboard
-    grim
-    slurp
-    ydotool
-    libnotify
-    ffmpeg
-    portaudio
-    tk
-    nodejs
-    npm
-)
+  local missing=() name
+  for name in "${packages[@]}"; do
+    pacman -Q "$name" >/dev/null 2>&1 || missing+=("$name")
+  done
+  if ((${#missing[@]})); then
+    bold "Installing ${missing[*]}"
+    sudo pacman -S --needed --noconfirm "${missing[@]}"
+  fi
+}
 
-bold "▶ Checking system packages"
-MISSING=()
-for pkg in "${SYS_PKGS[@]}"; do
-    if pacman -Q "$pkg" >/dev/null 2>&1; then
-        printf '  ✓ %s\n' "$pkg"
-    else
-        MISSING+=("$pkg")
-        printf '  · %s (missing)\n' "$pkg"
+# Package `cuda` names a compiler that it can work with. This shell may be older than the package, a new login shell
+# knows the name. Whatever else a login prints stands before the last line.
+choose_compiler_for_cuda() {
+  local compiler
+  compiler="${NVCC_CCBIN:-$(bash -lc 'printf "\n%s\n" "${NVCC_CCBIN:-}"' | tail -n 1)}"
+  [ -z "$compiler" ] || export NVCC_CCBIN="$compiler"
+}
+
+# Cargo goes on with what it has built, even when the compilers have been updated since, or when the program is for
+# another card now. It also goes on with sources of whisper.cpp of which only a part has been copied.
+discard_outdated_build() {
+  local folder="$1" basis="$2" sources
+  # The names of the folders in between depend on the version of Cargo.
+  for sources in "$folder"/release/build/**/whisper.cpp; do
+    if [ -d "$sources" ] && [ ! -f "$sources/../build/CMakeCache.txt" ]; then
+      rm -f "$folder/basis.txt"
     fi
-done
+  done
+  if [ "$(cat "$folder/basis.txt" 2>/dev/null)" = "$basis" ]; then
+    return
+  fi
+  if [ -d "$folder/release/build" ]; then
+    # With --target-dir newer versions of Cargo clean only what they have created, and this script has made the folder.
+    CARGO_TARGET_DIR="$folder" cargo clean --release -p whisper-rs-sys
+  fi
+  mkdir -p "$folder"
+  printf '%s\n' "$basis" >"$folder/basis.txt"
+}
 
-if (( ${#MISSING[@]} )); then
-    bold "▶ Installing missing packages with sudo pacman"
-    sudo pacman -S --needed --noconfirm "${MISSING[@]}"
-fi
+build_engine() {
+  local variant="$1" basis="$2"
+  shift 2
+  bold "Building the speech recognition ($variant)"
+  discard_outdated_build "target/engine-$variant" "$basis"
+  cargo build --release --locked -p tool-engine --target-dir "target/engine-$variant" "$@"
+  install -Dm755 "target/engine-$variant/release/whisper-engine" "bin/engine-$variant/whisper-engine"
+}
 
-bold "▶ Creating Python virtual environment ($VENV)"
-if [[ ! -d $VENV ]]; then
-    python3 -m venv "$VENV"
-fi
-# shellcheck disable=SC1090
-source "$VENV/bin/activate"
+install_packages
 
-bold "▶ Upgrading pip / wheel"
-pip install --upgrade pip wheel >/dev/null
+bold "Building the application and the image editor"
+cargo build --release --locked -p whisper-tool -p tool-annotator --target-dir target
+install -Dm755 -t bin target/release/whisper-tool target/release/whisper-annotator
 
-bold "▶ Installing Python dependencies"
-pip install -r requirements.txt
-
-if (( WITH_CUDA )); then
-    bold "▶ Installing optional NVIDIA CUDA wheels"
-    if ! pip install nvidia-cublas-cu12 nvidia-cudnn-cu12; then
-        yellow "  CUDA wheels failed (likely no NVIDIA GPU on this host)."
-        yellow "  Continuing — CPU inference will still work."
-    fi
+compiler="$(c++ -dumpfullversion)"
+build_engine cpu "$compiler"
+if ((with_cuda)); then
+  export CUDA_PATH="${CUDA_PATH:-/opt/cuda}"
+  export PATH="$CUDA_PATH/bin:$PATH"
+  export CMAKE_CUDA_ARCHITECTURES="$generations"
+  choose_compiler_for_cuda
+  build_engine cuda "$generations, $compiler, ${NVCC_CCBIN:-}, $(nvcc --version | tail -n 1)" --features cuda
 else
-    yellow "▶ Skipping CUDA wheels (--no-cuda)"
+  # The program would prefer the one of an earlier run.
+  rm -rf bin/engine-cuda
 fi
 
-bold "▶ Installing npm dependencies"
-npm install --no-audit --no-fund
+bold "Done. Left to do by hand:"
+cat <<'EOF_STEPS'
 
-bold "▶ Building the Electron annotator bundle"
-npm run build:annotator
-
-bold "▶ Quick import smoke test"
-python -c "
-from app import platform
-print('  backend       :', platform.PLATFORM_NAME)
-print('  clipboard ok  :', bool(platform.clipboard_copy.__name__))
-print('  hotkey factory:', platform.make_hotkey_manager.__name__)
-"
-
-green ""
-green "✔ Installation complete."
-echo
-bold "Next steps (manual — not done by this script):"
-cat <<'EOF'
-
-  1) Start ydotool for paste-into-active-window keystrokes:
+  1) Under Wayland wl-copy copies dictated text and wtype pastes it. Both are ready. Under X11 xclip
+     and ydotool do the same, and ydotool needs its service:
 
        sudo modprobe uinput
        sudo chown $USER /dev/uinput
        ydotoold &
 
-     For a permanent setup, write a udev rule (e.g.
-     /etc/udev/rules.d/60-uinput.rules) and a systemd user service for
-     ydotoold — see the ydotool README.
+     For a permanent setup write a udev rule and a systemd user service, see the documentation of ydotool.
 
-  2) Add Hyprland binds. Paste the snippet from README.md
-     ("Linux hotkeys via Hyprland") into ~/.config/hypr/hyprland.conf,
-     replacing the placeholder path with this repo's checkout.
+  2) Add the hotkeys to Hyprland: README.md, "Linux hotkeys via Hyprland".
 
-  3) Run the daemon:
+  3) Start it:
 
        ./run.sh --bg
        ./run.sh status
 
-     Use ./run.sh stop to stop it, or ./run.sh restart --bg after config
-     changes.
-
-EOF
+EOF_STEPS

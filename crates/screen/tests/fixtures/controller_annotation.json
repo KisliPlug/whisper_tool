@@ -1,0 +1,1814 @@
+{
+ "function": "ScreenController (annotated screenshot)",
+ "source": "app/screen/controller.py:409-656",
+ "notes": "Ordered side effects. <OUT> is the output folder (Windows separators). perf_counter advances 12.5 ms per reading, so every logged millisecond value is synthetic. 'state' is the controller state after the event was handled.",
+ "cases": [
+  {
+   "name": "edit saved",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": null
+       }
+      ],
+      "metadata": {
+       "version": 1,
+       "notes": []
+      },
+      "clipboard_image": false,
+      "png_only": false
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_edited_20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Annotated Screenshot Saved",
+       "message": "Image and annotations JSON saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\screenshot_edited_20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_edited_20260304_050607/annotations.json",
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_edited_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "edit saved, clipboard locked",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": null
+       }
+      ],
+      "metadata": {
+       "version": 1,
+       "notes": []
+      },
+      "clipboard_image": false,
+      "png_only": false
+     },
+     "errors": {
+      "clipboard": "[WinError 5] Access is denied."
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_edited_20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_edited_20260304_050607\\screenshot.png (clipboard failed: [WinError 5] Access is denied.)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Annotated Screenshot Saved, Clipboard Failed",
+       "message": "Image saved, but clipboard copy failed: [WinError 5] Access is denied.",
+       "ok": false,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\screenshot_edited_20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_edited_20260304_050607/annotations.json",
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_edited_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "edit copies one picture",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "Note 1"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": true,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy_files",
+      [
+       "<OUT>\\screenshot_20260304_050607.png"
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607.png (image file copied to clipboard)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Flattened PNG saved and copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit copies three pictures",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "A b"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 2,
+        "note_name": "A b"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 3,
+        "note_name": null
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": true,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_A_b_20260304_050607.png"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_A_b_2_20260304_050607.png"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_note_3_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy_files",
+      [
+       "<OUT>\\screenshot_A_b_20260304_050607.png",
+       "<OUT>\\screenshot_A_b_2_20260304_050607.png",
+       "<OUT>\\screenshot_note_3_20260304_050607.png"
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=3 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_A_b_20260304_050607.png (3 image files copied to clipboard)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "3 flattened PNG(s) saved and copied to clipboard.",
+       "ok": true,
+       "subject_label": "Files",
+       "subject": "<OUT>\\screenshot_A_b_20260304_050607.png, <OUT>\\screenshot_A_b_2_20260304_050607.png, <OUT>\\screenshot_note_3_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_A_b_20260304_050607.png",
+     "screenshot_A_b_2_20260304_050607.png",
+     "screenshot_note_3_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit copies, clipboard locked",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "x"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 2,
+        "note_name": "y"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": true,
+      "png_only": true
+     },
+     "errors": {
+      "clipboard": "[WinError 5] Access is denied."
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_x_20260304_050607.png"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_y_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy_files",
+      [
+       "<OUT>\\screenshot_x_20260304_050607.png",
+       "<OUT>\\screenshot_y_20260304_050607.png"
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=2 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_x_20260304_050607.png (clipboard failed: [WinError 5] Access is denied.)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved, Clipboard Failed",
+       "message": "Image saved, but clipboard copy failed: [WinError 5] Access is denied.",
+       "ok": false,
+       "subject_label": "Files",
+       "subject": "<OUT>\\screenshot_x_20260304_050607.png, <OUT>\\screenshot_y_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_x_20260304_050607.png",
+     "screenshot_y_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit saves one flat PNG",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "Note 1"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": false,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Flattened PNG saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit saves two flat PNGs",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "One"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 2,
+        "note_name": "Two"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": false,
+      "png_only": true
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_One_20260304_050607.png"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_Two_20260304_050607.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_One_20260304_050607.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=2 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_One_20260304_050607.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "2 flattened PNG(s) saved. First file path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Files",
+       "subject": "<OUT>\\screenshot_One_20260304_050607.png, <OUT>\\screenshot_Two_20260304_050607.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_One_20260304_050607.png",
+     "screenshot_Two_20260304_050607.png"
+    ],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit saves flat PNGs, disk full",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": "One"
+       },
+       {
+        "image": "rgb 4x3",
+        "note_id": 2,
+        "note_name": "Two"
+       }
+      ],
+      "metadata": null,
+      "clipboard_image": false,
+      "png_only": true
+     },
+     "errors": {
+      "save_png": "[Errno 28] No space left on device"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_One_20260304_050607.png"
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | save failed: [Errno 28] No space left on device"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Could not save the screenshot: [Errno 28] No space left on device",
+       "ok": false,
+       "subject_label": "File",
+       "subject": "<OUT>",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "edit closed without saving",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": null
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_CANCEL  | annotation aborted"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "annotator session fails",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "errors": {
+      "annotator": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | annotator session failed: boom",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Annotator failed before saving: boom",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "annotated-screenshot",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "annotator cannot start",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "errors": {
+      "launch": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | failed to launch annotator: boom",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Could not launch the annotator: boom",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "annotated-screenshot",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "two edits in a row",
+   "input": {
+    "events": [
+     "shot_edit",
+     "shot_edit"
+    ],
+    "script": {
+     "annotation": {
+      "image": "rgb 4x3",
+      "images": [
+       {
+        "image": "rgb 4x3",
+        "note_id": 1,
+        "note_name": null
+       }
+      ],
+      "metadata": {
+       "version": 1,
+       "notes": []
+      },
+      "clipboard_image": false,
+      "png_only": false
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 12 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_edited_20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Annotated Screenshot Saved",
+       "message": "Image and annotations JSON saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\screenshot_edited_20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_LAUNCH  | annotator spawned in 13 ms"
+     ],
+     [
+      "thread",
+      "screen-annotator-save",
+      {
+       "daemon": true
+      }
+     ],
+     [
+      "wait_annotation_session"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_edited_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_edited_20260304_050607_2"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=13 ms clip=13 ms primary=<OUT>\\screenshot_edited_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Annotated Screenshot Saved",
+       "message": "Image and annotations JSON saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\screenshot_edited_20260304_050607_2",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_edited_20260304_050607/annotations.json",
+     "screenshot_edited_20260304_050607/screenshot.png",
+     "screenshot_edited_20260304_050607_2/annotations.json",
+     "screenshot_edited_20260304_050607_2/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_edited_20260304_050607",
+     "screenshot_edited_20260304_050607_2"
+    ]
+   }
+  },
+  {
+   "name": "Tk fallback saves and drops queued events",
+   "input": {
+    "events": [
+     "shot_edit",
+     "video",
+     "shot_plain"
+    ],
+    "script": {
+     "tk_fallback": true,
+     "annotation": {
+      "image": "rgb 4x3",
+      "metadata": {
+       "version": 1,
+       "notes": []
+      }
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "tk annotate_image",
+      [
+       481,
+       641,
+       3
+      ],
+      "shot_edit"
+     ],
+     [
+      "dropped event",
+      "video"
+     ],
+     [
+      "dropped event",
+      "shot_plain"
+     ],
+     [
+      "save_png",
+      [
+       3,
+       4,
+       3
+      ],
+      "<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_edited_20260304_050607"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=edit region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_edited_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Annotated Screenshot Saved",
+       "message": "Image and annotations JSON saved. Folder path copied to clipboard.",
+       "ok": true,
+       "subject_label": "Folder",
+       "subject": "<OUT>\\screenshot_edited_20260304_050607",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_edited_20260304_050607/annotations.json",
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_edited_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "Tk fallback cancelled",
+   "input": {
+    "events": [
+     "shot_edit"
+    ],
+    "script": {
+     "tk_fallback": true,
+     "annotation": null
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=edit, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_ANNOTATE| region=641x481, launching annotator"
+     ],
+     [
+      "start_annotation_session",
+      [
+       481,
+       641,
+       3
+      ]
+     ],
+     [
+      "tk annotate_image",
+      [
+       481,
+       641,
+       3
+      ],
+      "shot_edit"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_CANCEL  | annotation aborted"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  }
+ ]
+}

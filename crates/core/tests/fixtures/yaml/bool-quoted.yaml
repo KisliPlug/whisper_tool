@@ -1,0 +1,4 @@
+sound_feedback: "false"
+focus_lock_auto_enable: 'no'
+screen:
+  enabled: "false"

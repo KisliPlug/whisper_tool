@@ -1,0 +1,5069 @@
+{
+ "function": "_show_popup_window / _show_recording_window with real Tk",
+ "source": "app/notifier.py:262-445",
+ "tk_patchlevel": "8.6.15",
+ "screen": [
+  2560,
+  1600
+ ],
+ "fonts_by_dpi": {
+  "96": {
+   "popup_title": {
+    "spec": [
+     "Segoe UI",
+     12,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 12,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 17,
+     "descent": 4,
+     "linespace": 21,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 9,
+     "M": 15,
+     "Voice Input Ready": 139,
+     "Запись": 55,
+     "●": 10
+    }
+   },
+   "popup_subject": {
+    "spec": [
+     "Consolas",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Consolas",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 14,
+     "descent": 4,
+     "linespace": 18,
+     "fixed": 1
+    },
+    "widths": {
+     "0": 8,
+     "M": 8,
+     "Voice Input Ready": 136,
+     "Запись": 48,
+     "●": 8
+    }
+   },
+   "popup_text": {
+    "spec": [
+     "Segoe UI",
+     10
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 10,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 14,
+     "descent": 3,
+     "linespace": 17,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 7,
+     "M": 12,
+     "Voice Input Ready": 105,
+     "Запись": 41,
+     "●": 8
+    }
+   },
+   "indicator_title": {
+    "spec": [
+     "Segoe UI",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 16,
+     "descent": 4,
+     "linespace": 20,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 9,
+     "M": 14,
+     "Voice Input Ready": 127,
+     "Запись": 49,
+     "●": 9
+    }
+   },
+   "indicator_device": {
+    "spec": [
+     "Segoe UI",
+     9
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 9,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 12,
+     "descent": 3,
+     "linespace": 15,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 6,
+     "M": 11,
+     "Voice Input Ready": 95,
+     "Запись": 39,
+     "●": 7
+    }
+   }
+  },
+  "120": {
+   "popup_title": {
+    "spec": [
+     "Segoe UI",
+     12,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 12,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 23,
+     "descent": 5,
+     "linespace": 28,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 12,
+     "M": 19,
+     "Voice Input Ready": 172,
+     "Запись": 68,
+     "●": 12
+    }
+   },
+   "popup_subject": {
+    "spec": [
+     "Consolas",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Consolas",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 17,
+     "descent": 5,
+     "linespace": 22,
+     "fixed": 1
+    },
+    "widths": {
+     "0": 10,
+     "M": 10,
+     "Voice Input Ready": 170,
+     "Запись": 60,
+     "●": 10
+    }
+   },
+   "popup_text": {
+    "spec": [
+     "Segoe UI",
+     10
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 10,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 18,
+     "descent": 5,
+     "linespace": 23,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 9,
+     "M": 15,
+     "Voice Input Ready": 139,
+     "Запись": 55,
+     "●": 10
+    }
+   },
+   "indicator_title": {
+    "spec": [
+     "Segoe UI",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 20,
+     "descent": 5,
+     "linespace": 25,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 10,
+     "M": 17,
+     "Voice Input Ready": 156,
+     "Запись": 61,
+     "●": 11
+    }
+   },
+   "indicator_device": {
+    "spec": [
+     "Segoe UI",
+     9
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 9,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 16,
+     "descent": 4,
+     "linespace": 20,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 8,
+     "M": 13,
+     "Voice Input Ready": 120,
+     "Запись": 49,
+     "●": 9
+    }
+   }
+  },
+  "144": {
+   "popup_title": {
+    "spec": [
+     "Segoe UI",
+     12,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 12,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 26,
+     "descent": 6,
+     "linespace": 32,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 14,
+     "M": 23,
+     "Voice Input Ready": 209,
+     "Запись": 81,
+     "●": 15
+    }
+   },
+   "popup_subject": {
+    "spec": [
+     "Consolas",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Consolas",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 20,
+     "descent": 6,
+     "linespace": 26,
+     "fixed": 1
+    },
+    "widths": {
+     "0": 12,
+     "M": 12,
+     "Voice Input Ready": 204,
+     "Запись": 72,
+     "●": 12
+    }
+   },
+   "popup_text": {
+    "spec": [
+     "Segoe UI",
+     10
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 10,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 23,
+     "descent": 5,
+     "linespace": 28,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 11,
+     "M": 18,
+     "Voice Input Ready": 158,
+     "Запись": 64,
+     "●": 12
+    }
+   },
+   "indicator_title": {
+    "spec": [
+     "Segoe UI",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 24,
+     "descent": 6,
+     "linespace": 30,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 13,
+     "M": 21,
+     "Voice Input Ready": 189,
+     "Запись": 74,
+     "●": 13
+    }
+   },
+   "indicator_device": {
+    "spec": [
+     "Segoe UI",
+     9
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 9,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 20,
+     "descent": 5,
+     "linespace": 25,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 10,
+     "M": 16,
+     "Voice Input Ready": 144,
+     "Запись": 56,
+     "●": 11
+    }
+   }
+  },
+  "168": {
+   "popup_title": {
+    "spec": [
+     "Segoe UI",
+     12,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 12,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 31,
+     "descent": 7,
+     "linespace": 38,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 16,
+     "M": 27,
+     "Voice Input Ready": 239,
+     "Запись": 95,
+     "●": 17
+    }
+   },
+   "popup_subject": {
+    "spec": [
+     "Consolas",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Consolas",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 24,
+     "descent": 7,
+     "linespace": 31,
+     "fixed": 1
+    },
+    "widths": {
+     "0": 14,
+     "M": 14,
+     "Voice Input Ready": 238,
+     "Запись": 84,
+     "●": 14
+    }
+   },
+   "popup_text": {
+    "spec": [
+     "Segoe UI",
+     10
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 10,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 25,
+     "descent": 6,
+     "linespace": 31,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 12,
+     "M": 21,
+     "Voice Input Ready": 185,
+     "Запись": 73,
+     "●": 14
+    }
+   },
+   "indicator_title": {
+    "spec": [
+     "Segoe UI",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 29,
+     "descent": 7,
+     "linespace": 36,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 15,
+     "M": 25,
+     "Voice Input Ready": 221,
+     "Запись": 88,
+     "●": 16
+    }
+   },
+   "indicator_device": {
+    "spec": [
+     "Segoe UI",
+     9
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 9,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 24,
+     "descent": 6,
+     "linespace": 30,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 11,
+     "M": 19,
+     "Voice Input Ready": 169,
+     "Запись": 67,
+     "●": 13
+    }
+   }
+  },
+  "192": {
+   "popup_title": {
+    "spec": [
+     "Segoe UI",
+     12,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 12,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 36,
+     "descent": 9,
+     "linespace": 45,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 18,
+     "M": 31,
+     "Voice Input Ready": 272,
+     "Запись": 108,
+     "●": 19
+    }
+   },
+   "popup_subject": {
+    "spec": [
+     "Consolas",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Consolas",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 27,
+     "descent": 7,
+     "linespace": 34,
+     "fixed": 1
+    },
+    "widths": {
+     "0": 16,
+     "M": 16,
+     "Voice Input Ready": 272,
+     "Запись": 96,
+     "●": 16
+    }
+   },
+   "popup_text": {
+    "spec": [
+     "Segoe UI",
+     10
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 10,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 30,
+     "descent": 7,
+     "linespace": 37,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 15,
+     "M": 24,
+     "Voice Input Ready": 215,
+     "Запись": 87,
+     "●": 16
+    }
+   },
+   "indicator_title": {
+    "spec": [
+     "Segoe UI",
+     11,
+     "bold"
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 11,
+     "weight": "bold",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 32,
+     "descent": 8,
+     "linespace": 40,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 17,
+     "M": 28,
+     "Voice Input Ready": 250,
+     "Запись": 98,
+     "●": 18
+    }
+   },
+   "indicator_device": {
+    "spec": [
+     "Segoe UI",
+     9
+    ],
+    "actual": {
+     "family": "Segoe UI",
+     "size": 9,
+     "weight": "normal",
+     "slant": "roman",
+     "underline": 0,
+     "overstrike": 0
+    },
+    "metrics": {
+     "ascent": 26,
+     "descent": 6,
+     "linespace": 32,
+     "fixed": 0
+    },
+    "widths": {
+     "0": 13,
+     "M": 22,
+     "Voice Input Ready": 194,
+     "Запись": 76,
+     "●": 15
+    }
+   }
+  }
+ },
+ "note": "Hidden windows, physical pixels. x/y of children are relative to the window. Text pixels start 3 px inside a Label (border 2 + pad 1).",
+ "cases": [
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка."
+   },
+   "output": {
+    "placed": {
+     "x": 2168,
+     "y": 1397,
+     "width": 364,
+     "height": 147
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 364,
+      "height": 147,
+      "reqwidth": 364,
+      "reqheight": 147
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 358,
+      "height": 141,
+      "reqwidth": 358,
+      "reqheight": 141
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 330,
+      "height": 27,
+      "reqwidth": 145,
+      "reqheight": 27,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 330,
+      "height": 24,
+      "reqwidth": 206,
+      "reqheight": 24,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 76,
+      "width": 330,
+      "height": 23,
+      "reqwidth": 183,
+      "reqheight": 23,
+      "text": "Heard: Привет, это проверка."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 107,
+      "width": 330,
+      "height": 23,
+      "reqwidth": 330,
+      "reqheight": 23,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "placed": {
+     "x": 1952,
+     "y": 1363,
+     "width": 580,
+     "height": 181
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 580,
+      "height": 181,
+      "reqwidth": 580,
+      "reqheight": 181
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 574,
+      "height": 175,
+      "reqwidth": 574,
+      "reqheight": 175
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 546,
+      "height": 27,
+      "reqwidth": 145,
+      "reqheight": 27,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 546,
+      "height": 24,
+      "reqwidth": 206,
+      "reqheight": 24,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 76,
+      "width": 546,
+      "height": 57,
+      "reqwidth": 546,
+      "reqheight": 57,
+      "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 141,
+      "width": 546,
+      "height": 23,
+      "reqwidth": 330,
+      "reqheight": 23,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "placed": {
+     "x": 2091,
+     "y": 1426,
+     "width": 441,
+     "height": 118
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 441,
+      "height": 118,
+      "reqwidth": 441,
+      "reqheight": 118
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 435,
+      "height": 112,
+      "reqwidth": 435,
+      "reqheight": 112
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 407,
+      "height": 27,
+      "reqwidth": 144,
+      "reqheight": 27,
+      "text": "Voice Input Failed"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 407,
+      "height": 24,
+      "reqwidth": 158,
+      "reqheight": 24,
+      "text": "Action: voice-input"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 78,
+      "width": 407,
+      "height": 23,
+      "reqwidth": 407,
+      "reqheight": 23,
+      "text": "The voice recording was silent. Check the selected microphone input."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Focus Lock Enabled",
+    "message": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit.",
+    "ok": true,
+    "subject_label": "Feature",
+    "subject": "focus-lock",
+    "detail": "Auto-enabled on startup."
+   },
+   "output": {
+    "placed": {
+     "x": 1956,
+     "y": 1380,
+     "width": 576,
+     "height": 164
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 576,
+      "height": 164,
+      "reqwidth": 576,
+      "reqheight": 164
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 570,
+      "height": 158,
+      "reqwidth": 570,
+      "reqheight": 158
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 542,
+      "height": 27,
+      "reqwidth": 154,
+      "reqheight": 27,
+      "text": "Focus Lock Enabled"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 542,
+      "height": 24,
+      "reqwidth": 158,
+      "reqheight": 24,
+      "text": "Feature: focus-lock"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 76,
+      "width": 542,
+      "height": 23,
+      "reqwidth": 152,
+      "reqheight": 23,
+      "text": "Auto-enabled on startup."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 107,
+      "width": 542,
+      "height": 40,
+      "reqwidth": 542,
+      "reqheight": 40,
+      "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Screenshot Saved",
+    "message": "Image saved. File path copied to clipboard.",
+    "ok": true,
+    "subject_label": "File",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1390,
+     "width": 600,
+     "height": 154
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 154,
+      "reqwidth": 600,
+      "reqheight": 154
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 148,
+      "reqwidth": 594,
+      "reqheight": 148
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 27,
+      "reqwidth": 140,
+      "reqheight": 27,
+      "text": "Screenshot Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 566,
+      "height": 60,
+      "reqwidth": 566,
+      "reqheight": 60,
+      "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 114,
+      "width": 566,
+      "height": 23,
+      "reqwidth": 259,
+      "reqheight": 23,
+      "text": "Image saved. File path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "Recording Saved",
+    "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1372,
+     "width": 600,
+     "height": 172
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 172,
+      "reqwidth": 600,
+      "reqheight": 172
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 166,
+      "reqwidth": 594,
+      "reqheight": 166
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 27,
+      "reqwidth": 134,
+      "reqheight": 27,
+      "text": "Recording Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 46,
+      "width": 566,
+      "height": 78,
+      "reqwidth": 566,
+      "reqheight": 78,
+      "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 132,
+      "width": 566,
+      "height": 23,
+      "reqwidth": 384,
+      "reqheight": 23,
+      "text": "GIF, MP4 and frame grid saved. Folder path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "T",
+    "message": "m",
+    "ok": true
+   },
+   "output": {
+    "placed": {
+     "x": 2481,
+     "y": 1450,
+     "width": 51,
+     "height": 94
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 51,
+      "height": 94,
+      "reqwidth": 51,
+      "reqheight": 94
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 45,
+      "height": 88,
+      "reqwidth": 45,
+      "reqheight": 88
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 17,
+      "height": 27,
+      "reqwidth": 15,
+      "reqheight": 27,
+      "text": "T"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 54,
+      "width": 17,
+      "height": 23,
+      "reqwidth": 17,
+      "reqheight": 23,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 96,
+    "title": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column",
+    "message": "m",
+    "ok": false
+   },
+   "output": {
+    "placed": {
+     "x": 1536,
+     "y": 1450,
+     "width": 996,
+     "height": 94
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 996,
+      "height": 94,
+      "reqwidth": 996,
+      "reqheight": 94
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 990,
+      "height": 88,
+      "reqwidth": 990,
+      "reqheight": 88
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 962,
+      "height": 27,
+      "reqwidth": 962,
+      "reqheight": 27,
+      "text": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 54,
+      "width": 962,
+      "height": 23,
+      "reqwidth": 17,
+      "reqheight": 23,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 96,
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1309,
+     "width": 356,
+     "height": 151
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 151,
+      "reqwidth": 356,
+      "reqheight": 151
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 147,
+      "reqwidth": 352,
+      "reqheight": 147
+     },
+     {
+      "class": "Label",
+      "x": 113,
+      "y": 10,
+      "width": 130,
+      "height": 26,
+      "reqwidth": 130,
+      "reqheight": 26,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 90,
+      "y": 40,
+      "width": 175,
+      "height": 21,
+      "reqwidth": 175,
+      "reqheight": 21,
+      "text": "Microphone (USB Audio) · MME"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 67,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 96,
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1309,
+     "width": 356,
+     "height": 151
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 151,
+      "reqwidth": 356,
+      "reqheight": 151
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 147,
+      "reqwidth": 352,
+      "reqheight": 147
+     },
+     {
+      "class": "Label",
+      "x": 96,
+      "y": 10,
+      "width": 164,
+      "height": 26,
+      "reqwidth": 164,
+      "reqheight": 26,
+      "text": "● Recording command"
+     },
+     {
+      "class": "Label",
+      "x": 136,
+      "y": 40,
+      "width": 83,
+      "height": 21,
+      "reqwidth": 83,
+      "reqheight": 21,
+      "text": "system default"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 67,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 96,
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1336,
+     "width": 356,
+     "height": 124
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 124,
+      "reqwidth": 356,
+      "reqheight": 124
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 120,
+      "reqwidth": 352,
+      "reqheight": 120
+     },
+     {
+      "class": "Label",
+      "x": 113,
+      "y": 10,
+      "width": 130,
+      "height": 26,
+      "reqwidth": 130,
+      "reqheight": 26,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 40,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 96,
+    "mode": "voice",
+    "device_label": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1294,
+     "width": 356,
+     "height": 166
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 166,
+      "reqwidth": 356,
+      "reqheight": 166
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 162,
+      "reqwidth": 352,
+      "reqheight": 162
+     },
+     {
+      "class": "Label",
+      "x": 113,
+      "y": 10,
+      "width": 130,
+      "height": 26,
+      "reqwidth": 130,
+      "reqheight": 26,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 33,
+      "y": 40,
+      "width": 290,
+      "height": 36,
+      "reqwidth": 290,
+      "reqheight": 36,
+      "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 82,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка."
+   },
+   "output": {
+    "placed": {
+     "x": 2069,
+     "y": 1374,
+     "width": 463,
+     "height": 170
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 463,
+      "height": 170,
+      "reqwidth": 463,
+      "reqheight": 170
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 457,
+      "height": 164,
+      "reqwidth": 457,
+      "reqheight": 164
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 429,
+      "height": 34,
+      "reqwidth": 178,
+      "reqheight": 34,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 429,
+      "height": 28,
+      "reqwidth": 256,
+      "reqheight": 28,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 87,
+      "width": 429,
+      "height": 29,
+      "reqwidth": 236,
+      "reqheight": 29,
+      "text": "Heard: Привет, это проверка."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 124,
+      "width": 429,
+      "height": 29,
+      "reqwidth": 429,
+      "reqheight": 29,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "placed": {
+     "x": 1941,
+     "y": 1305,
+     "width": 591,
+     "height": 239
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 591,
+      "height": 239,
+      "reqwidth": 591,
+      "reqheight": 239
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 585,
+      "height": 233,
+      "reqwidth": 585,
+      "reqheight": 233
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 557,
+      "height": 34,
+      "reqwidth": 178,
+      "reqheight": 34,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 557,
+      "height": 28,
+      "reqwidth": 256,
+      "reqheight": 28,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 87,
+      "width": 557,
+      "height": 98,
+      "reqwidth": 557,
+      "reqheight": 98,
+      "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 193,
+      "width": 557,
+      "height": 29,
+      "reqwidth": 429,
+      "reqheight": 29,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "placed": {
+     "x": 1966,
+     "y": 1409,
+     "width": 566,
+     "height": 135
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 566,
+      "height": 135,
+      "reqwidth": 566,
+      "reqheight": 135
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 560,
+      "height": 129,
+      "reqwidth": 560,
+      "reqheight": 129
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 532,
+      "height": 34,
+      "reqwidth": 176,
+      "reqheight": 34,
+      "text": "Voice Input Failed"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 532,
+      "height": 28,
+      "reqwidth": 196,
+      "reqheight": 28,
+      "text": "Action: voice-input"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 89,
+      "width": 532,
+      "height": 29,
+      "reqwidth": 532,
+      "reqheight": 29,
+      "text": "The voice recording was silent. Check the selected microphone input."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Focus Lock Enabled",
+    "message": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit.",
+    "ok": true,
+    "subject_label": "Feature",
+    "subject": "focus-lock",
+    "detail": "Auto-enabled on startup."
+   },
+   "output": {
+    "placed": {
+     "x": 1949,
+     "y": 1351,
+     "width": 583,
+     "height": 193
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 583,
+      "height": 193,
+      "reqwidth": 583,
+      "reqheight": 193
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 577,
+      "height": 187,
+      "reqwidth": 577,
+      "reqheight": 187
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 549,
+      "height": 34,
+      "reqwidth": 189,
+      "reqheight": 34,
+      "text": "Focus Lock Enabled"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 549,
+      "height": 28,
+      "reqwidth": 196,
+      "reqheight": 28,
+      "text": "Feature: focus-lock"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 87,
+      "width": 549,
+      "height": 29,
+      "reqwidth": 199,
+      "reqheight": 29,
+      "text": "Auto-enabled on startup."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 124,
+      "width": 549,
+      "height": 52,
+      "reqwidth": 549,
+      "reqheight": 52,
+      "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Screenshot Saved",
+    "message": "Image saved. File path copied to clipboard.",
+    "ok": true,
+    "subject_label": "File",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1365,
+     "width": 600,
+     "height": 179
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 179,
+      "reqwidth": 600,
+      "reqheight": 179
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 173,
+      "reqwidth": 594,
+      "reqheight": 173
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 34,
+      "reqwidth": 172,
+      "reqheight": 34,
+      "text": "Screenshot Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 566,
+      "height": 72,
+      "reqwidth": 566,
+      "reqheight": 72,
+      "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 133,
+      "width": 566,
+      "height": 29,
+      "reqwidth": 333,
+      "reqheight": 29,
+      "text": "Image saved. File path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "Recording Saved",
+    "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1343,
+     "width": 600,
+     "height": 201
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 201,
+      "reqwidth": 600,
+      "reqheight": 201
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 195,
+      "reqwidth": 594,
+      "reqheight": 195
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 34,
+      "reqwidth": 164,
+      "reqheight": 34,
+      "text": "Recording Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 53,
+      "width": 566,
+      "height": 94,
+      "reqwidth": 566,
+      "reqheight": 94,
+      "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 155,
+      "width": 566,
+      "height": 29,
+      "reqwidth": 493,
+      "reqheight": 29,
+      "text": "GIF, MP4 and frame grid saved. Folder path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "T",
+    "message": "m",
+    "ok": true
+   },
+   "output": {
+    "placed": {
+     "x": 2477,
+     "y": 1437,
+     "width": 55,
+     "height": 107
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 55,
+      "height": 107,
+      "reqwidth": 55,
+      "reqheight": 107
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 49,
+      "height": 101,
+      "reqwidth": 49,
+      "reqheight": 101
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 21,
+      "height": 34,
+      "reqwidth": 18,
+      "reqheight": 34,
+      "text": "T"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 61,
+      "width": 21,
+      "height": 29,
+      "reqwidth": 21,
+      "reqheight": 29,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 120,
+    "title": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column",
+    "message": "m",
+    "ok": false
+   },
+   "output": {
+    "placed": {
+     "x": 1292,
+     "y": 1437,
+     "width": 1240,
+     "height": 107
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 1240,
+      "height": 107,
+      "reqwidth": 1240,
+      "reqheight": 107
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 1234,
+      "height": 101,
+      "reqwidth": 1234,
+      "reqheight": 101
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 1206,
+      "height": 34,
+      "reqwidth": 1206,
+      "reqheight": 34,
+      "text": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 61,
+      "width": 1206,
+      "height": 29,
+      "reqwidth": 21,
+      "reqheight": 29,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 120,
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1299,
+     "width": 356,
+     "height": 161
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 161,
+      "reqwidth": 356,
+      "reqheight": 161
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 157,
+      "reqwidth": 352,
+      "reqheight": 157
+     },
+     {
+      "class": "Label",
+      "x": 98,
+      "y": 10,
+      "width": 159,
+      "height": 31,
+      "reqwidth": 159,
+      "reqheight": 31,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 70,
+      "y": 45,
+      "width": 216,
+      "height": 26,
+      "reqwidth": 216,
+      "reqheight": 26,
+      "text": "Microphone (USB Audio) · MME"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 77,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 120,
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1299,
+     "width": 356,
+     "height": 161
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 161,
+      "reqwidth": 356,
+      "reqheight": 161
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 157,
+      "reqwidth": 352,
+      "reqheight": 157
+     },
+     {
+      "class": "Label",
+      "x": 79,
+      "y": 10,
+      "width": 198,
+      "height": 31,
+      "reqwidth": 198,
+      "reqheight": 31,
+      "text": "● Recording command"
+     },
+     {
+      "class": "Label",
+      "x": 127,
+      "y": 45,
+      "width": 102,
+      "height": 26,
+      "reqwidth": 102,
+      "reqheight": 26,
+      "text": "system default"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 77,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 120,
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1331,
+     "width": 356,
+     "height": 129
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 129,
+      "reqwidth": 356,
+      "reqheight": 129
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 125,
+      "reqwidth": 352,
+      "reqheight": 125
+     },
+     {
+      "class": "Label",
+      "x": 98,
+      "y": 10,
+      "width": 159,
+      "height": 31,
+      "reqwidth": 159,
+      "reqheight": 31,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 45,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 120,
+    "mode": "voice",
+    "device_label": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1279,
+     "width": 356,
+     "height": 181
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 181,
+      "reqwidth": 356,
+      "reqheight": 181
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 177,
+      "reqwidth": 352,
+      "reqheight": 177
+     },
+     {
+      "class": "Label",
+      "x": 98,
+      "y": 10,
+      "width": 159,
+      "height": 31,
+      "reqwidth": 159,
+      "reqheight": 31,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 45,
+      "y": 45,
+      "width": 265,
+      "height": 46,
+      "reqwidth": 265,
+      "reqheight": 46,
+      "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 97,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка."
+   },
+   "output": {
+    "placed": {
+     "x": 2009,
+     "y": 1356,
+     "width": 523,
+     "height": 188
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 523,
+      "height": 188,
+      "reqwidth": 523,
+      "reqheight": 188
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 517,
+      "height": 182,
+      "reqwidth": 517,
+      "reqheight": 182
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 489,
+      "height": 38,
+      "reqwidth": 215,
+      "reqheight": 38,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 489,
+      "height": 32,
+      "reqwidth": 306,
+      "reqheight": 32,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 95,
+      "width": 489,
+      "height": 34,
+      "reqwidth": 271,
+      "reqheight": 34,
+      "text": "Heard: Привет, это проверка."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 137,
+      "width": 489,
+      "height": 34,
+      "reqwidth": 489,
+      "reqheight": 34,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "placed": {
+     "x": 1947,
+     "y": 1244,
+     "width": 585,
+     "height": 300
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 585,
+      "height": 300,
+      "reqwidth": 585,
+      "reqheight": 300
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 579,
+      "height": 294,
+      "reqwidth": 579,
+      "reqheight": 294
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 551,
+      "height": 38,
+      "reqwidth": 215,
+      "reqheight": 38,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 551,
+      "height": 32,
+      "reqwidth": 306,
+      "reqheight": 32,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 95,
+      "width": 551,
+      "height": 146,
+      "reqwidth": 551,
+      "reqheight": 146,
+      "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 249,
+      "width": 551,
+      "height": 34,
+      "reqwidth": 489,
+      "reqheight": 34,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "placed": {
+     "x": 1951,
+     "y": 1368,
+     "width": 581,
+     "height": 176
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 581,
+      "height": 176,
+      "reqwidth": 581,
+      "reqheight": 176
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 575,
+      "height": 170,
+      "reqwidth": 575,
+      "reqheight": 170
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 547,
+      "height": 38,
+      "reqwidth": 212,
+      "reqheight": 38,
+      "text": "Voice Input Failed"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 547,
+      "height": 32,
+      "reqwidth": 234,
+      "reqheight": 32,
+      "text": "Action: voice-input"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 97,
+      "width": 547,
+      "height": 62,
+      "reqwidth": 547,
+      "reqheight": 62,
+      "text": "The voice recording was silent. Check the selected microphone input."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Focus Lock Enabled",
+    "message": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit.",
+    "ok": true,
+    "subject_label": "Feature",
+    "subject": "focus-lock",
+    "detail": "Auto-enabled on startup."
+   },
+   "output": {
+    "placed": {
+     "x": 1953,
+     "y": 1328,
+     "width": 579,
+     "height": 216
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 579,
+      "height": 216,
+      "reqwidth": 579,
+      "reqheight": 216
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 573,
+      "height": 210,
+      "reqwidth": 573,
+      "reqheight": 210
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 545,
+      "height": 38,
+      "reqwidth": 228,
+      "reqheight": 38,
+      "text": "Focus Lock Enabled"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 545,
+      "height": 32,
+      "reqwidth": 234,
+      "reqheight": 32,
+      "text": "Feature: focus-lock"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 95,
+      "width": 545,
+      "height": 34,
+      "reqwidth": 226,
+      "reqheight": 34,
+      "text": "Auto-enabled on startup."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 137,
+      "width": 545,
+      "height": 62,
+      "reqwidth": 545,
+      "reqheight": 62,
+      "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Screenshot Saved",
+    "message": "Image saved. File path copied to clipboard.",
+    "ok": true,
+    "subject_label": "File",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "placed": {
+     "x": 1940,
+     "y": 1344,
+     "width": 592,
+     "height": 200
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 592,
+      "height": 200,
+      "reqwidth": 592,
+      "reqheight": 200
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 586,
+      "height": 194,
+      "reqwidth": 586,
+      "reqheight": 194
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 558,
+      "height": 38,
+      "reqwidth": 205,
+      "reqheight": 38,
+      "text": "Screenshot Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 558,
+      "height": 84,
+      "reqwidth": 558,
+      "reqheight": 84,
+      "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 149,
+      "width": 558,
+      "height": 34,
+      "reqwidth": 381,
+      "reqheight": 34,
+      "text": "Image saved. File path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "Recording Saved",
+    "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "placed": {
+     "x": 1933,
+     "y": 1292,
+     "width": 599,
+     "height": 252
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 599,
+      "height": 252,
+      "reqwidth": 599,
+      "reqheight": 252
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 593,
+      "height": 246,
+      "reqwidth": 593,
+      "reqheight": 246
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 565,
+      "height": 38,
+      "reqwidth": 198,
+      "reqheight": 38,
+      "text": "Recording Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 57,
+      "width": 565,
+      "height": 136,
+      "reqwidth": 558,
+      "reqheight": 136,
+      "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 201,
+      "width": 565,
+      "height": 34,
+      "reqwidth": 565,
+      "reqheight": 34,
+      "text": "GIF, MP4 and frame grid saved. Folder path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "T",
+    "message": "m",
+    "ok": true
+   },
+   "output": {
+    "placed": {
+     "x": 2475,
+     "y": 1428,
+     "width": 57,
+     "height": 116
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 57,
+      "height": 116,
+      "reqwidth": 57,
+      "reqheight": 116
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 51,
+      "height": 110,
+      "reqwidth": 51,
+      "reqheight": 110
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 23,
+      "height": 38,
+      "reqwidth": 20,
+      "reqheight": 38,
+      "text": "T"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 65,
+      "width": 23,
+      "height": 34,
+      "reqwidth": 23,
+      "reqheight": 34,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 144,
+    "title": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column",
+    "message": "m",
+    "ok": false
+   },
+   "output": {
+    "placed": {
+     "x": 1054,
+     "y": 1428,
+     "width": 1478,
+     "height": 116
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 1478,
+      "height": 116,
+      "reqwidth": 1478,
+      "reqheight": 116
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 1472,
+      "height": 110,
+      "reqwidth": 1472,
+      "reqheight": 110
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 1444,
+      "height": 38,
+      "reqwidth": 1444,
+      "reqheight": 38,
+      "text": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 65,
+      "width": 1444,
+      "height": 34,
+      "reqwidth": 23,
+      "reqheight": 34,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 144,
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1289,
+     "width": 356,
+     "height": 171
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 171,
+      "reqwidth": 356,
+      "reqheight": 171
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 167,
+      "reqwidth": 352,
+      "reqheight": 167
+     },
+     {
+      "class": "Label",
+      "x": 83,
+      "y": 10,
+      "width": 190,
+      "height": 36,
+      "reqwidth": 190,
+      "reqheight": 36,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 49,
+      "y": 50,
+      "width": 257,
+      "height": 31,
+      "reqwidth": 257,
+      "reqheight": 31,
+      "text": "Microphone (USB Audio) · MME"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 87,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 144,
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1289,
+     "width": 356,
+     "height": 171
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 171,
+      "reqwidth": 356,
+      "reqheight": 171
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 167,
+      "reqwidth": 352,
+      "reqheight": 167
+     },
+     {
+      "class": "Label",
+      "x": 58,
+      "y": 10,
+      "width": 239,
+      "height": 36,
+      "reqwidth": 239,
+      "reqheight": 36,
+      "text": "● Recording command"
+     },
+     {
+      "class": "Label",
+      "x": 117,
+      "y": 50,
+      "width": 122,
+      "height": 31,
+      "reqwidth": 122,
+      "reqheight": 31,
+      "text": "system default"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 87,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 144,
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1326,
+     "width": 356,
+     "height": 134
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 134,
+      "reqwidth": 356,
+      "reqheight": 134
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 130,
+      "reqwidth": 352,
+      "reqheight": 130
+     },
+     {
+      "class": "Label",
+      "x": 83,
+      "y": 10,
+      "width": 190,
+      "height": 36,
+      "reqwidth": 190,
+      "reqheight": 36,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 50,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 144,
+    "mode": "voice",
+    "device_label": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1264,
+     "width": 356,
+     "height": 196
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 196,
+      "reqwidth": 356,
+      "reqheight": 196
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 192,
+      "reqwidth": 352,
+      "reqheight": 192
+     },
+     {
+      "class": "Label",
+      "x": 83,
+      "y": 10,
+      "width": 190,
+      "height": 36,
+      "reqwidth": 190,
+      "reqheight": 36,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 19,
+      "y": 50,
+      "width": 318,
+      "height": 56,
+      "reqwidth": 318,
+      "reqheight": 56,
+      "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 112,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка."
+   },
+   "output": {
+    "placed": {
+     "x": 2034,
+     "y": 1308,
+     "width": 498,
+     "height": 236
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 498,
+      "height": 236,
+      "reqwidth": 498,
+      "reqheight": 236
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 492,
+      "height": 230,
+      "reqwidth": 492,
+      "reqheight": 230
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 464,
+      "height": 44,
+      "reqwidth": 245,
+      "reqheight": 44,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 464,
+      "height": 37,
+      "reqwidth": 356,
+      "reqheight": 37,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 106,
+      "width": 464,
+      "height": 37,
+      "reqwidth": 311,
+      "reqheight": 37,
+      "text": "Heard: Привет, это проверка."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 151,
+      "width": 464,
+      "height": 68,
+      "reqwidth": 464,
+      "reqheight": 68,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "placed": {
+     "x": 1947,
+     "y": 1184,
+     "width": 585,
+     "height": 360
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 585,
+      "height": 360,
+      "reqwidth": 585,
+      "reqheight": 360
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 579,
+      "height": 354,
+      "reqwidth": 579,
+      "reqheight": 354
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 551,
+      "height": 44,
+      "reqwidth": 245,
+      "reqheight": 44,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 551,
+      "height": 37,
+      "reqwidth": 356,
+      "reqheight": 37,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 106,
+      "width": 551,
+      "height": 161,
+      "reqwidth": 551,
+      "reqheight": 161,
+      "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 275,
+      "width": 551,
+      "height": 68,
+      "reqwidth": 464,
+      "reqheight": 68,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "placed": {
+     "x": 1983,
+     "y": 1351,
+     "width": 549,
+     "height": 193
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 549,
+      "height": 193,
+      "reqwidth": 549,
+      "reqheight": 193
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 543,
+      "height": 187,
+      "reqwidth": 543,
+      "reqheight": 187
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 515,
+      "height": 44,
+      "reqwidth": 243,
+      "reqheight": 44,
+      "text": "Voice Input Failed"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 515,
+      "height": 37,
+      "reqwidth": 272,
+      "reqheight": 37,
+      "text": "Action: voice-input"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 108,
+      "width": 515,
+      "height": 68,
+      "reqwidth": 515,
+      "reqheight": 68,
+      "text": "The voice recording was silent. Check the selected microphone input."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Focus Lock Enabled",
+    "message": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit.",
+    "ok": true,
+    "subject_label": "Feature",
+    "subject": "focus-lock",
+    "detail": "Auto-enabled on startup."
+   },
+   "output": {
+    "placed": {
+     "x": 1945,
+     "y": 1308,
+     "width": 587,
+     "height": 236
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 587,
+      "height": 236,
+      "reqwidth": 587,
+      "reqheight": 236
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 581,
+      "height": 230,
+      "reqwidth": 581,
+      "reqheight": 230
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 553,
+      "height": 44,
+      "reqwidth": 260,
+      "reqheight": 44,
+      "text": "Focus Lock Enabled"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 553,
+      "height": 37,
+      "reqwidth": 272,
+      "reqheight": 37,
+      "text": "Feature: focus-lock"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 106,
+      "width": 553,
+      "height": 37,
+      "reqwidth": 263,
+      "reqheight": 37,
+      "text": "Auto-enabled on startup."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 151,
+      "width": 553,
+      "height": 68,
+      "reqwidth": 553,
+      "reqheight": 68,
+      "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Screenshot Saved",
+    "message": "Image saved. File path copied to clipboard.",
+    "ok": true,
+    "subject_label": "File",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1320,
+     "width": 600,
+     "height": 224
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 224,
+      "reqwidth": 600,
+      "reqheight": 224
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 218,
+      "reqwidth": 594,
+      "reqheight": 218
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 44,
+      "reqwidth": 236,
+      "reqheight": 44,
+      "text": "Screenshot Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 566,
+      "height": 99,
+      "reqwidth": 566,
+      "reqheight": 99,
+      "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 170,
+      "width": 566,
+      "height": 37,
+      "reqwidth": 446,
+      "reqheight": 37,
+      "text": "Image saved. File path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "Recording Saved",
+    "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1227,
+     "width": 600,
+     "height": 317
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 317,
+      "reqwidth": 600,
+      "reqheight": 317
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 311,
+      "reqwidth": 594,
+      "reqheight": 311
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 44,
+      "reqwidth": 225,
+      "reqheight": 44,
+      "text": "Recording Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 63,
+      "width": 566,
+      "height": 161,
+      "reqwidth": 566,
+      "reqheight": 161,
+      "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 232,
+      "width": 566,
+      "height": 68,
+      "reqwidth": 550,
+      "reqheight": 68,
+      "text": "GIF, MP4 and frame grid saved. Folder path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "T",
+    "message": "m",
+    "ok": true
+   },
+   "output": {
+    "placed": {
+     "x": 2472,
+     "y": 1419,
+     "width": 60,
+     "height": 125
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 125,
+      "reqwidth": 60,
+      "reqheight": 125
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 54,
+      "height": 119,
+      "reqwidth": 54,
+      "reqheight": 119
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 26,
+      "height": 44,
+      "reqwidth": 22,
+      "reqheight": 44,
+      "text": "T"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 71,
+      "width": 26,
+      "height": 37,
+      "reqwidth": 26,
+      "reqheight": 37,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 168,
+    "title": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column",
+    "message": "m",
+    "ok": false
+   },
+   "output": {
+    "placed": {
+     "x": 835,
+     "y": 1419,
+     "width": 1697,
+     "height": 125
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 1697,
+      "height": 125,
+      "reqwidth": 1697,
+      "reqheight": 125
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 1691,
+      "height": 119,
+      "reqwidth": 1691,
+      "reqheight": 119
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 1663,
+      "height": 44,
+      "reqwidth": 1663,
+      "reqheight": 44,
+      "text": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 71,
+      "width": 1663,
+      "height": 37,
+      "reqwidth": 26,
+      "reqheight": 37,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 168,
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1278,
+     "width": 356,
+     "height": 182
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 182,
+      "reqwidth": 356,
+      "reqheight": 182
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 178,
+      "reqwidth": 352,
+      "reqheight": 178
+     },
+     {
+      "class": "Label",
+      "x": 67,
+      "y": 10,
+      "width": 222,
+      "height": 42,
+      "reqwidth": 222,
+      "reqheight": 42,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 28,
+      "y": 56,
+      "width": 300,
+      "height": 36,
+      "reqwidth": 300,
+      "reqheight": 36,
+      "text": "Microphone (USB Audio) · MME"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 98,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 168,
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1278,
+     "width": 356,
+     "height": 182
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 182,
+      "reqwidth": 356,
+      "reqheight": 182
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 178,
+      "reqwidth": 352,
+      "reqheight": 178
+     },
+     {
+      "class": "Label",
+      "x": 37,
+      "y": 10,
+      "width": 281,
+      "height": 42,
+      "reqwidth": 281,
+      "reqheight": 42,
+      "text": "● Recording command"
+     },
+     {
+      "class": "Label",
+      "x": 107,
+      "y": 56,
+      "width": 141,
+      "height": 36,
+      "reqwidth": 141,
+      "reqheight": 36,
+      "text": "system default"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 98,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 168,
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1320,
+     "width": 356,
+     "height": 140
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 140,
+      "reqwidth": 356,
+      "reqheight": 140
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 136,
+      "reqwidth": 352,
+      "reqheight": 136
+     },
+     {
+      "class": "Label",
+      "x": 67,
+      "y": 10,
+      "width": 222,
+      "height": 42,
+      "reqwidth": 222,
+      "reqheight": 42,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 56,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 168,
+    "mode": "voice",
+    "device_label": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1218,
+     "width": 356,
+     "height": 242
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 242,
+      "reqwidth": 356,
+      "reqheight": 242
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 238,
+      "reqwidth": 352,
+      "reqheight": 238
+     },
+     {
+      "class": "Label",
+      "x": 67,
+      "y": 10,
+      "width": 222,
+      "height": 42,
+      "reqwidth": 222,
+      "reqheight": 42,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 25,
+      "y": 56,
+      "width": 305,
+      "height": 96,
+      "reqwidth": 305,
+      "reqheight": 96,
+      "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 158,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка."
+   },
+   "output": {
+    "placed": {
+     "x": 1961,
+     "y": 1280,
+     "width": 571,
+     "height": 264
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 571,
+      "height": 264,
+      "reqwidth": 571,
+      "reqheight": 264
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 565,
+      "height": 258,
+      "reqwidth": 565,
+      "reqheight": 258
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 537,
+      "height": 51,
+      "reqwidth": 278,
+      "reqheight": 51,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 537,
+      "height": 40,
+      "reqwidth": 406,
+      "reqheight": 40,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 116,
+      "width": 537,
+      "height": 43,
+      "reqwidth": 365,
+      "reqheight": 43,
+      "text": "Heard: Привет, это проверка."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 167,
+      "width": 537,
+      "height": 80,
+      "reqwidth": 537,
+      "reqheight": 80,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+   },
+   "output": {
+    "placed": {
+     "x": 1941,
+     "y": 1095,
+     "width": 591,
+     "height": 449
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 591,
+      "height": 449,
+      "reqwidth": 591,
+      "reqheight": 449
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 585,
+      "height": 443,
+      "reqwidth": 585,
+      "reqheight": 443
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 557,
+      "height": 51,
+      "reqwidth": 278,
+      "reqheight": 51,
+      "text": "Voice Input Ready"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 557,
+      "height": 40,
+      "reqwidth": 406,
+      "reqheight": 40,
+      "text": "Action: paste + clipboard"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 116,
+      "width": 557,
+      "height": 228,
+      "reqwidth": 557,
+      "reqheight": 228,
+      "text": "Heard: Проверка длинного текста: приложение записывает голос, распознаёт его и вставляет результат в активное окно, а во всплывающем окне показывает сокращённую версию, чтобы можно было убедиться, что распознавание прошло..."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 352,
+      "width": 557,
+      "height": 80,
+      "reqwidth": 537,
+      "reqheight": 80,
+      "text": "Text sent to the active window and copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "placed": {
+     "x": 2008,
+     "y": 1329,
+     "width": 524,
+     "height": 215
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 524,
+      "height": 215,
+      "reqwidth": 524,
+      "reqheight": 215
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 518,
+      "height": 209,
+      "reqwidth": 518,
+      "reqheight": 209
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 490,
+      "height": 51,
+      "reqwidth": 275,
+      "reqheight": 51,
+      "text": "Voice Input Failed"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 490,
+      "height": 40,
+      "reqwidth": 310,
+      "reqheight": 40,
+      "text": "Action: voice-input"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 118,
+      "width": 490,
+      "height": 80,
+      "reqwidth": 490,
+      "reqheight": 80,
+      "text": "The voice recording was silent. Check the selected microphone input."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Focus Lock Enabled",
+    "message": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit.",
+    "ok": true,
+    "subject_label": "Feature",
+    "subject": "focus-lock",
+    "detail": "Auto-enabled on startup."
+   },
+   "output": {
+    "placed": {
+     "x": 1956,
+     "y": 1243,
+     "width": 576,
+     "height": 301
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 576,
+      "height": 301,
+      "reqwidth": 576,
+      "reqheight": 301
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 570,
+      "height": 295,
+      "reqwidth": 570,
+      "reqheight": 295
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 542,
+      "height": 51,
+      "reqwidth": 297,
+      "reqheight": 51,
+      "text": "Focus Lock Enabled"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 542,
+      "height": 40,
+      "reqwidth": 310,
+      "reqheight": 40,
+      "text": "Feature: focus-lock"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 116,
+      "width": 542,
+      "height": 43,
+      "reqwidth": 304,
+      "reqheight": 43,
+      "text": "Auto-enabled on startup."
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 167,
+      "width": 542,
+      "height": 117,
+      "reqwidth": 542,
+      "reqheight": 117,
+      "text": "Protection was already active from a previous session. This run adopted it and will restore it cleanly on exit."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Screenshot Saved",
+    "message": "Image saved. File path copied to clipboard.",
+    "ok": true,
+    "subject_label": "File",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1264,
+     "width": 600,
+     "height": 280
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 280,
+      "reqwidth": 600,
+      "reqheight": 280
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 274,
+      "reqwidth": 594,
+      "reqheight": 274
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 51,
+      "reqwidth": 268,
+      "reqheight": 51,
+      "text": "Screenshot Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 566,
+      "height": 142,
+      "reqwidth": 566,
+      "reqheight": 142,
+      "text": "File: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000\\screenshot.png"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 220,
+      "width": 566,
+      "height": 43,
+      "reqwidth": 516,
+      "reqheight": 43,
+      "text": "Image saved. File path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "Recording Saved",
+    "message": "GIF, MP4 and frame grid saved. Folder path copied to clipboard.",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "placed": {
+     "x": 1932,
+     "y": 1159,
+     "width": 600,
+     "height": 385
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 600,
+      "height": 385,
+      "reqwidth": 600,
+      "reqheight": 385
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 594,
+      "height": 379,
+      "reqwidth": 594,
+      "reqheight": 379
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 566,
+      "height": 51,
+      "reqwidth": 258,
+      "reqheight": 51,
+      "text": "Recording Saved"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 70,
+      "width": 566,
+      "height": 210,
+      "reqwidth": 566,
+      "reqheight": 210,
+      "text": "Folder: C:\\Users\\user\\Documents\\records\\screenshot_edited_20260101_120000_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 288,
+      "width": 566,
+      "height": 80,
+      "reqwidth": 518,
+      "reqheight": 80,
+      "text": "GIF, MP4 and frame grid saved. Folder path copied to clipboard."
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "T",
+    "message": "m",
+    "ok": true
+   },
+   "output": {
+    "placed": {
+     "x": 2469,
+     "y": 1406,
+     "width": 63,
+     "height": 138
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 63,
+      "height": 138,
+      "reqwidth": 63,
+      "reqheight": 138
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 57,
+      "height": 132,
+      "reqwidth": 57,
+      "reqheight": 132
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 29,
+      "height": 51,
+      "reqwidth": 25,
+      "reqheight": 51,
+      "text": "T"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 78,
+      "width": 29,
+      "height": 43,
+      "reqwidth": 29,
+      "reqheight": 43,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "dpi": 192,
+    "title": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column",
+    "message": "m",
+    "ok": false
+   },
+   "output": {
+    "placed": {
+     "x": 607,
+     "y": 1406,
+     "width": 1925,
+     "height": 138
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 1925,
+      "height": 138,
+      "reqwidth": 1925,
+      "reqheight": 138
+     },
+     {
+      "class": "Frame",
+      "x": 3,
+      "y": 3,
+      "width": 1919,
+      "height": 132,
+      "reqwidth": 1919,
+      "reqheight": 132
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 15,
+      "width": 1891,
+      "height": 51,
+      "reqwidth": 1891,
+      "reqheight": 51,
+      "text": "A title that is much longer than usual is never wrapped and simply makes the whole popup wider than the 560 px text column"
+     },
+     {
+      "class": "Label",
+      "x": 17,
+      "y": 78,
+      "width": 1891,
+      "height": 43,
+      "reqwidth": 29,
+      "reqheight": 43,
+      "text": "m"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 192,
+    "mode": "voice",
+    "device_label": "Microphone (USB Audio) · MME"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1240,
+     "width": 356,
+     "height": 220
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 220,
+      "reqwidth": 356,
+      "reqheight": 220
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 216,
+      "reqwidth": 352,
+      "reqheight": 216
+     },
+     {
+      "class": "Label",
+      "x": 52,
+      "y": 10,
+      "width": 252,
+      "height": 46,
+      "reqwidth": 252,
+      "reqheight": 46,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 37,
+      "y": 60,
+      "width": 282,
+      "height": 70,
+      "reqwidth": 282,
+      "reqheight": 70,
+      "text": "Microphone (USB Audio) · MME"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 136,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 192,
+    "mode": "command",
+    "device_label": "system default"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1272,
+     "width": 356,
+     "height": 188
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 188,
+      "reqwidth": 356,
+      "reqheight": 188
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 184,
+      "reqwidth": 352,
+      "reqheight": 184
+     },
+     {
+      "class": "Label",
+      "x": 19,
+      "y": 10,
+      "width": 318,
+      "height": 46,
+      "reqwidth": 318,
+      "reqheight": 46,
+      "text": "● Recording command"
+     },
+     {
+      "class": "Label",
+      "x": 97,
+      "y": 60,
+      "width": 162,
+      "height": 38,
+      "reqwidth": 162,
+      "reqheight": 38,
+      "text": "system default"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 104,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 192,
+    "mode": "voice",
+    "device_label": null
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1316,
+     "width": 356,
+     "height": 144
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 144,
+      "reqwidth": 356,
+      "reqheight": 144
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 140,
+      "reqwidth": 352,
+      "reqheight": 140
+     },
+     {
+      "class": "Label",
+      "x": 52,
+      "y": 10,
+      "width": 252,
+      "height": 46,
+      "reqwidth": 252,
+      "reqheight": 46,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 60,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "dpi": 192,
+    "mode": "voice",
+    "device_label": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+   },
+   "output": {
+    "placed": {
+     "x": 1102,
+     "y": 1208,
+     "width": 356,
+     "height": 252
+    },
+    "window_bits": {
+     "style": "0x86000008",
+     "ex_style": "0x08000088",
+     "visible": false
+    },
+    "children": [
+     {
+      "class": "Frame",
+      "x": 0,
+      "y": 0,
+      "width": 356,
+      "height": 252,
+      "reqwidth": 356,
+      "reqheight": 252
+     },
+     {
+      "class": "Frame",
+      "x": 2,
+      "y": 2,
+      "width": 352,
+      "height": 248,
+      "reqwidth": 352,
+      "reqheight": 248
+     },
+     {
+      "class": "Label",
+      "x": 52,
+      "y": 10,
+      "width": 252,
+      "height": 46,
+      "reqwidth": 252,
+      "reqheight": 46,
+      "text": "● Recording voice"
+     },
+     {
+      "class": "Label",
+      "x": 30,
+      "y": 60,
+      "width": 295,
+      "height": 102,
+      "reqwidth": 295,
+      "reqheight": 102,
+      "text": "Microphone Array (Intel® Smart Sound Technology) · Windows DirectSound"
+     },
+     {
+      "class": "Canvas",
+      "x": 18,
+      "y": 168,
+      "width": 320,
+      "height": 72,
+      "reqwidth": 320,
+      "reqheight": 72
+     }
+    ]
+   }
+  }
+ ]
+}

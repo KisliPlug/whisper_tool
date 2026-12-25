@@ -2,23 +2,26 @@
 # Whisper Screen Tools - config
 # ============================================
 
+# Names of keys: f1 to f24, scroll lock, pause, insert, caps lock, num lock, left/right ctrl,
+# left/right alt, left/right shift. In front of them ctrl+, alt+, shift+ and win+ are possible,
+# for example "ctrl+alt+pause". The program in front sees the key as well.
+
 # Voice typing. Hold to record, release to transcribe and paste.
 hotkey: "f21"
 
 # Voice command. Hold to record a command, release to execute it.
 # Currently supported: "task kill <name>".
-# See app/commands.py for aliases and command parser logic.
 command_hotkey: "f19"
 
 # Language forced during command recognition.
 # English usually works best for app/process names.
 command_language: "en"
 
-# Focus-steal lock. Tap once to block foreground focus stealing;
-# tap again to restore the previous Windows timeout.
+# Focus lock: other programs cannot push themselves in front of you.
+# Each tap switches it on or off.
 focus_lock_hotkey: "ctrl+f17"
 
-# Auto-enable focus lock on startup.
+# Whether the focus lock is on from the start.
 focus_lock_auto_enable: true
 
 # Voice recognition language.
@@ -34,12 +37,12 @@ allowed_languages:
 # falls back to the Windows default and then to any working microphone, and
 # the recording indicator shows which one is live.
 # Use null to follow the Windows default input device.
-# Run `python main.py --list-input-devices` to see the microphones.
+# Run `bin\whisper-tool.exe --list-input-devices` to see the microphones (Linux: `bin/whisper-tool`).
 # An integer index or a name substring both work, for example:
 # input_device: 12
 # input_device: "Microphone Array"
-# NOTE: prefer a name substring over a numeric index — PortAudio indexes
-# reshuffle on this machine whenever Bluetooth headsets connect/disconnect.
+# NOTE: prefer a name substring over a numeric index, because the numbers
+# change whenever a Bluetooth headset connects or disconnects.
 # The tray's Microphone menu overrides this at runtime (no restart) via
 # %LOCALAPPDATA%\WhisperScreenTools\whisper.input_device; its
 # "Use config.yaml" entry comes back to this setting.
@@ -65,19 +68,23 @@ input_keepalive_ms: 15000
 #   │ CPU laptop (fast)    │ small      │ int8         │ 1         │ ~1x      │
 #   │ CPU laptop (quality) │ small      │ int8         │ 5         │ ~3x slow │
 #   │ CPU + medium         │ medium     │ int8         │ 1         │ ~3x slow │
-#   │ NVIDIA GPU (fast)    │ medium     │ float16      │ 5         │ GPU-fast │
-#   │ NVIDIA GPU (best)    │ large-v3   │ float16      │ 5         │ best     │
+#   │ NVIDIA GPU (as here) │ turbo      │ float16      │ 1         │ GPU-fast │
+#   │ NVIDIA GPU (legacy)  │ medium     │ float16      │ 5         │ ~2x slow │
 #   └──────────────────────┴────────────┴──────────────┴───────────┴──────────┘
 #
 # Russian/multilingual notes:
 #   - `tiny`, `base` — bad for Russian; skip.
 #   - `small`        — decent for short phrases; good CPU pick.
 #   - `medium`       — best CPU/quality balance if you can afford the wait.
+#   - `large-v3-turbo` (alias `turbo`) — best on a GPU. On RTX A3000 (FLEURS, 12 ru/en clips)
+#                      it was ~2x faster than medium/beam 5 and cut WER
+#                      ru 20.6% -> 8.4%, en 33.3% -> 14.7%. Slow on CPU.
 #   - `large-v3`     — only viable on CUDA GPU.
 
-# Model size: tiny | base | small | medium | large-v3
-# Each step up is ~3x slower + larger memory.
-model_size: "medium"
+# Model size: tiny | base | small | medium | large-v3-turbo | large-v3
+# From tiny to medium each step is ~3x slower and needs more memory.
+# large-v3-turbo is faster than medium, but only on a GPU.
+model_size: "large-v3-turbo"
 
 # Compute device: auto | cuda | cpu
 # "auto" → cuda if available, else cpu.
@@ -85,16 +92,16 @@ device: "auto"
 
 # Inference precision.
 #   CPU options:  int8 (fastest), float32 (slower, slightly more accurate)
-#   GPU options:  float16 (default), int8_float16 (memory-light), float32
-# NOTE: float16 on CPU silently falls back to float32 in ctranslate2 — set
-# int8 explicitly when running on CPU.
+#   GPU options:  float16 (exact), int8_float16 (memory-light)
+# float16 on a CPU means int8.
 compute_type: "float16"
 
 # Beam search width.
 #   1   = greedy decode, fastest, ~95% of beam-5 quality on clean audio.
-#   5   = default beam, slow but slightly more robust on noisy input.
-# Bump back to 5 if you start seeing dropped words.
-beam_size: 5
+#   5   = wide search, slow but slightly more robust on noisy input.
+# Bump back to 5 if you start seeing dropped words (with turbo, beam 5 gave
+# the same WER on the benchmark and was ~20% slower).
+beam_size: 1
 
 # Audio sample rate in Hz. Whisper expects 16000.
 sample_rate: 16000
@@ -102,10 +109,7 @@ sample_rate: 16000
 # Minimum recording duration in seconds.
 min_duration: 0.5
 
-# Streaming transcription interval in seconds.
-stream_interval: 2.0
-
-# Beep on recording start/stop.
+# Beeps of dictation and voice commands. The screen tools always beep.
 sound_feedback: true
 
 # Text insertion method: clipboard or typing.
@@ -138,12 +142,12 @@ screen:
   screenshot_hotkey: "f17"
 
   # Tap once, select a region, open the image annotator.
-  # Tap again while the annotator is open to commit and close.
+  # Tapping again opens another one.
   screenshot_edit_hotkey: "f18"
 
   # Video frame rate.
   video_fps: 15
 
-  # Output root. Every capture gets a timestamped subfolder.
-  # activity.log lives directly in this directory.
+  # Output folder. Videos and screenshots get a subfolder each, with the time in
+  # its name. The pictures of "Save as PNG" and activity.log lie directly in it.
   output_dir: "~/Documents/records"

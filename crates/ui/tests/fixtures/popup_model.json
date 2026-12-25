@@ -1,0 +1,1667 @@
+{
+ "function": "CommandNotifier.show_event -> _show_popup_window",
+ "source": "app/notifier.py:178-190, 262-352",
+ "note": "Fake screen 1920x1080, fake requested size 420x150. Fonts are [family, points, weight].",
+ "cases": [
+  {
+   "input": {
+    "title": "Voice Input Ready",
+    "message": "Text sent to the active window and copied to clipboard.",
+    "ok": true,
+    "subject_label": "Action",
+    "subject": "paste + clipboard",
+    "detail": "Heard: Привет, это проверка диктовки."
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Voice Input Ready",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Action: paste + clipboard",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Heard: Привет, это проверка диктовки.",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#4b5563",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             6,
+             0
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Text sent to the active window and copied to clipboard.",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Voice Input Failed",
+    "message": "The voice recording was silent. Check the selected microphone input.",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "voice-input"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#dc2626"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#dc2626"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#dc2626",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#fee2e2"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Voice Input Failed",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Action: voice-input",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "The voice recording was silent. Check the selected microphone input.",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Only a title and a message",
+    "message": "body",
+    "ok": true
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Only a title and a message",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "body",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Subject without a label",
+    "message": "body",
+    "ok": true,
+    "subject": "bare subject"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Subject without a label",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "bare subject",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "body",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Label without a subject is dropped",
+    "message": "body",
+    "ok": false,
+    "subject_label": "Action"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#dc2626"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#dc2626"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#dc2626",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#fee2e2"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Label without a subject is dropped",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "body",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Empty strings are dropped",
+    "message": "body",
+    "ok": false,
+    "subject_label": "Action",
+    "subject": "",
+    "detail": ""
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#dc2626"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#dc2626"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#dc2626",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#fee2e2"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Empty strings are dropped",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "body",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Empty label prints the bare subject",
+    "message": "body",
+    "ok": true,
+    "subject_label": "",
+    "subject": "value"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Empty label prints the bare subject",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "value",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "body",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Empty message still gets its own row",
+    "message": "",
+    "ok": true
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Empty message still gets its own row",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Endpoint Check Failed",
+    "message": "No response from endpoint.",
+    "ok": false,
+    "subject_label": "Endpoint",
+    "subject": "example",
+    "detail": "https://example.invalid/health",
+    "ttl_ms": 8000
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#dc2626"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      8000,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#dc2626"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#dc2626",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#fee2e2"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Endpoint Check Failed",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Endpoint: example",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "https://example.invalid/health",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#4b5563",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             6,
+             0
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "No response from endpoint.",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#fee2e2",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "title": "Long unbroken subject",
+    "message": "line one\nline two",
+    "ok": true,
+    "subject_label": "Folder",
+    "subject": "C:\\Users\\user\\Documents\\records\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "calls": [
+     [
+      "Toplevel"
+     ],
+     [
+      "withdraw"
+     ],
+     [
+      "overrideredirect",
+      true
+     ],
+     [
+      "attributes",
+      "-topmost",
+      true
+     ],
+     [
+      "configure",
+      {
+       "bg": "#16a34a"
+      }
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_stamp_noactivate"
+     ],
+     [
+      "update_idletasks"
+     ],
+     [
+      "_show_noactivate_at",
+      1472,
+      874,
+      420,
+      150
+     ],
+     [
+      "after",
+      4200,
+      "_destroy_popup_window"
+     ]
+    ],
+    "window": {
+     "class": "Toplevel",
+     "options": {
+      "bg": "#16a34a"
+     },
+     "pack": null,
+     "bindings": [
+      "<Button-1>"
+     ],
+     "children": [
+      {
+       "class": "Frame",
+       "options": {
+        "bg": "#16a34a",
+        "padx": 3,
+        "pady": 3
+       },
+       "pack": {
+        "fill": "both",
+        "expand": true
+       },
+       "bindings": [
+        "<Button-1>"
+       ],
+       "children": [
+        {
+         "class": "Frame",
+         "options": {
+          "bg": "#dcfce7"
+         },
+         "pack": {
+          "fill": "both",
+          "expand": true
+         },
+         "bindings": [
+          "<Button-1>"
+         ],
+         "children": [
+          {
+           "class": "Label",
+           "options": {
+            "text": "Long unbroken subject",
+            "font": [
+             "Segoe UI",
+             12,
+             "bold"
+            ],
+            "fg": "#15803d",
+            "bg": "#dcfce7",
+            "anchor": "w"
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             12,
+             4
+            ]
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "Folder: C:\\Users\\user\\Documents\\records\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "font": [
+             "Consolas",
+             11,
+             "bold"
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14
+           },
+           "bindings": [],
+           "children": []
+          },
+          {
+           "class": "Label",
+           "options": {
+            "text": "line one\nline two",
+            "font": [
+             "Segoe UI",
+             10
+            ],
+            "fg": "#111827",
+            "bg": "#dcfce7",
+            "anchor": "w",
+            "justify": "left",
+            "wraplength": 560
+           },
+           "pack": {
+            "fill": "x",
+            "padx": 14,
+            "pady": [
+             8,
+             14
+            ]
+           },
+           "bindings": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

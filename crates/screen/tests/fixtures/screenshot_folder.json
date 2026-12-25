@@ -1,0 +1,249 @@
+{
+ "function": "ScreenController._write_screenshot_folder",
+ "source": "app/screen/controller.py:594-607",
+ "notes": "Bytes as written on Windows: text mode turns every LF into CRLF, there is no trailing newline. Key order is the input order.",
+ "cases": [
+  {
+   "input": {
+    "metadata": null,
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "screenshot.png"
+    ],
+    "annotations_json_b64": null
+   }
+  },
+  {
+   "input": {
+    "metadata": null,
+    "edit": false,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_20260304_050607",
+    "saved_paths": [
+     "screenshot_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "screenshot.png"
+    ],
+    "annotations_json_b64": null
+   }
+  },
+  {
+   "input": {
+    "metadata": {},
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "e30="
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "version": 1,
+     "notes": []
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAidmVyc2lvbiI6IDEsDQogICJub3RlcyI6IFtdDQp9"
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "z": 1,
+     "a": 2,
+     "m": {
+      "y": [],
+      "b": {}
+     }
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAieiI6IDEsDQogICJhIjogMiwNCiAgIm0iOiB7DQogICAgInkiOiBbXSwNCiAgICAiYiI6IHt9DQogIH0NCn0="
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "text": "Привет, \"мир\"\\ / 日本語 😀",
+     "tab": "a\tb",
+     "nl": "a\nb\r\nc"
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAidGV4dCI6ICLQn9GA0LjQstC10YIsIFwi0LzQuNGAXCJcXCAvIOaXpeacrOiqniDwn5iAIiwNCiAgInRhYiI6ICJhXHRiIiwNCiAgIm5sIjogImFcbmJcclxuYyINCn0="
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "controls": "\u0000\u0001\u001f  "
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAiY29udHJvbHMiOiAiXHUwMDAwXHUwMDAxXHUwMDFmf8KA4oCo4oCpIg0KfQ=="
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "numbers": [
+      0,
+      -0.0,
+      1.0,
+      12.5,
+      0.1,
+      1e-05,
+      1e-07,
+      1e+16,
+      1e+22,
+      123456789012345678901234567890,
+      1.7976931348623157e+308
+     ]
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAibnVtYmVycyI6IFsNCiAgICAwLA0KICAgIC0wLjAsDQogICAgMS4wLA0KICAgIDEyLjUsDQogICAgMC4xLA0KICAgIDFlLTA1LA0KICAgIDFlLTA3LA0KICAgIDFlKzE2LA0KICAgIDFlKzIyLA0KICAgIDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MCwNCiAgICAxLjc5NzY5MzEzNDg2MjMxNTdlKzMwOA0KICBdDQp9"
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "flags": [
+      true,
+      false,
+      null
+     ]
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAiZmxhZ3MiOiBbDQogICAgdHJ1ZSwNCiAgICBmYWxzZSwNCiAgICBudWxsDQogIF0NCn0="
+   }
+  },
+  {
+   "input": {
+    "metadata": {
+     "version": 1,
+     "image": "screenshot.png",
+     "size": {
+      "width": 640,
+      "height": 360
+     },
+     "coordinate_space": "screenshot_pixels",
+     "notes": [
+      {
+       "id": 1,
+       "name": "Note 1",
+       "text": "",
+       "items": [
+        {
+         "type": "rect",
+         "color": "#ff0033",
+         "width": 4,
+         "box": [
+          10,
+          20.5,
+          30,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "edit": true,
+    "stamp": "20260304_050607"
+   },
+   "output": {
+    "folder": "screenshot_edited_20260304_050607",
+    "saved_paths": [
+     "screenshot_edited_20260304_050607/screenshot.png"
+    ],
+    "files": [
+     "annotations.json",
+     "screenshot.png"
+    ],
+    "annotations_json_b64": "ew0KICAidmVyc2lvbiI6IDEsDQogICJpbWFnZSI6ICJzY3JlZW5zaG90LnBuZyIsDQogICJzaXplIjogew0KICAgICJ3aWR0aCI6IDY0MCwNCiAgICAiaGVpZ2h0IjogMzYwDQogIH0sDQogICJjb29yZGluYXRlX3NwYWNlIjogInNjcmVlbnNob3RfcGl4ZWxzIiwNCiAgIm5vdGVzIjogWw0KICAgIHsNCiAgICAgICJpZCI6IDEsDQogICAgICAibmFtZSI6ICJOb3RlIDEiLA0KICAgICAgInRleHQiOiAiIiwNCiAgICAgICJpdGVtcyI6IFsNCiAgICAgICAgew0KICAgICAgICAgICJ0eXBlIjogInJlY3QiLA0KICAgICAgICAgICJjb2xvciI6ICIjZmYwMDMzIiwNCiAgICAgICAgICAid2lkdGgiOiA0LA0KICAgICAgICAgICJib3giOiBbDQogICAgICAgICAgICAxMCwNCiAgICAgICAgICAgIDIwLjUsDQogICAgICAgICAgICAzMCwNCiAgICAgICAgICAgIDQwDQogICAgICAgICAgXQ0KICAgICAgICB9DQogICAgICBdDQogICAgfQ0KICBdDQp9"
+   }
+  }
+ ]
+}

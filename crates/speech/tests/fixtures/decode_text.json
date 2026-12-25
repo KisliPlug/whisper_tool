@@ -1,0 +1,195 @@
+{
+ "function": "Transcriber._decode",
+ "note": "info_language is what the engine reports when language is null",
+ "cases": [
+  {
+   "input": {
+    "segments": [],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " Hello."
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "Hello.",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " Hello.",
+     " How are you?"
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "Hello. How are you?",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " Привет, мир.",
+     " Как дела?"
+    ],
+    "language": "ru",
+    "info_language": null
+   },
+   "output": {
+    "text": "Привет, мир. Как дела?",
+    "language": "ru"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     "",
+     " ",
+     "\n"
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " one",
+     "",
+     "  ",
+     " two "
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "one two",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " padded ",
+     "　wide　"
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "padded wide",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " keeps  inner   spaces "
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "keeps  inner   spaces",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " line\nbreak "
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "line\nbreak",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " ...",
+     " -"
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "... -",
+    "language": "en"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " hola"
+    ],
+    "language": null,
+    "info_language": "es"
+   },
+   "output": {
+    "text": "hola",
+    "language": "es"
+   }
+  },
+  {
+   "input": {
+    "segments": [],
+    "language": null,
+    "info_language": "es"
+   },
+   "output": {
+    "text": "",
+    "language": "es"
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " x"
+    ],
+    "language": null,
+    "info_language": null
+   },
+   "output": {
+    "text": "x",
+    "language": null
+   }
+  },
+  {
+   "input": {
+    "segments": [
+     " 100 %",
+     " (note)",
+     " ♪ la la ♪"
+    ],
+    "language": "en",
+    "info_language": null
+   },
+   "output": {
+    "text": "100 % (note) ♪ la la ♪",
+    "language": "en"
+   }
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "function": "export_frame_grid (file)",
+ "source": "app/screen/exporter.py:67-102",
+ "notes": "Written with Pillow's default compression level, unlike screenshots. Probes sit away from the label text.",
+ "cases": [
+  {
+   "name": "three small frames, no scaling",
+   "input": {
+    "formula": "gradient(width, height, shift) in gen_images.py",
+    "frame_count": 3,
+    "fps": 15,
+    "width": 90,
+    "height": 60
+   },
+   "output": {
+    "canvas": [
+     360,
+     180
+    ],
+    "ihdr": {
+     "width": 360,
+     "height": 180,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      5574
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "probe_pixels_bottom_right_of_each_cell": [
+     {
+      "x": 87,
+      "y": 57,
+      "rgb": [
+       15,
+       229,
+       208
+      ],
+      "used": true
+     },
+     {
+      "x": 177,
+      "y": 57,
+      "rgb": [
+       75,
+       229,
+       208
+      ],
+      "used": true
+     },
+     {
+      "x": 267,
+      "y": 57,
+      "rgb": [
+       135,
+       229,
+       208
+      ],
+      "used": true
+     },
+     {
+      "x": 357,
+      "y": 57,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 87,
+      "y": 117,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 177,
+      "y": 117,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 267,
+      "y": 117,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 357,
+      "y": 117,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 87,
+      "y": 177,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 177,
+      "y": 177,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 267,
+      "y": 177,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     },
+     {
+      "x": 357,
+      "y": 177,
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "used": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fourteen frames, scaled down",
+   "input": {
+    "formula": "gradient(width, height, shift) in gen_images.py",
+    "frame_count": 14,
+    "fps": 10,
+    "width": 700,
+    "height": 100
+   },
+   "output": {
+    "canvas": [
+     2400,
+     255
+    ],
+    "ihdr": {
+     "width": 2400,
+     "height": 255,
+     "bit_depth": 8,
+     "color_type": 2,
+     "compression": 0,
+     "filter": 0,
+     "interlace": 0
+    },
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      13781
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "probe_pixels_bottom_right_of_each_cell": [
+     {
+      "x": 597,
+      "y": 82,
+      "rgb": [
+       125,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1197,
+      "y": 82,
+      "rgb": [
+       132,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1797,
+      "y": 82,
+      "rgb": [
+       139,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 2397,
+      "y": 82,
+      "rgb": [
+       146,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 597,
+      "y": 167,
+      "rgb": [
+       153,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1197,
+      "y": 167,
+      "rgb": [
+       160,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1797,
+      "y": 167,
+      "rgb": [
+       174,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 2397,
+      "y": 167,
+      "rgb": [
+       181,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 597,
+      "y": 252,
+      "rgb": [
+       188,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1197,
+      "y": 252,
+      "rgb": [
+       195,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 1797,
+      "y": 252,
+      "rgb": [
+       202,
+       228,
+       126
+      ],
+      "used": true
+     },
+     {
+      "x": 2397,
+      "y": 252,
+      "rgb": [
+       216,
+       228,
+       126
+      ],
+      "used": true
+     }
+    ]
+   }
+  }
+ ]
+}

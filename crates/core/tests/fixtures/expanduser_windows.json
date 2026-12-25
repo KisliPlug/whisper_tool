@@ -1,0 +1,27 @@
+{
+  "function": "str(pathlib.Path(x).expanduser())",
+  "environment": {
+    "USERPROFILE": "C:\\Users\\tester",
+    "USERNAME": "tester"
+  },
+  "cases": [
+    {"input": "~/Documents/records", "output": {"ok": true, "path": "C:\\Users\\tester\\Documents\\records"}},
+    {"input": "~\\Documents\\records", "output": {"ok": true, "path": "C:\\Users\\tester\\Documents\\records"}},
+    {"input": "~", "output": {"ok": true, "path": "C:\\Users\\tester"}},
+    {"input": "~/", "output": {"ok": true, "path": "C:\\Users\\tester"}},
+    {"input": "D:/records", "output": {"ok": true, "path": "D:\\records"}},
+    {"input": "D:\\records", "output": {"ok": true, "path": "D:\\records"}},
+    {"input": "records", "output": {"ok": true, "path": "records"}},
+    {"input": "./records", "output": {"ok": true, "path": "records"}},
+    {"input": "records/~", "output": {"ok": true, "path": "records\\~"}},
+    {"input": "/records", "output": {"ok": true, "path": "\\records"}},
+    {"input": "~tester/x", "output": {"ok": true, "path": "C:\\Users\\tester\\x"}},
+    {"input": "~other/x", "output": {"ok": true, "path": "C:\\Users\\other\\x"}},
+    {"input": "$HOME/x", "output": {"ok": true, "path": "$HOME\\x"}},
+    {"input": "%USERPROFILE%\\x", "output": {"ok": true, "path": "%USERPROFILE%\\x"}},
+    {"input": "", "output": {"ok": true, "path": "."}},
+    {"input": "~/Документы/a b", "output": {"ok": true, "path": "C:\\Users\\tester\\Документы\\a b"}},
+    {"input": "C:~/x", "output": {"ok": true, "path": "C:~\\x"}},
+    {"input": "\\\\server\\share\\x", "output": {"ok": true, "path": "\\\\server\\share\\x"}}
+  ]
+}

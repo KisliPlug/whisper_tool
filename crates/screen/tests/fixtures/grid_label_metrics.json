@@ -1,0 +1,247 @@
+{
+ "function": "_load_font / ImageDraw.text metrics",
+ "source": "app/screen/exporter.py:52-64,91-101",
+ "notes": "font_px is pixels per em. The anchor is the left end of the ascender line: baseline y = y + ascent. Allow 1 px of difference for another rasteriser.",
+ "cases": [
+  {
+   "input": {
+    "font_px": 14,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 13,
+    "descent": 3,
+    "ink_box_from_anchor": [
+     0,
+     2,
+     99,
+     13
+    ],
+    "advance": 99.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 15,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 14,
+    "descent": 4,
+    "ink_box_from_anchor": [
+     0,
+     3,
+     101,
+     14
+    ],
+    "advance": 101.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 16,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 15,
+    "descent": 4,
+    "ink_box_from_anchor": [
+     0,
+     3,
+     109,
+     15
+    ],
+    "advance": 109.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 18,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 17,
+    "descent": 4,
+    "ink_box_from_anchor": [
+     0,
+     4,
+     125,
+     17
+    ],
+    "advance": 125.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 19,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 18,
+    "descent": 5,
+    "ink_box_from_anchor": [
+     0,
+     4,
+     134,
+     18
+    ],
+    "advance": 134.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 20,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 19,
+    "descent": 5,
+    "ink_box_from_anchor": [
+     0,
+     4,
+     140,
+     19
+    ],
+    "advance": 140.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 22,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 20,
+    "descent": 5,
+    "ink_box_from_anchor": [
+     0,
+     4,
+     150,
+     20
+    ],
+    "advance": 150.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 25,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 23,
+    "descent": 6,
+    "ink_box_from_anchor": [
+     0,
+     5,
+     175,
+     23
+    ],
+    "advance": 175.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 30,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 28,
+    "descent": 7,
+    "ink_box_from_anchor": [
+     0,
+     6,
+     209,
+     28
+    ],
+    "advance": 209.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 38,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 35,
+    "descent": 9,
+    "ink_box_from_anchor": [
+     0,
+     8,
+     264,
+     35
+    ],
+    "advance": 264.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 54,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 49,
+    "descent": 12,
+    "ink_box_from_anchor": [
+     0,
+     10,
+     374,
+     49
+    ],
+    "advance": 374.0
+   }
+  },
+  {
+   "input": {
+    "font_px": 80,
+    "text": "12/12  t=59.93s"
+   },
+   "output": {
+    "font_file": "arial.ttf",
+    "family": "Arial",
+    "style": "Regular",
+    "ascent": 73,
+    "descent": 17,
+    "ink_box_from_anchor": [
+     0,
+     14,
+     557,
+     74
+    ],
+    "advance": 557.0
+   }
+  }
+ ]
+}

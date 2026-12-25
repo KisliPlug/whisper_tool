@@ -1,0 +1,5 @@
+screen:
+  enabled: false
+  video_fps: 30
+screen:
+  video_fps: 20

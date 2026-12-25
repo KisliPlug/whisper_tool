@@ -1,0 +1,6 @@
+base: &base
+  video_fps: 7
+  enabled: false
+screen:
+  <<: *base
+  enabled: true

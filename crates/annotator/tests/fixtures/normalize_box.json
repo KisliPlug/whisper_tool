@@ -1,0 +1,91 @@
+{
+ "function": "normalizeBox(box)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Turns negative width or height into a positive box.",
+ "cases": [
+  {
+   "input": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 20
+   },
+   "output": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 20
+   }
+  },
+  {
+   "input": {
+    "x": 10,
+    "y": 20,
+    "w": -10,
+    "h": -20
+   },
+   "output": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 20
+   }
+  },
+  {
+   "input": {
+    "x": 10,
+    "y": 20,
+    "w": -30,
+    "h": 5
+   },
+   "output": {
+    "x": -20,
+    "y": 20,
+    "w": 30,
+    "h": 5
+   }
+  },
+  {
+   "input": {
+    "x": -5,
+    "y": -5,
+    "w": 3,
+    "h": -8
+   },
+   "output": {
+    "x": -5,
+    "y": -13,
+    "w": 3,
+    "h": 8
+   }
+  },
+  {
+   "input": {
+    "x": 1.5,
+    "y": 2.5,
+    "w": -0.5,
+    "h": 0
+   },
+   "output": {
+    "x": 1,
+    "y": 2.5,
+    "w": 0.5,
+    "h": 0
+   }
+  },
+  {
+   "input": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "output": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ ]
+}

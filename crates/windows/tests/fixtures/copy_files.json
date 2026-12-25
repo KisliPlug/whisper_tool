@@ -1,0 +1,462 @@
+{
+ "function": "app.platform._clipboard_files_win.copy_files",
+ "revision": "f7e34b7",
+ "notes": "str(WindowsPath) turns / into \\ before serializing. An EmptyClipboard failure is ignored.",
+ "cases": [
+  {
+   "input": {
+    "paths": [
+     "C:\\a\\b.png"
+    ],
+    "fail_in": null,
+    "last_error": 0
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "140000000000000000000000000000000100000043003a005c0061005c0062002e0070006e00670000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       44
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ok": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       15,
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png",
+     "C:\\b.png"
+    ],
+    "fail_in": null,
+    "last_error": 0
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "140000000000000000000000000000000100000043003a005c0061002e0070006e006700000043003a005c0062002e0070006e00670000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       58
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ok": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       15,
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [],
+    "fail_in": null,
+    "last_error": 0
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "14000000000000000000000000000000010000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       22
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ok": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       15,
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png"
+    ],
+    "fail_in": "GlobalAlloc",
+    "last_error": 8
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "winerror": 8
+     }
+    },
+    "payload_hex": null,
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       40
+      ],
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png"
+    ],
+    "fail_in": "GlobalLock",
+    "last_error": 6
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "winerror": 6
+     }
+    },
+    "payload_hex": null,
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       40
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": false
+     },
+     {
+      "call": "GlobalFree",
+      "args": [
+       24576
+      ],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png"
+    ],
+    "fail_in": "OpenClipboard",
+    "last_error": 5
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "PermissionError",
+      "winerror": 5
+     }
+    },
+    "payload_hex": "140000000000000000000000000000000100000043003a005c0061002e0070006e00670000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       40
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": false
+     },
+     {
+      "call": "GlobalFree",
+      "args": [
+       24576
+      ],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png"
+    ],
+    "fail_in": "EmptyClipboard",
+    "last_error": 1418
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "140000000000000000000000000000000100000043003a005c0061002e0070006e00670000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       40
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ok": false
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       15,
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paths": [
+     "C:\\a.png"
+    ],
+    "fail_in": "SetClipboardData",
+    "last_error": 1418
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "winerror": 1418
+     }
+    },
+    "payload_hex": "140000000000000000000000000000000100000043003a005c0061002e0070006e00670000000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       40
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ok": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ok": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       15,
+       24576
+      ],
+      "ok": false
+     },
+     {
+      "call": "GlobalFree",
+      "args": [
+       24576
+      ],
+      "ok": true
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ok": true
+     }
+    ]
+   }
+  }
+ ]
+}

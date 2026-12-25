@@ -1,0 +1,798 @@
+{
+ "function": "finalizeDraft(draft, noteId)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "null means the draft is dropped. Pen needs 2 points; line and arrow need a length of at least 4; rect, triangle and ellipse need at least 8 x 8; text smaller than 20 in either direction becomes 280 x 120 at the start point. An item of type 'clear' is created when the ring's Clear entry was picked as a tool (defect, see the contract). The generated id is replaced by <uid>. A pen item has no fontSize key.",
+ "cases": [
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "rect",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 8,
+      "y": 8
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "rect",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "h": 8
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "rect",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 7.99,
+      "y": 8
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "rect",
+     "start": {
+      "x": 40,
+      "y": 60
+     },
+     "end": {
+      "x": 20,
+      "y": 20
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "rect",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 20,
+     "y": 20,
+     "w": 20,
+     "h": 40
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "rect",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 100,
+      "y": 0
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "triangle",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 40,
+      "y": 20
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "triangle",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "h": 20
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "triangle",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 40,
+      "y": 7
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "ellipse",
+     "start": {
+      "x": 100,
+      "y": 100
+     },
+     "end": {
+      "x": 20,
+      "y": 140
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "ellipse",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 20,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "ellipse",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 0,
+      "y": 0
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "line",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 4,
+      "y": 0
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "line",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 0,
+     "y": 0
+    },
+    "end": {
+     "x": 4,
+     "y": 0
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "line",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 3.99,
+      "y": 0
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "line",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 3,
+      "y": 3
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "line",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 0,
+     "y": 0
+    },
+    "end": {
+     "x": 3,
+     "y": 3
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "line",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 2,
+      "y": 3
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "arrow",
+     "start": {
+      "x": 60,
+      "y": 60
+     },
+     "end": {
+      "x": 20,
+      "y": 20
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "arrow",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "start": {
+     "x": 60,
+     "y": 60
+    },
+    "end": {
+     "x": 20,
+     "y": 20
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "arrow",
+     "start": {
+      "x": 5,
+      "y": 5
+     },
+     "end": {
+      "x": 5,
+      "y": 5
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 40,
+      "y": 60
+     },
+     "end": {
+      "x": 40,
+      "y": 60
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 40,
+     "y": 60,
+     "w": 280,
+     "h": 120
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 40,
+      "y": 60
+     },
+     "end": {
+      "x": 59,
+      "y": 200
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 40,
+     "y": 60,
+     "w": 280,
+     "h": 120
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 40,
+      "y": 60
+     },
+     "end": {
+      "x": 200,
+      "y": 79
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 40,
+     "y": 60,
+     "w": 280,
+     "h": 120
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 40,
+      "y": 60
+     },
+     "end": {
+      "x": 60,
+      "y": 80
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 40,
+     "y": 60,
+     "w": 20,
+     "h": 20
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 200,
+      "y": 160
+     },
+     "end": {
+      "x": 180,
+      "y": 140
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 180,
+     "y": 140,
+     "w": 20,
+     "h": 20
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "text",
+     "start": {
+      "x": 200,
+      "y": 160
+     },
+     "end": {
+      "x": 190,
+      "y": 0
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "text",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 200,
+     "y": 160,
+     "w": 280,
+     "h": 120
+    },
+    "text": ""
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "pen",
+     "points": [
+      {
+       "x": 1,
+       "y": 1
+      }
+     ],
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4
+    },
+    "noteId": 3
+   },
+   "output": null
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "pen",
+     "points": [
+      {
+       "x": 1,
+       "y": 1
+      },
+      {
+       "x": 1,
+       "y": 1
+      }
+     ],
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "pen",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "points": [
+     {
+      "x": 1,
+      "y": 1
+     },
+     {
+      "x": 1,
+      "y": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "pen",
+     "points": [
+      {
+       "x": 1.5,
+       "y": 1.25
+      },
+      {
+       "x": 9.75,
+       "y": 4
+      }
+     ],
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "pen",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "points": [
+     {
+      "x": 1.5,
+      "y": 1.25
+     },
+     {
+      "x": 9.75,
+      "y": 4
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "clear",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 40,
+      "y": 40
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": {
+    "id": "<uid>",
+    "noteId": 3,
+    "type": "clear",
+    "color": "#ff2a2a",
+    "colorName": "red",
+    "width": 4,
+    "fontSize": 20,
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "h": 40
+    }
+   }
+  },
+  {
+   "input": {
+    "draft": {
+     "id": "draft",
+     "type": "clear",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 4,
+      "y": 40
+     },
+     "color": "#ff2a2a",
+     "colorName": "red",
+     "width": 4,
+     "fontSize": 20
+    },
+    "noteId": 3
+   },
+   "output": null
+  }
+ ]
+}

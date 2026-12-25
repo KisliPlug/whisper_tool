@@ -1,0 +1,33 @@
+[package]
+name = "tool-linux"
+description = "The trigger socket, text insertion, clipboard, focus lock, sounds and notifications on Linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# A new file in `tests/` belongs into `tests/main.rs`.
+autotests = false
+
+[lib]
+doctest = false
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
+tool-core.workspace = true
+tool-os.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["net", "process"] }
+
+[dev-dependencies]
+base64 = "0.23"
+tempfile.workspace = true
+tool-fixtures.workspace = true
+
+[[test]]
+name = "all"
+path = "tests/main.rs"
+
+[lints]
+workspace = true

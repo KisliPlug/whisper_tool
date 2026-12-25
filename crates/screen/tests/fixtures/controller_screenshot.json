@@ -1,0 +1,759 @@
+{
+ "function": "ScreenController (plain screenshot)",
+ "source": "app/screen/controller.py:296-656",
+ "notes": "Ordered side effects. <OUT> is the output folder (Windows separators). perf_counter advances 12.5 ms per reading, so every logged millisecond value is synthetic. 'state' is the controller state after the event was handled.",
+ "cases": [
+  {
+   "name": "plain",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "plain cancelled",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "regions": [
+      null
+     ]
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_CANCEL  | selection aborted (mode=plain)"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "plain, folder name taken",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {},
+    "existing_folders": [
+     "screenshot_20260304_050607"
+    ]
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607_2\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607_2/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607",
+     "screenshot_20260304_050607_2"
+    ]
+   }
+  },
+  {
+   "name": "plain, capture fails",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "errors": {
+      "capture_screen": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | capture failed: boom"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Could not capture the screen: boom",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "plain",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "plain, selector crashes",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "errors": {
+      "select_region": "boom"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | handler for ev=shot_plain failed",
+      "traceback of ValueError: boom"
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "plain, region outside the snapshot",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "regions": [
+      [
+       500,
+       10,
+       50,
+       50
+      ]
+     ]
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | empty region after crop"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "The selected region was empty after cropping.",
+       "ok": false,
+       "subject_label": "Action",
+       "subject": "plain",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": []
+   }
+  },
+  {
+   "name": "plain, clipboard locked",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "errors": {
+      "clipboard": "[WinError 5] Access is denied."
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607\\screenshot.png (clipboard failed: [WinError 5] Access is denied.)"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved, Clipboard Failed",
+       "message": "Image saved, but clipboard copy failed: [WinError 5] Access is denied.",
+       "ok": false,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "plain, disk full",
+   "input": {
+    "events": [
+     "shot_plain"
+    ],
+    "script": {
+     "errors": {
+      "save_png": "[Errno 28] No space left on device"
+     }
+    },
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "ERROR",
+      "SHOT_ERROR   | save failed: [Errno 28] No space left on device"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Failed",
+       "message": "Could not save the screenshot: [Errno 28] No space left on device",
+       "ok": false,
+       "subject_label": "File",
+       "subject": "<OUT>",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [],
+    "folders": [
+     "screenshot_20260304_050607"
+    ]
+   }
+  },
+  {
+   "name": "two plain shots in one second",
+   "input": {
+    "events": [
+     "shot_plain",
+     "shot_plain"
+    ],
+    "script": {},
+    "existing_folders": []
+   },
+   "output": {
+    "trace": [
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=12 ms primary=<OUT>\\screenshot_20260304_050607\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "event",
+      "shot_plain"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_START   | mode=plain, capturing frozen snapshot for region select"
+     ],
+     [
+      "capture_screen"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_FROZEN  | 1400x600 desktop snapshot in 12 ms"
+     ],
+     [
+      "select_region",
+      "frozen",
+      {
+       "left": -1920,
+       "top": 0,
+       "width": 1400,
+       "height": 600
+      }
+     ],
+     [
+      "save_png",
+      [
+       481,
+       641,
+       3
+      ],
+      "<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "sound",
+      "shutter"
+     ],
+     [
+      "clipboard_copy",
+      "<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "log",
+      "INFO",
+      "SHOT_SAVED   | mode=plain region=641x481 files=1 encode=12 ms clip=13 ms primary=<OUT>\\screenshot_20260304_050607_2\\screenshot.png"
+     ],
+     [
+      "toast",
+      {
+       "title": "Screenshot Saved",
+       "message": "Image saved. File path copied to clipboard.",
+       "ok": true,
+       "subject_label": "File",
+       "subject": "<OUT>\\screenshot_20260304_050607_2\\screenshot.png",
+       "detail": null
+      }
+     ],
+     [
+      "state",
+      "idle"
+     ],
+     [
+      "root.destroy"
+     ]
+    ],
+    "files": [
+     "screenshot_20260304_050607/screenshot.png",
+     "screenshot_20260304_050607_2/screenshot.png"
+    ],
+    "folders": [
+     "screenshot_20260304_050607",
+     "screenshot_20260304_050607_2"
+    ]
+   }
+  }
+ ]
+}

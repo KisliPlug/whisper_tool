@@ -1,0 +1,231 @@
+{
+ "function": "app.inserter.TextInserter(paste_hotkey) + _chord_sequence",
+ "revision": "f7e34b7",
+ "notes": "Lookup is exact and case-sensitive; every unknown name silently becomes ctrl_v.",
+ "cases": [
+  {
+   "input": "shift_insert",
+   "output": {
+    "normalized": "shift_insert",
+    "sequence": [
+     {
+      "vk": 16,
+      "keyup": false
+     },
+     {
+      "vk": 45,
+      "keyup": false
+     },
+     {
+      "vk": 45,
+      "keyup": true
+     },
+     {
+      "vk": 16,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "ctrl_v",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "ctrl_shift_v",
+   "output": {
+    "normalized": "ctrl_shift_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 16,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 16,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ctrl_V",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "ctrl+v",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "shift+insert",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "ctrl_shift_v ",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "typing",
+   "output": {
+    "normalized": "ctrl_v",
+    "sequence": [
+     {
+      "vk": 17,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": false
+     },
+     {
+      "vk": 86,
+      "keyup": true
+     },
+     {
+      "vk": 17,
+      "keyup": true
+     }
+    ]
+   }
+  }
+ ]
+}

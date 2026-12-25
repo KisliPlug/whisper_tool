@@ -1,0 +1,529 @@
+{
+ "function": "export_mp4",
+ "source": "app/screen/exporter.py:35-49",
+ "notes": "stdin carries tightly packed RGB24 rows of every frame in order. An odd size loses its last column and/or row.",
+ "cases": [
+  {
+   "input": {
+    "width": 64,
+    "height": 48,
+    "fps": 15,
+    "frame_count": 2,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "64x48",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "15.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 64,
+    "encoded_height": 48,
+    "stdin_bytes": 18432,
+    "stdin_sha256": "49d09474840f4640f05525dad49f87ab2150f80281e088a3e028a01749044e0f",
+    "stdin_b64": null,
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 65,
+    "height": 49,
+    "fps": 15,
+    "frame_count": 2,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "64x48",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "15.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 64,
+    "encoded_height": 48,
+    "stdin_bytes": 18432,
+    "stdin_sha256": "9ff448c48a7b4b21778df55818baae262284c6c7c8f63f3f404524f43bfe53da",
+    "stdin_b64": null,
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 64,
+    "height": 49,
+    "fps": 15,
+    "frame_count": 1,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "64x48",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "15.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 64,
+    "encoded_height": 48,
+    "stdin_bytes": 9216,
+    "stdin_sha256": "ef56500f3cf4375e42f65b0f7b0a3ee80431392563aeb15d2f8ab01518e625aa",
+    "stdin_b64": null,
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 65,
+    "height": 48,
+    "fps": 30,
+    "frame_count": 1,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "64x48",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "30.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 64,
+    "encoded_height": 48,
+    "stdin_bytes": 9216,
+    "stdin_sha256": "cad1946da9a699d39674a03348621a53a833bfa4896b33ab9f4aa471cd3d6f43",
+    "stdin_b64": null,
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 7,
+    "height": 5,
+    "fps": 15,
+    "frame_count": 3,
+    "frames_rgb_b64": [
+     "kgJmKefdCS+L5TqGIsak47/oxJ7bdyF7r3v5y8rE6qO5E2aumacwUR6Lri93CdHOZA/7+kVApzOMIpsCiheY0qDk4LHfyel55YGTqpBuPUJbxDZiyonzktO3kLIeLj+nSSjExnNJSHKG",
+     "ZhJnFg1r9odEP1dnqzqRua7cqhXNlpzCI1fqRNlAC9MhIZcyf43dUFDDrH8ROOOOwBgRkGBUhbsXvYi6025YGm/vDP2RIkabkw5TLk520Nkq0AhHCQ+U0XUHTA5b3nRxpq7jWo63BJWh",
+     "PKAQ+Jkr2mlA7ZMIJQcT1W2Jl2SJy4PFuUXzGIGwBhdjBCfxq63KCVmTwepAYkQQd7PIBHAqO9zEgQ8X7JC2MEhdc/u5vbxH5aIqDJUYTF0LdZWgqGTzRlH238lUmI6Y8hf8YtDhZpBT"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "6x4",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "15.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 6,
+    "encoded_height": 4,
+    "stdin_bytes": 216,
+    "stdin_sha256": "ae358b983d650582052b1f1cd2382e4b2aa7c18f2ea636b46b51db8095aa71a2",
+    "stdin_b64": "kgJmKefdCS+L5TqGIsak47/odyF7r3v5y8rE6qO5E2aumacwri93CdHOZA/7+kVApzOMIpsC0qDk4LHfyel55YGTqpBuPUJbZhJnFg1r9odEP1dnqzqRua7clpzCI1fqRNlAC9MhIZcyf43drH8ROOOOwBgRkGBUhbsXvYi6Gm/vDP2RIkabkw5TLk520NkqPKAQ+Jkr2mlA7ZMIJQcT1W2Jy4PFuUXzGIGwBhdjBCfxq63KwepAYkQQd7PIBHAqO9zEgQ8XMEhdc/u5vbxH5aIqDJUYTF0L",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 5,
+    "height": 5,
+    "fps": 10,
+    "frame_count": 2,
+    "frames_rgb_b64": [
+     "sBC30RcBIToRC8ZGj+P8h1m5qKnGTgdC3qkjbaATx5LvoZzEgv6i6Mscl4HIgMSHZFhy4wxG05XkQcpUuASpHgILd0CvoGceQ/1Z",
+     "NX4061XAFQjPiAIL3uvCxwIHsa1CLzGxVnVG7IRU4FyqNsmpNJGOjsu3LS6FYCCRuXuPp/EWGpJV0AyiZWg1XC7IgfDIxqzcwuvL"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "4x4",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "10.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 4,
+    "encoded_height": 4,
+    "stdin_bytes": 96,
+    "stdin_sha256": "49deb14649d3aad974c062eae48595874ac3f72794d36375dd81815f66c0e466",
+    "stdin_b64": "sBC30RcBIToRC8ZGh1m5qKnGTgdC3qkjx5LvoZzEgv6i6MscgMSHZFhy4wxG05XkNX4061XAFQjPiAILxwIHsa1CLzGxVnVG4FyqNsmpNJGOjsu3YCCRuXuPp/EWGpJV",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 6,
+    "height": 6,
+    "fps": 12.5,
+    "frame_count": 2,
+    "frames_rgb_b64": [
+     "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J",
+     "/EqypKo9YAgpB7yWRM+GNx9OEBWg2MNY9hQZrGS1+dnIIOpoJDtLWEC6cHkC6Wwgy2bvsHwmsT21Uv8bxD9VQZQmMAHrsXB46H2QYtj6R0ePy/TeEjMNivhs6BUhLK7hULO1OZ5EvdbqYzLK"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "6x6",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "12.50",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 6,
+    "encoded_height": 6,
+    "stdin_bytes": 216,
+    "stdin_sha256": "2e7bc9c24b90c4e63dc00bb368b1442aa84ab4ad8d77fa91e8362225313b7e64",
+    "stdin_b64": "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J/EqypKo9YAgpB7yWRM+GNx9OEBWg2MNY9hQZrGS1+dnIIOpoJDtLWEC6cHkC6Wwgy2bvsHwmsT21Uv8bxD9VQZQmMAHrsXB46H2QYtj6R0ePy/TeEjMNivhs6BUhLK7hULO1OZ5EvdbqYzLK",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 6,
+    "height": 6,
+    "fps": 29.97,
+    "frame_count": 1,
+    "frames_rgb_b64": [
+     "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "6x6",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "29.97",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 6,
+    "encoded_height": 6,
+    "stdin_bytes": 108,
+    "stdin_sha256": "4f9691c9d488e78e47b8c9e91469f5da1b71c63d6551437e1ac95dc79a6bd1b6",
+    "stdin_b64": "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 6,
+    "height": 6,
+    "fps": 1,
+    "frame_count": 1,
+    "frames_rgb_b64": [
+     "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "6x6",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "1.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 6,
+    "encoded_height": 6,
+    "stdin_bytes": 108,
+    "stdin_sha256": "4f9691c9d488e78e47b8c9e91469f5da1b71c63d6551437e1ac95dc79a6bd1b6",
+    "stdin_b64": "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 6,
+    "height": 6,
+    "fps": 60,
+    "frame_count": 1,
+    "frames_rgb_b64": [
+     "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J"
+    ]
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "6x6",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "60.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 6,
+    "encoded_height": 6,
+    "stdin_bytes": 108,
+    "stdin_sha256": "4f9691c9d488e78e47b8c9e91469f5da1b71c63d6551437e1ac95dc79a6bd1b6",
+    "stdin_b64": "lGm0+Wc/sbRqoE8ySfTg+4vLCtC3StXbhew+MLzYlbFNEPvFmqCVHFRvHmAo4TsmZXHI9e9G2JFGoGo9mplvHr6czgurjIvq9IPaM7AGioejCT3Rd1h1L2TybSlTjpbjdQ1UJKwAw6iwh50J",
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  },
+  {
+   "input": {
+    "width": 1919,
+    "height": 1079,
+    "fps": 15,
+    "frame_count": 1,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "argv": [
+     "<ffmpeg>",
+     "-y",
+     "-f",
+     "rawvideo",
+     "-vcodec",
+     "rawvideo",
+     "-s",
+     "1918x1078",
+     "-pix_fmt",
+     "rgb24",
+     "-r",
+     "15.00",
+     "-i",
+     "-",
+     "-an",
+     "-vcodec",
+     "libx264",
+     "-pix_fmt",
+     "yuv420p",
+     "-crf",
+     "15",
+     "-v",
+     "error",
+     "<path>"
+    ],
+    "encoded_width": 1918,
+    "encoded_height": 1078,
+    "stdin_bytes": 6202812,
+    "stdin_sha256": "67193f139e2124b17d67972a0492ed05590121e59a3bc5b2ed9b2af6d08a0ef8",
+    "stdin_b64": null,
+    "popen_options": {
+     "stderr": "None",
+     "creationflags": "512"
+    }
+   }
+  }
+ ]
+}

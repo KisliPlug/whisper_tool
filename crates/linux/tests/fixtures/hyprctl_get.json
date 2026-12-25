@@ -1,0 +1,408 @@
+{
+ "function": "app.platform.linux._hyprctl_get",
+ "source": "app/platform/linux.py:391-410",
+ "notes": "With the Lua configuration (possible since Hyprland 0.55, the only one in 0.57) boolean options have a 'bool' key, which the original does not read. With hyprland.conf the key is 'int' in every version.",
+ "cases": [
+  {
+   "name": "integer, off",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"option\": \"misc:focus_on_activate\", \"int\": 0, \"set\": false }"
+    }
+   },
+   "output": {
+    "returned": "0",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "integer, on",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"option\": \"misc:focus_on_activate\", \"int\": 1, \"set\": true }"
+    }
+   },
+   "output": {
+    "returned": "1",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "boolean, off",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"option\": \"misc:focus_on_activate\", \"bool\": false, \"set\": false }"
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "boolean, on",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"option\": \"misc:focus_on_activate\", \"bool\": true, \"set\": true }"
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "string",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"option\": \"x\", \"str\": \"true\", \"set\": true }"
+    }
+   },
+   "output": {
+    "returned": "true",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "integer wins over string",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"int\": 1, \"str\": \"false\"}"
+    }
+   },
+   "output": {
+    "returned": "1",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "null integer falls back to string",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"int\": null, \"str\": \"1\"}"
+    }
+   },
+   "output": {
+    "returned": "1",
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "unknown option",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "no such option"
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "hyprctl getoption %s failed: %s"
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty output",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": ""
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "json without a value",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{}"
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "failed",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "",
+     "returncode": 1
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "failed but printed a value",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "stdout": "{\"int\": 1}",
+     "returncode": 1
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": []
+   }
+  },
+  {
+   "name": "timeout",
+   "input": {
+    "tools": [
+     "hyprctl"
+    ],
+    "hyprctl": {
+     "raise": "TimeoutExpired"
+    }
+   },
+   "output": {
+    "returned": null,
+    "calls": [
+     {
+      "argv": [
+       "hyprctl",
+       "getoption",
+       "misc:focus_on_activate",
+       "-j"
+      ],
+      "stdin": null,
+      "timeout_s": 2,
+      "check": false,
+      "capture_output": true
+     }
+    ],
+    "log": [
+     {
+      "level": "WARNING",
+      "format": "hyprctl getoption %s failed: %s"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hyprctl is not installed",
+   "input": {
+    "tools": [],
+    "hyprctl": {}
+   },
+   "output": {
+    "returned": null,
+    "calls": [],
+    "log": []
+   }
+  }
+ ]
+}

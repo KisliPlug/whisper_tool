@@ -1,0 +1,1299 @@
+{
+ "function": "save({ copyImageToClipboard, pngOnly })",
+ "source": "electron/annotator/src/App.jsx:742-787",
+ "notes": "Payload handed to the main process. The base64 value is replaced by the decoded PNG size.",
+ "cases": [
+  {
+   "input": {
+    "name": "empty_project",
+    "way": "save",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": []
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>"
+      }
+     ],
+     "metadata": {
+      "version": 1,
+      "image": "screenshot.png",
+      "size": {
+       "width": 640,
+       "height": 400
+      },
+      "coordinate_space": "screenshot_pixels",
+      "notes": []
+     },
+     "copyImageToClipboard": false,
+     "pngOnly": false
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "empty_project",
+    "way": "png",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": []
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": false,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "empty_project",
+    "way": "clipboard",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": []
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": true,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "empty_project",
+    "way": "ctrl_s",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": []
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>"
+      }
+     ],
+     "metadata": {
+      "version": 1,
+      "image": "screenshot.png",
+      "size": {
+       "width": 640,
+       "height": 400
+      },
+      "coordinate_space": "screenshot_pixels",
+      "notes": []
+     },
+     "copyImageToClipboard": false,
+     "pngOnly": false
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "empty_project",
+    "way": "ctrl_shift_s",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": []
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": true,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "one_note_unnamed",
+    "way": "save",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 1,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>"
+      }
+     ],
+     "metadata": {
+      "version": 1,
+      "image": "screenshot.png",
+      "size": {
+       "width": 640,
+       "height": 400
+      },
+      "coordinate_space": "screenshot_pixels",
+      "notes": [
+       {
+        "id": 1,
+        "name": "Note 1",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           100,
+           100,
+           160,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       }
+      ]
+     },
+     "copyImageToClipboard": false,
+     "pngOnly": false
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "one_note_unnamed",
+    "way": "png",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 1,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": false,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "one_note_unnamed",
+    "way": "clipboard",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 1,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": true,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "notes_with_equal_and_odd_names",
+    "way": "save",
+    "notes": [
+     {
+      "id": 1,
+      "text": "text only"
+     },
+     {
+      "id": 2,
+      "name": "Верхнее меню!",
+      "text": ""
+     },
+     {
+      "id": 3,
+      "name": "Верхнее меню?",
+      "text": ""
+     },
+     {
+      "id": 4,
+      "name": "empty one",
+      "text": ""
+     },
+     {
+      "id": 5,
+      "name": "***",
+      "text": ""
+     },
+     {
+      "id": 6,
+      "name": "  _a/b\\c:d*e-f_  ",
+      "text": ""
+     },
+     {
+      "id": 7,
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail",
+      "text": ""
+     },
+     {
+      "id": 8,
+      "name": "a 2",
+      "text": ""
+     },
+     {
+      "id": 9,
+      "name": "a",
+      "text": ""
+     },
+     {
+      "id": 10,
+      "name": "a",
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 2,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item2",
+      "noteId": 3,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item3",
+      "noteId": 5,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item4",
+      "noteId": 6,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 400,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item5",
+      "noteId": 7,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 500,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item6",
+      "noteId": 8,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item7",
+      "noteId": 9,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item8",
+      "noteId": 10,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>"
+      }
+     ],
+     "metadata": {
+      "version": 1,
+      "image": "screenshot.png",
+      "size": {
+       "width": 640,
+       "height": 400
+      },
+      "coordinate_space": "screenshot_pixels",
+      "notes": [
+       {
+        "id": 1,
+        "name": "Note 1",
+        "text": "text only",
+        "items": []
+       },
+       {
+        "id": 2,
+        "name": "Верхнее меню!",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           100,
+           100,
+           160,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 3,
+        "name": "Верхнее меню?",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           200,
+           100,
+           260,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 5,
+        "name": "***",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           300,
+           100,
+           360,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 6,
+        "name": "  _a/b\\c:d*e-f_  ",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           400,
+           100,
+           460,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 7,
+        "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           500,
+           100,
+           560,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 8,
+        "name": "a 2",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           100,
+           300,
+           160,
+           360
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 9,
+        "name": "a",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           200,
+           300,
+           260,
+           360
+          ],
+          "width": 4
+         }
+        ]
+       },
+       {
+        "id": 10,
+        "name": "a",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           300,
+           300,
+           360,
+           360
+          ],
+          "width": 4
+         }
+        ]
+       }
+      ]
+     },
+     "copyImageToClipboard": false,
+     "pngOnly": false
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "notes_with_equal_and_odd_names",
+    "way": "png",
+    "notes": [
+     {
+      "id": 1,
+      "text": "text only"
+     },
+     {
+      "id": 2,
+      "name": "Верхнее меню!",
+      "text": ""
+     },
+     {
+      "id": 3,
+      "name": "Верхнее меню?",
+      "text": ""
+     },
+     {
+      "id": 4,
+      "name": "empty one",
+      "text": ""
+     },
+     {
+      "id": 5,
+      "name": "***",
+      "text": ""
+     },
+     {
+      "id": 6,
+      "name": "  _a/b\\c:d*e-f_  ",
+      "text": ""
+     },
+     {
+      "id": 7,
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail",
+      "text": ""
+     },
+     {
+      "id": 8,
+      "name": "a 2",
+      "text": ""
+     },
+     {
+      "id": 9,
+      "name": "a",
+      "text": ""
+     },
+     {
+      "id": 10,
+      "name": "a",
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 2,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item2",
+      "noteId": 3,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item3",
+      "noteId": 5,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item4",
+      "noteId": 6,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 400,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item5",
+      "noteId": 7,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 500,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item6",
+      "noteId": 8,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item7",
+      "noteId": 9,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item8",
+      "noteId": 10,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output_note_1.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      },
+      {
+       "name": "output_Верхнее_меню.png",
+       "base64": "<png 640x400>",
+       "noteId": 2,
+       "noteName": "Верхнее меню!"
+      },
+      {
+       "name": "output_Верхнее_меню_2.png",
+       "base64": "<png 640x400>",
+       "noteId": 3,
+       "noteName": "Верхнее меню?"
+      },
+      {
+       "name": "output_note_4.png",
+       "base64": "<png 640x400>",
+       "noteId": 5,
+       "noteName": "***"
+      },
+      {
+       "name": "output_a_b_c_d_e-f.png",
+       "base64": "<png 640x400>",
+       "noteId": 6,
+       "noteName": "  _a/b\\c:d*e-f_  "
+      },
+      {
+       "name": "output_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_.png",
+       "base64": "<png 640x400>",
+       "noteId": 7,
+       "noteName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail"
+      },
+      {
+       "name": "output_a_2.png",
+       "base64": "<png 640x400>",
+       "noteId": 8,
+       "noteName": "a 2"
+      },
+      {
+       "name": "output_a.png",
+       "base64": "<png 640x400>",
+       "noteId": 9,
+       "noteName": "a"
+      },
+      {
+       "name": "output_a_3.png",
+       "base64": "<png 640x400>",
+       "noteId": 10,
+       "noteName": "a"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": false,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "notes_with_equal_and_odd_names",
+    "way": "clipboard",
+    "notes": [
+     {
+      "id": 1,
+      "text": "text only"
+     },
+     {
+      "id": 2,
+      "name": "Верхнее меню!",
+      "text": ""
+     },
+     {
+      "id": 3,
+      "name": "Верхнее меню?",
+      "text": ""
+     },
+     {
+      "id": 4,
+      "name": "empty one",
+      "text": ""
+     },
+     {
+      "id": 5,
+      "name": "***",
+      "text": ""
+     },
+     {
+      "id": 6,
+      "name": "  _a/b\\c:d*e-f_  ",
+      "text": ""
+     },
+     {
+      "id": 7,
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail",
+      "text": ""
+     },
+     {
+      "id": 8,
+      "name": "a 2",
+      "text": ""
+     },
+     {
+      "id": 9,
+      "name": "a",
+      "text": ""
+     },
+     {
+      "id": 10,
+      "name": "a",
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 2,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item2",
+      "noteId": 3,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item3",
+      "noteId": 5,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item4",
+      "noteId": 6,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 400,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item5",
+      "noteId": 7,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 500,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item6",
+      "noteId": 8,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item7",
+      "noteId": 9,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 200,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     },
+     {
+      "id": "item8",
+      "noteId": 10,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 300,
+       "y": 300,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output_note_1.png",
+       "base64": "<png 640x400>",
+       "noteId": 1,
+       "noteName": "Note 1"
+      },
+      {
+       "name": "output_Верхнее_меню.png",
+       "base64": "<png 640x400>",
+       "noteId": 2,
+       "noteName": "Верхнее меню!"
+      },
+      {
+       "name": "output_Верхнее_меню_2.png",
+       "base64": "<png 640x400>",
+       "noteId": 3,
+       "noteName": "Верхнее меню?"
+      },
+      {
+       "name": "output_note_4.png",
+       "base64": "<png 640x400>",
+       "noteId": 5,
+       "noteName": "***"
+      },
+      {
+       "name": "output_a_b_c_d_e-f.png",
+       "base64": "<png 640x400>",
+       "noteId": 6,
+       "noteName": "  _a/b\\c:d*e-f_  "
+      },
+      {
+       "name": "output_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_.png",
+       "base64": "<png 640x400>",
+       "noteId": 7,
+       "noteName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀tail"
+      },
+      {
+       "name": "output_a_2.png",
+       "base64": "<png 640x400>",
+       "noteId": 8,
+       "noteName": "a 2"
+      },
+      {
+       "name": "output_a.png",
+       "base64": "<png 640x400>",
+       "noteId": 9,
+       "noteName": "a"
+      },
+      {
+       "name": "output_a_3.png",
+       "base64": "<png 640x400>",
+       "noteId": 10,
+       "noteName": "a"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": true,
+     "pngOnly": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "only_second_note_has_content",
+    "way": "save",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     },
+     {
+      "id": 2,
+      "name": "Footer",
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 2,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>"
+      }
+     ],
+     "metadata": {
+      "version": 1,
+      "image": "screenshot.png",
+      "size": {
+       "width": 640,
+       "height": 400
+      },
+      "coordinate_space": "screenshot_pixels",
+      "notes": [
+       {
+        "id": 2,
+        "name": "Footer",
+        "text": "",
+        "items": [
+         {
+          "id": 1,
+          "color": "#ff2a2a",
+          "color_name": "red",
+          "type": "rectangle",
+          "bbox": [
+           100,
+           100,
+           160,
+           160
+          ],
+          "width": 4
+         }
+        ]
+       }
+      ]
+     },
+     "copyImageToClipboard": false,
+     "pngOnly": false
+    }
+   ]
+  },
+  {
+   "input": {
+    "name": "only_second_note_has_content",
+    "way": "png",
+    "notes": [
+     {
+      "id": 1,
+      "text": ""
+     },
+     {
+      "id": 2,
+      "name": "Footer",
+      "text": ""
+     }
+    ],
+    "items": [
+     {
+      "id": "item1",
+      "noteId": 2,
+      "type": "rect",
+      "color": "#ff2a2a",
+      "colorName": "red",
+      "width": 4,
+      "fontSize": 20,
+      "box": {
+       "x": 100,
+       "y": 100,
+       "w": 60,
+       "h": 60
+      }
+     }
+    ]
+   },
+   "output": [
+    {
+     "images": [
+      {
+       "name": "output.png",
+       "base64": "<png 640x400>",
+       "noteId": 2,
+       "noteName": "Footer"
+      }
+     ],
+     "metadata": null,
+     "copyImageToClipboard": false,
+     "pngOnly": true
+    }
+   ]
+  }
+ ]
+}

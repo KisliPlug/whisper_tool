@@ -1,0 +1,21 @@
+[package]
+name = "tool-fixtures"
+description = "Recorded behaviour of the original program and other material for tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# No tests are in this library. One that is written into it later would not be built.
+test = false
+doctest = false
+
+[dependencies]
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_Threading"] }
+
+[lints]
+workspace = true

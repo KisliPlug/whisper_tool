@@ -1,0 +1,585 @@
+{
+ "function": "app.inserter._copy_text_only",
+ "revision": "f7e34b7",
+ "notes": "One OpenClipboard attempt, no retry. The global block is never freed on failure (leak).",
+ "cases": [
+  {
+   "input": {
+    "text": "a"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "61000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       4
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "Привет"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "1f04400438043204350442040000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       14
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "a😀b"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "61003dd800de62000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "line1\nline2\r\n"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "6c0069006e00650031000a006c0069006e00650032000d000a000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       28
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "a\u0000b"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "6100000062000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       8
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "output": {
+    "result": {
+     "ok": null
+    },
+    "payload_hex": "78007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078000000",
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       82
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "text",
+    "alloc_ok": false
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "message": "GlobalAlloc failed while setting clipboard text"
+     }
+    },
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": null
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "text",
+    "lock_ok": false
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "message": "GlobalLock failed while setting clipboard text"
+     }
+    },
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "text",
+    "open_clipboard_ok": false
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "message": "OpenClipboard failed while setting clipboard text"
+     }
+    },
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "text",
+    "empty_clipboard_ok": false
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "message": "EmptyClipboard failed while setting clipboard text"
+     }
+    },
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": false
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "text": "text",
+    "set_clipboard_ok": false
+   },
+   "output": {
+    "result": {
+     "error": {
+      "type": "OSError",
+      "message": "SetClipboardData failed while setting clipboard text"
+     }
+    },
+    "trace": [
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       10
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     }
+    ]
+   }
+  }
+ ]
+}

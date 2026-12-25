@@ -1,0 +1,27 @@
+{
+  "function": "normalize_name",
+  "source": "app/audio_devices.py:50",
+  "cases": [
+    {"input": "", "output": ""},
+    {"input": " ", "output": ""},
+    {"input": "HP 320", "output": "HP 320"},
+    {"input": "  HP\t320 ", "output": "HP 320"},
+    {"input": "a\r\nb", "output": "a b"},
+    {"input": "a\n\n  b", "output": "a b"},
+    {"input": "Mic (@System32\\drivers\\bthhfenum.sys,#2;\n  Hands-Free (Buds))", "output": "Mic (@System32\\drivers\\bthhfenum.sys,#2; Hands-Free (Buds))"},
+    {"input": "Microphone Array (Intel\u00ae Smart ", "output": "Microphone Array (Intel\u00ae Smart"},
+    {"input": "nbsp\u00a0inside", "output": "nbsp inside"},
+    {"input": "em\u2003space", "output": "em space"},
+    {"input": "ideographic\u3000space", "output": "ideographic space"},
+    {"input": "nel\u0085here", "output": "nel here"},
+    {"input": "line\u2028separator", "output": "line separator"},
+    {"input": "unit\u001fseparator", "output": "unit separator"},
+    {"input": "file\u001cseparator", "output": "file separator"},
+    {"input": "zero\u200bwidth", "output": "zero\u200bwidth"},
+    {"input": "\ufeffbom", "output": "\ufeffbom"},
+    {"input": "vertical\u000btab", "output": "vertical tab"},
+    {"input": "form\ffeed", "output": "form feed"},
+    {"input": "nul\u0000byte", "output": "nul\u0000byte"},
+    {"input": "\u041c\u0438\u043a\u0440\u043e\u0444\u043e\u043d  (HP 320)", "output": "\u041c\u0438\u043a\u0440\u043e\u0444\u043e\u043d (HP 320)"}
+  ]
+}

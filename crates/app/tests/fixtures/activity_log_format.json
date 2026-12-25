@@ -1,0 +1,20 @@
+{
+  "function": "app.activity_log.get_logger",
+  "about": "Raw file bytes on Windows: text mode turns every \\n into \\r\\n. On Linux lines end with \\n.",
+  "cases": [
+    {"id": "info", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "READY        | voice=f21 cmd=f19", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | READY        | voice=f21 cmd=f19\r\n"}},
+    {"id": "warning-is-wider-than-the-column", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "WARNING", "message": "AUDIO_WARN   | x", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | WARNING | AUDIO_WARN   | x\r\n"}},
+    {"id": "error", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "ERROR", "message": "AUDIO_ERROR  | x", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | ERROR | AUDIO_ERROR  | x\r\n"}},
+    {"id": "critical", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "CRITICAL", "message": "UNCAUGHT     | main thread\nTraceback\n  line", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | CRITICAL | UNCAUGHT     | main thread\r\nTraceback\r\n  line\r\n"}},
+    {"id": "debug-is-dropped", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "DEBUG", "message": "never written", "with_traceback": false}, "output": {"bytes_as_utf8_text": ""}},
+    {"id": "percent-without-args", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "100% %s", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | 100% %s\r\n"}},
+    {"id": "unicode", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "VOICE_OK     | text='Привет — «мир» 😀'", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | VOICE_OK     | text='Привет — «мир» 😀'\r\n"}},
+    {"id": "newline-in-message", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "a\nb", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | a\r\nb\r\n"}},
+    {"id": "crlf-in-message", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "a\r\nb", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | a\r\r\nb\r\n"}},
+    {"id": "lone-cr-in-message", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "a\rb", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | a\rb\r\n"}},
+    {"id": "trailing-newline", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "a\n", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | a\r\n\r\n"}},
+    {"id": "empty", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "INFO", "message": "", "with_traceback": false}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | INFO  | \r\n"}},
+    {"id": "exception", "input": {"local_time": "2026-11-05T09:05:07.987654", "level": "ERROR", "message": "VOICE_ERROR  | finalize crashed: bad\nvalue", "with_traceback": true}, "output": {"bytes_as_utf8_text": "2026-11-05 09:05:07 | ERROR | VOICE_ERROR  | finalize crashed: bad\r\nvalue\r\nTraceback (most recent call last):\r\n  <stack frames>\r\nValueError: bad\r\nvalue\r\n"}},
+    {"id": "cache", "input": "same folder spelled differently / another folder", "output": {"same_instance": true, "other_folder_other_instance": true, "handlers": 1, "propagates": false, "handler_mode": "a", "first_bytes_are_bom": false}}
+  ]
+}

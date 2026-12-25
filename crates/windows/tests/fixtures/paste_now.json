@@ -1,0 +1,2222 @@
+{
+ "function": "app.inserter.TextInserter.paste_now",
+ "revision": "f7e34b7",
+ "notes": "Scenario keys not listed use the defaults of restore_target_window.json / attach_input_desktop.json. Identical on e5ebe8e when require_target is false.",
+ "cases": [
+  {
+   "input": {
+    "name": "empty text",
+    "text": "",
+    "target": 101
+   },
+   "output": {
+    "result": false,
+    "trace": []
+   }
+  },
+  {
+   "input": {
+    "name": "clipboard mode, target in front",
+    "text": "Привет",
+    "target": 101,
+    "paste_hotkey": "ctrl_shift_v"
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       14
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_shift_v sent=6/6 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "clipboard mode, focus moved",
+    "text": "Hi",
+    "target": 101,
+    "foreground": 202
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0x65 match=True"
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "clipboard mode, target gone: still pastes",
+    "text": "Hi",
+    "target": 101,
+    "foreground": 202,
+    "is_window": false
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "clipboard mode, restore refused: still pastes",
+    "text": "Hi",
+    "target": 101,
+    "foreground": 202,
+    "set_foreground_works": false
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       18,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       202
+      ],
+      "ret": 2002
+     },
+     {
+      "call": "GetWindowThreadProcessId",
+      "args": [
+       101
+      ],
+      "ret": 1001
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       true
+      ],
+      "ret": 1
+     },
+     {
+      "call": "BringWindowToTop",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "SetForegroundWindow",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "SetFocus",
+      "args": [
+       101
+      ],
+      "ret": 101
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       2002,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "call": "AttachThreadInput",
+      "args": [
+       77,
+       1001,
+       false
+      ],
+      "ret": 1
+     },
+     {
+      "sleep": 0.05
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 202
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_FOCUS  | target=0x65 foreground_after=0xCA match=False"
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "no captured target: still pastes",
+    "text": "Hi",
+    "target": null
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "typing mode",
+    "text": "Я😀",
+    "target": 101,
+    "mode": "typing"
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       8
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 0,
+        "wScan": 1071,
+        "dwFlags": 4
+       },
+       {
+        "wVk": 0,
+        "wScan": 1071,
+        "dwFlags": 6
+       }
+      ],
+      "cbSize": 40,
+      "ret": 2
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 0,
+        "wScan": 55357,
+        "dwFlags": 4
+       },
+       {
+        "wVk": 0,
+        "wScan": 55357,
+        "dwFlags": 6
+       }
+      ],
+      "cbSize": 40,
+      "ret": 2
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 0,
+        "wScan": 56832,
+        "dwFlags": 4
+       },
+       {
+        "wVk": 0,
+        "wScan": 56832,
+        "dwFlags": 6
+       }
+      ],
+      "cbSize": 40,
+      "ret": 2
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "typing mode fails half way: shift_insert fallback",
+    "text": "abc",
+    "target": 101,
+    "mode": "typing",
+    "paste_hotkey": "ctrl_v",
+    "send_results": [
+     2,
+     0
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       8
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 0,
+        "wScan": 97,
+        "dwFlags": 4
+       },
+       {
+        "wVk": 0,
+        "wScan": 97,
+        "dwFlags": 6
+       }
+      ],
+      "cbSize": 40,
+      "ret": 2
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 0,
+        "wScan": 98,
+        "dwFlags": 4
+       },
+       {
+        "wVk": 0,
+        "wScan": 98,
+        "dwFlags": 6
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0
+     },
+     {
+      "log": "ERROR",
+      "message": "PASTE_ERROR  | unicode typing failed",
+      "exc": "OSError: SendInput failed while typing text; sent=0 last_error=5"
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 45,
+        "wScan": 82,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 16,
+        "wScan": 42,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=shift_insert sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "unknown insert mode behaves like clipboard",
+    "text": "Hi",
+    "target": 101,
+    "mode": "keyboard"
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "desktop attach fails: paste continues",
+    "text": "Hi",
+    "target": 101,
+    "input_desktop": null,
+    "last_error": 5
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": null
+     },
+     {
+      "log": "WARNING",
+      "message": "DESKTOP      | OpenInputDesktop failed last_error=5"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 1
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=4/4 last_error=0"
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "clipboard busy",
+    "text": "Hi",
+    "target": 101,
+    "open_clipboard_ok": false
+   },
+   "output": {
+    "result": false,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": false
+     },
+     {
+      "log": "ERROR",
+      "message": "PASTE_ERROR  | paste_now failed",
+      "exc": "OSError: OpenClipboard failed while setting clipboard text"
+     },
+     {
+      "stdout": "Paste error: OpenClipboard failed while setting clipboard text\n"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "all SendInput rejected still returns true",
+    "text": "Hi",
+    "target": 101,
+    "send_results": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "GetThreadDesktop",
+      "args": [
+       77
+      ],
+      "ret": 800
+     },
+     {
+      "call": "OpenInputDesktop",
+      "args": [
+       0,
+       false,
+       417
+      ],
+      "ret": 900
+     },
+     {
+      "call": "SetThreadDesktop",
+      "args": [
+       900
+      ],
+      "ret": true
+     },
+     {
+      "log": "INFO",
+      "message": "DESKTOP      | rebound thread current=Default -> input=Default"
+     },
+     {
+      "call": "GlobalAlloc",
+      "args": [
+       2,
+       6
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "GlobalLock",
+      "args": [
+       20480
+      ],
+      "ret": "ptr"
+     },
+     {
+      "call": "GlobalUnlock",
+      "args": [
+       20480
+      ],
+      "ret": null
+     },
+     {
+      "call": "OpenClipboard",
+      "args": [
+       null
+      ],
+      "ret": true
+     },
+     {
+      "call": "EmptyClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "call": "SetClipboardData",
+      "args": [
+       13,
+       20480
+      ],
+      "ret": 20480
+     },
+     {
+      "call": "CloseClipboard",
+      "args": [],
+      "ret": true
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "IsWindow",
+      "args": [
+       101
+      ],
+      "ret": 1
+     },
+     {
+      "call": "IsIconic",
+      "args": [
+       101
+      ],
+      "ret": 0
+     },
+     {
+      "call": "GetForegroundWindow",
+      "args": [],
+      "ret": 101
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 0
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 86,
+        "wScan": 47,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "call": "SendInput",
+      "events": [
+       {
+        "wVk": 17,
+        "wScan": 29,
+        "dwFlags": 2
+       }
+      ],
+      "cbSize": 40,
+      "ret": 0
+     },
+     {
+      "sleep": 0.012
+     },
+     {
+      "log": "INFO",
+      "message": "PASTE_SEND   | hotkey=ctrl_v sent=0/4 last_error=5"
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       0,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       86,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "call": "keybd_event",
+      "args": [
+       17,
+       0,
+       2,
+       0
+      ],
+      "ret": null
+     },
+     {
+      "sleep": 0.005
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "linux backend",
+    "text": "Hi",
+    "platform": "linux"
+   },
+   "output": {
+    "result": true,
+    "trace": [
+     {
+      "call": "clipboard_copy",
+      "args": [
+       "Hi"
+      ]
+     },
+     {
+      "sleep": 0.02
+     },
+     {
+      "call": "send_paste_keystroke",
+      "args": []
+     },
+     {
+      "sleep": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "linux backend copy failure",
+    "text": "Hi",
+    "platform": "linux",
+    "copy_raises": true
+   },
+   "output": {
+    "result": false,
+    "trace": [
+     {
+      "call": "clipboard_copy",
+      "args": [
+       "Hi"
+      ]
+     },
+     {
+      "log": "ERROR",
+      "message": "PASTE_ERROR  | platform paste failed",
+      "exc": "RuntimeError: no clipboard backend"
+     },
+     {
+      "stdout": "Paste error: no clipboard backend\n"
+     }
+    ]
+   }
+  }
+ ]
+}

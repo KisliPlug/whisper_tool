@@ -1,0 +1,2135 @@
+{
+ "function": "popup and indicator placement",
+ "source": "app/notifier.py:344-348 (popup), 431-435 (indicator)",
+ "note": "screen = primary monitor size in physical pixels, requested = window size.",
+ "cases": [
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 1472,
+    "y": 874,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 1304,
+    "y": 764,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 1536,
+    "y": 906,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 1535,
+    "y": 863,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 1772,
+    "y": 964,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 24,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 2112,
+    "y": 1234,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 1944,
+    "y": 1124,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 2176,
+    "y": 1266,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 2175,
+    "y": 1223,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 2412,
+    "y": 1324,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 632,
+    "y": 384,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 3392,
+    "y": 1954,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 3224,
+    "y": 1844,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 3456,
+    "y": 1986,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 3455,
+    "y": 1943,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 3692,
+    "y": 2044,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 1912,
+    "y": 1104,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 918,
+    "y": 562,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 750,
+    "y": 452,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 982,
+    "y": 594,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 981,
+    "y": 551,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 1218,
+    "y": 652,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 632,
+    "y": 1714,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 464,
+    "y": 1604,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 696,
+    "y": 1746,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 695,
+    "y": 1703,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 932,
+    "y": 1804,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 864,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 352,
+    "y": 394,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 184,
+    "y": 284,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 416,
+    "y": 426,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 415,
+    "y": 383,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 652,
+    "y": 484,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 34,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 66,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 23,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 172,
+    "y": 124,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 1471,
+    "y": 873,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 1303,
+    "y": 763,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 1535,
+    "y": 905,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 1534,
+    "y": 862,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 1771,
+    "y": 963,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 23,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "popup",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 750,
+    "y": 790,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 666,
+    "y": 680,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 782,
+    "y": 822,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 781,
+    "y": 779,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 900,
+    "y": 880,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1920,
+     1080
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 1070,
+    "y": 1150,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 986,
+    "y": 1040,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 1102,
+    "y": 1182,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 1101,
+    "y": 1139,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 1220,
+    "y": 1240,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 330,
+    "y": 300,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     2560,
+     1440
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 1710,
+    "y": 1870,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 1626,
+    "y": 1760,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 1742,
+    "y": 1902,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 1741,
+    "y": 1859,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 1860,
+    "y": 1960,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 970,
+    "y": 1020,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     3840,
+     2160
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 473,
+    "y": 478,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 389,
+    "y": 368,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 505,
+    "y": 510,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 504,
+    "y": 467,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 623,
+    "y": 568,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1366,
+     768
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 330,
+    "y": 1630,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 246,
+    "y": 1520,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 362,
+    "y": 1662,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 361,
+    "y": 1619,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 480,
+    "y": 1720,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 780,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1080,
+     1920
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 190,
+    "y": 310,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 106,
+    "y": 200,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 222,
+    "y": 342,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 221,
+    "y": 299,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 340,
+    "y": 400,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     800,
+     600
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 100,
+    "y": 40,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     320,
+     240
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     420,
+     150
+    ]
+   },
+   "output": {
+    "x": 749,
+    "y": 789,
+    "width": 420,
+    "height": 150
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     588,
+     260
+    ]
+   },
+   "output": {
+    "x": 665,
+    "y": 679,
+    "width": 588,
+    "height": 260
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     356,
+     118
+    ]
+   },
+   "output": {
+    "x": 781,
+    "y": 821,
+    "width": 356,
+    "height": 118
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     357,
+     161
+    ]
+   },
+   "output": {
+    "x": 781,
+    "y": 778,
+    "width": 357,
+    "height": 161
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     120,
+     60
+    ]
+   },
+   "output": {
+    "x": 899,
+    "y": 879,
+    "width": 120,
+    "height": 60
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     1900,
+     1000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 1900,
+    "height": 1000
+   }
+  },
+  {
+   "input": {
+    "window": "indicator",
+    "screen": [
+     1919,
+     1079
+    ],
+    "requested": [
+     5000,
+     3000
+    ]
+   },
+   "output": {
+    "x": 16,
+    "y": 16,
+    "width": 5000,
+    "height": 3000
+   }
+  }
+ ]
+}

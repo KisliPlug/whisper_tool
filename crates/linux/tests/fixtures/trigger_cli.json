@@ -1,0 +1,736 @@
+{
+ "function": "app.platform.linux_ipc.trigger_cli",
+ "source": "app/platform/linux_ipc.py:299-314",
+ "notes": "End to end: the original client talks to a fresh original server that has the default bindings. The operating system part of an error text is the input.",
+ "cases": [
+  {
+   "name": "no arguments",
+   "input": {
+    "argv": [],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "usage: main.py --trigger <name> [press|release|tap]\n",
+    "sent": null,
+    "fired": []
+   }
+  },
+  {
+   "name": "'f21'",
+   "input": {
+    "argv": [
+     "f21"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR mode hold got tap\n",
+    "stderr": "",
+    "sent": "tap f21\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'f21' 'press'",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "press f21\n",
+    "fired": [
+     [
+      "f21",
+      "press"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f21' 'release'",
+   "input": {
+    "argv": [
+     "f21",
+     "release"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK not-pressed\n",
+    "stderr": "",
+    "sent": "release f21\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'f21' 'PRESS'",
+   "input": {
+    "argv": [
+     "f21",
+     "PRESS"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "press f21\n",
+    "fired": [
+     [
+      "f21",
+      "press"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'F21' 'press'",
+   "input": {
+    "argv": [
+     "F21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "press F21\n",
+    "fired": [
+     [
+      "f21",
+      "press"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f21' 'press' 'extra' 'words'",
+   "input": {
+    "argv": [
+     "f21",
+     "press",
+     "extra",
+     "words"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "press f21\n",
+    "fired": [
+     [
+      "f21",
+      "press"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17'",
+   "input": {
+    "argv": [
+     "f17"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap f17\n",
+    "fired": [
+     [
+      "f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17' 'tap'",
+   "input": {
+    "argv": [
+     "f17",
+     "tap"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap f17\n",
+    "fired": [
+     [
+      "f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17' 'TAP'",
+   "input": {
+    "argv": [
+     "f17",
+     "TAP"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap f17\n",
+    "fired": [
+     [
+      "f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17' 'press'",
+   "input": {
+    "argv": [
+     "f17",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR mode toggle got press\n",
+    "stderr": "",
+    "sent": "press f17\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'ctrl+f17'",
+   "input": {
+    "argv": [
+     "ctrl+f17"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap ctrl+f17\n",
+    "fired": [
+     [
+      "ctrl+f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'Ctrl+F17' 'tap'",
+   "input": {
+    "argv": [
+     "Ctrl+F17",
+     "tap"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap Ctrl+F17\n",
+    "fired": [
+     [
+      "ctrl+f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'ctrl + f17'",
+   "input": {
+    "argv": [
+     "ctrl + f17"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown ctrl\n",
+    "stderr": "",
+    "sent": "tap ctrl + f17\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'scroll lock'",
+   "input": {
+    "argv": [
+     "scroll lock"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown scroll\n",
+    "stderr": "",
+    "sent": "tap scroll lock\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'nope'",
+   "input": {
+    "argv": [
+     "nope"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown nope\n",
+    "stderr": "",
+    "sent": "tap nope\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'nope' 'press'",
+   "input": {
+    "argv": [
+     "nope",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown nope\n",
+    "stderr": "",
+    "sent": "press nope\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'f17' 'bogus'",
+   "input": {
+    "argv": [
+     "f17",
+     "bogus"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR action bogus\n",
+    "stderr": "",
+    "sent": "bogus f17\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'f17' ''",
+   "input": {
+    "argv": [
+     "f17",
+     ""
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR missing name\n",
+    "stderr": "",
+    "sent": " f17\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "''",
+   "input": {
+    "argv": [
+     ""
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR missing name\n",
+    "stderr": "",
+    "sent": "tap \n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'' 'press'",
+   "input": {
+    "argv": [
+     "",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR missing name\n",
+    "stderr": "",
+    "sent": "press \n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'  f17  '",
+   "input": {
+    "argv": [
+     "  f17  "
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap   f17  \n",
+    "fired": [
+     [
+      "f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17\\nf18'",
+   "input": {
+    "argv": [
+     "f17\nf18"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap f17\nf18\n",
+    "fired": [
+     [
+      "f17",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'f17' 'tap f18'",
+   "input": {
+    "argv": [
+     "f17",
+     "tap f18"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "sent": "tap f18 f17\n",
+    "fired": [
+     [
+      "f18",
+      "tap"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "'press' 'f21'",
+   "input": {
+    "argv": [
+     "press",
+     "f21"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown press\n",
+    "stderr": "",
+    "sent": "f21 press\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'--help'",
+   "input": {
+    "argv": [
+     "--help"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown --help\n",
+    "stderr": "",
+    "sent": "tap --help\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'-h'",
+   "input": {
+    "argv": [
+     "-h"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown -h\n",
+    "stderr": "",
+    "sent": "tap -h\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'f21' '--config' 'x.yaml'",
+   "input": {
+    "argv": [
+     "f21",
+     "--config",
+     "x.yaml"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR action --config\n",
+    "stderr": "",
+    "sent": "--config f21\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'голос' 'tap'",
+   "input": {
+    "argv": [
+     "голос",
+     "tap"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown голос\n",
+    "stderr": "",
+    "sent": "tap голос\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "'__runsh_probe__' 'tap'",
+   "input": {
+    "argv": [
+     "__runsh_probe__",
+     "tap"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "ERR unknown __runsh_probe__\n",
+    "stderr": "",
+    "sent": "tap __runsh_probe__\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "daemon not running",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": false,
+    "server_replies": true,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "trigger error: Trigger socket /run/user/1000/whisper-tool.1000.sock not found — is `python main.py` running?\n",
+    "sent": null,
+    "fired": []
+   }
+  },
+  {
+   "name": "stale socket",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {
+     "connect": {
+      "type": "ConnectionRefusedError",
+      "message": "[Errno 111] Connection refused"
+     }
+    }
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "trigger error: [Errno 111] Connection refused\n",
+    "sent": null,
+    "fired": []
+   }
+  },
+  {
+   "name": "permission denied",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": true,
+    "failures": {
+     "connect": {
+      "type": "PermissionError",
+      "message": "[Errno 13] Permission denied"
+     }
+    }
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "trigger error: [Errno 13] Permission denied\n",
+    "sent": null,
+    "fired": []
+   }
+  },
+  {
+   "name": "daemon busy",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": false,
+    "failures": {
+     "recv": {
+      "type": "TimeoutError",
+      "message": "timed out"
+     }
+    }
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "trigger error: timed out\n",
+    "sent": "press f21\n",
+    "fired": []
+   }
+  },
+  {
+   "name": "daemon closed the connection",
+   "input": {
+    "argv": [
+     "f21",
+     "press"
+    ],
+    "socket_exists": true,
+    "server_replies": false,
+    "failures": {}
+   },
+   "output": {
+    "exit_code": 1,
+    "stdout": "\n",
+    "stderr": "",
+    "sent": "press f21\n",
+    "fired": []
+   }
+  }
+ ]
+}

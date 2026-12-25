@@ -1,0 +1,287 @@
+{
+ "function": "_unique_output_dir / _unique_png_path",
+ "source": "app/screen/controller.py:635-656",
+ "notes": "existing_suffixes are inserted before '.png' for files; 'full' means the bare name plus _2.._999 all exist.",
+ "cases": [
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": []
+   },
+   "output": "screenshot_20260304_050607"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     ""
+    ]
+   },
+   "output": "screenshot_20260304_050607_2"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_2"
+    ]
+   },
+   "output": "screenshot_20260304_050607_3"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_3"
+    ]
+   },
+   "output": "screenshot_20260304_050607_2"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "_2"
+    ]
+   },
+   "output": "screenshot_20260304_050607"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": "full"
+   },
+   "output": "screenshot_20260304_050607_089012"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": []
+   },
+   "output": "screenshot_edited_20260304_050607"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     ""
+    ]
+   },
+   "output": "screenshot_edited_20260304_050607_2"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_2"
+    ]
+   },
+   "output": "screenshot_edited_20260304_050607_3"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_3"
+    ]
+   },
+   "output": "screenshot_edited_20260304_050607_2"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "_2"
+    ]
+   },
+   "output": "screenshot_edited_20260304_050607"
+  },
+  {
+   "input": {
+    "kind": "dir",
+    "prefix": "screenshot_edited_",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": "full"
+   },
+   "output": "screenshot_edited_20260304_050607_089012"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": []
+   },
+   "output": "screenshot_20260304_050607.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     ""
+    ]
+   },
+   "output": "screenshot_20260304_050607_2.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_2"
+    ]
+   },
+   "output": "screenshot_20260304_050607_3.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_3"
+    ]
+   },
+   "output": "screenshot_20260304_050607_2.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "_2"
+    ]
+   },
+   "output": "screenshot_20260304_050607.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": "full"
+   },
+   "output": "screenshot_20260304_050607_089012.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": []
+   },
+   "output": "screenshot_a_20260304_050607.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     ""
+    ]
+   },
+   "output": "screenshot_a_20260304_050607_2.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_2"
+    ]
+   },
+   "output": "screenshot_a_20260304_050607_3.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "",
+     "_3"
+    ]
+   },
+   "output": "screenshot_a_20260304_050607_2.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": [
+     "_2"
+    ]
+   },
+   "output": "screenshot_a_20260304_050607.png"
+  },
+  {
+   "input": {
+    "kind": "png",
+    "stem": "screenshot_a",
+    "stamp": "20260304_050607",
+    "microsecond": 89012,
+    "existing_suffixes": "full"
+   },
+   "output": "screenshot_a_20260304_050607_089012.png"
+  }
+ ]
+}

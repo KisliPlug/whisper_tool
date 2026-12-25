@@ -1,0 +1,167 @@
+{
+ "function": "boxesIntersect(a, b)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Touching edges count as intersecting. A missing box never intersects.",
+ "cases": [
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 120,
+     "y": 110,
+     "w": 5,
+     "h": 5
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 180,
+     "y": 140,
+     "w": 10,
+     "h": 10
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 180.01,
+     "y": 140,
+     "w": 10,
+     "h": 10
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 100
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "w": 99.9,
+     "h": 100
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1000,
+     "h": 1000
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    {
+     "x": 110,
+     "y": 50,
+     "w": 0,
+     "h": 200
+    }
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    null,
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    null
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    {
+     "x": 5,
+     "y": 5,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "output": true
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+hotkey: f21
+streaming: true
+foo:
+  bar: 1
+screen:
+  unknown: 2
+  video_fps: 10

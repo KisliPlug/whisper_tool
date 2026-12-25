@@ -1,0 +1,417 @@
+{
+ "function": "export_gif (frame duration)",
+ "source": "app/screen/exporter.py:22",
+ "notes": "Durations are summed in milliseconds and only then cut to centiseconds. round() is round-half-to-even.",
+ "cases": [
+  {
+   "input": {
+    "fps": 1
+   },
+   "output": {
+    "duration_ms": 1000,
+    "delay_cs": 100,
+    "delay_cs_after_three_equal_frames": 300
+   }
+  },
+  {
+   "input": {
+    "fps": 2
+   },
+   "output": {
+    "duration_ms": 500,
+    "delay_cs": 50,
+    "delay_cs_after_three_equal_frames": 150
+   }
+  },
+  {
+   "input": {
+    "fps": 3
+   },
+   "output": {
+    "duration_ms": 333,
+    "delay_cs": 33,
+    "delay_cs_after_three_equal_frames": 99
+   }
+  },
+  {
+   "input": {
+    "fps": 5
+   },
+   "output": {
+    "duration_ms": 200,
+    "delay_cs": 20,
+    "delay_cs_after_three_equal_frames": 60
+   }
+  },
+  {
+   "input": {
+    "fps": 6
+   },
+   "output": {
+    "duration_ms": 167,
+    "delay_cs": 16,
+    "delay_cs_after_three_equal_frames": 50
+   }
+  },
+  {
+   "input": {
+    "fps": 7
+   },
+   "output": {
+    "duration_ms": 143,
+    "delay_cs": 14,
+    "delay_cs_after_three_equal_frames": 42
+   }
+  },
+  {
+   "input": {
+    "fps": 8
+   },
+   "output": {
+    "duration_ms": 125,
+    "delay_cs": 12,
+    "delay_cs_after_three_equal_frames": 37
+   }
+  },
+  {
+   "input": {
+    "fps": 9
+   },
+   "output": {
+    "duration_ms": 111,
+    "delay_cs": 11,
+    "delay_cs_after_three_equal_frames": 33
+   }
+  },
+  {
+   "input": {
+    "fps": 10
+   },
+   "output": {
+    "duration_ms": 100,
+    "delay_cs": 10,
+    "delay_cs_after_three_equal_frames": 30
+   }
+  },
+  {
+   "input": {
+    "fps": 11
+   },
+   "output": {
+    "duration_ms": 91,
+    "delay_cs": 9,
+    "delay_cs_after_three_equal_frames": 27
+   }
+  },
+  {
+   "input": {
+    "fps": 12
+   },
+   "output": {
+    "duration_ms": 83,
+    "delay_cs": 8,
+    "delay_cs_after_three_equal_frames": 24
+   }
+  },
+  {
+   "input": {
+    "fps": 13
+   },
+   "output": {
+    "duration_ms": 77,
+    "delay_cs": 7,
+    "delay_cs_after_three_equal_frames": 23
+   }
+  },
+  {
+   "input": {
+    "fps": 14
+   },
+   "output": {
+    "duration_ms": 71,
+    "delay_cs": 7,
+    "delay_cs_after_three_equal_frames": 21
+   }
+  },
+  {
+   "input": {
+    "fps": 15
+   },
+   "output": {
+    "duration_ms": 67,
+    "delay_cs": 6,
+    "delay_cs_after_three_equal_frames": 20
+   }
+  },
+  {
+   "input": {
+    "fps": 16
+   },
+   "output": {
+    "duration_ms": 62,
+    "delay_cs": 6,
+    "delay_cs_after_three_equal_frames": 18
+   }
+  },
+  {
+   "input": {
+    "fps": 18
+   },
+   "output": {
+    "duration_ms": 56,
+    "delay_cs": 5,
+    "delay_cs_after_three_equal_frames": 16
+   }
+  },
+  {
+   "input": {
+    "fps": 20
+   },
+   "output": {
+    "duration_ms": 50,
+    "delay_cs": 5,
+    "delay_cs_after_three_equal_frames": 15
+   }
+  },
+  {
+   "input": {
+    "fps": 23
+   },
+   "output": {
+    "duration_ms": 43,
+    "delay_cs": 4,
+    "delay_cs_after_three_equal_frames": 12
+   }
+  },
+  {
+   "input": {
+    "fps": 24
+   },
+   "output": {
+    "duration_ms": 42,
+    "delay_cs": 4,
+    "delay_cs_after_three_equal_frames": 12
+   }
+  },
+  {
+   "input": {
+    "fps": 25
+   },
+   "output": {
+    "duration_ms": 40,
+    "delay_cs": 4,
+    "delay_cs_after_three_equal_frames": 12
+   }
+  },
+  {
+   "input": {
+    "fps": 29
+   },
+   "output": {
+    "duration_ms": 34,
+    "delay_cs": 3,
+    "delay_cs_after_three_equal_frames": 10
+   }
+  },
+  {
+   "input": {
+    "fps": 30
+   },
+   "output": {
+    "duration_ms": 33,
+    "delay_cs": 3,
+    "delay_cs_after_three_equal_frames": 9
+   }
+  },
+  {
+   "input": {
+    "fps": 32
+   },
+   "output": {
+    "duration_ms": 31,
+    "delay_cs": 3,
+    "delay_cs_after_three_equal_frames": 9
+   }
+  },
+  {
+   "input": {
+    "fps": 40
+   },
+   "output": {
+    "duration_ms": 25,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 7
+   }
+  },
+  {
+   "input": {
+    "fps": 48
+   },
+   "output": {
+    "duration_ms": 21,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 50
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 51
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 52
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 60
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 75
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 90
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 100
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 120
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 144
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 240
+   },
+   "output": {
+    "duration_ms": 20,
+    "delay_cs": 2,
+    "delay_cs_after_three_equal_frames": 6
+   }
+  },
+  {
+   "input": {
+    "fps": 0.5
+   },
+   "output": {
+    "duration_ms": 2000,
+    "delay_cs": 200,
+    "delay_cs_after_three_equal_frames": 600
+   }
+  },
+  {
+   "input": {
+    "fps": 7.5
+   },
+   "output": {
+    "duration_ms": 133,
+    "delay_cs": 13,
+    "delay_cs_after_three_equal_frames": 39
+   }
+  },
+  {
+   "input": {
+    "fps": 12.5
+   },
+   "output": {
+    "duration_ms": 80,
+    "delay_cs": 8,
+    "delay_cs_after_three_equal_frames": 24
+   }
+  },
+  {
+   "input": {
+    "fps": 14.985
+   },
+   "output": {
+    "duration_ms": 67,
+    "delay_cs": 6,
+    "delay_cs_after_three_equal_frames": 20
+   }
+  },
+  {
+   "input": {
+    "fps": 23.976
+   },
+   "output": {
+    "duration_ms": 42,
+    "delay_cs": 4,
+    "delay_cs_after_three_equal_frames": 12
+   }
+  },
+  {
+   "input": {
+    "fps": 29.97
+   },
+   "output": {
+    "duration_ms": 33,
+    "delay_cs": 3,
+    "delay_cs_after_three_equal_frames": 9
+   }
+  }
+ ]
+}

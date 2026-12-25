@@ -1,0 +1,4 @@
+input_device: |
+  Microphone
+  Array
+hotkey: f21

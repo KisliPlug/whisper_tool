@@ -1,0 +1,115 @@
+{
+ "function": "app.platform.linux._TERMINAL_WINDOW_CLASSES membership",
+ "source": "app/platform/linux.py:241-252",
+ "notes": "Comparison is exact and case-sensitive.",
+ "cases": [
+  {
+   "input": "Alacritty",
+   "output": true
+  },
+  {
+   "input": "URxvt",
+   "output": true
+  },
+  {
+   "input": "alacritty",
+   "output": true
+  },
+  {
+   "input": "com.mitchellh.ghostty",
+   "output": true
+  },
+  {
+   "input": "foot",
+   "output": true
+  },
+  {
+   "input": "ghostty",
+   "output": true
+  },
+  {
+   "input": "gnome-terminal",
+   "output": true
+  },
+  {
+   "input": "io.elementary.terminal",
+   "output": true
+  },
+  {
+   "input": "kitty",
+   "output": true
+  },
+  {
+   "input": "konsole",
+   "output": true
+  },
+  {
+   "input": "org.gnome.Terminal",
+   "output": true
+  },
+  {
+   "input": "org.kde.konsole",
+   "output": true
+  },
+  {
+   "input": "org.wezfurlong.wezterm",
+   "output": true
+  },
+  {
+   "input": "st",
+   "output": true
+  },
+  {
+   "input": "terminator",
+   "output": true
+  },
+  {
+   "input": "tilix",
+   "output": true
+  },
+  {
+   "input": "urxvt",
+   "output": true
+  },
+  {
+   "input": "wezterm",
+   "output": true
+  },
+  {
+   "input": "xterm",
+   "output": true
+  },
+  {
+   "input": "Kitty",
+   "output": false
+  },
+  {
+   "input": "XTerm",
+   "output": false
+  },
+  {
+   "input": "footclient",
+   "output": false
+  },
+  {
+   "input": "st-256color",
+   "output": false
+  },
+  {
+   "input": "Gnome-terminal",
+   "output": false
+  },
+  {
+   "input": "Tilix",
+   "output": false
+  },
+  {
+   "input": "firefox",
+   "output": false
+  },
+  {
+   "input": "",
+   "output": false
+  }
+ ]
+}

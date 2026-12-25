@@ -1,0 +1,96 @@
+{
+  "text_item_gets_press_even_with_a_drawing_tool": {
+    "reason": "A press picks what is really under the pointer. Formerly its position was moved to the grid first.",
+    "steps": {
+      "11": {"selected": []},
+      "12": {"items": [{"id": "item1", "noteId": 1, "type": "text", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 60, "w": 280, "h": 120}, "text": "note"}]},
+      "13": {"selected": ["item1"], "undo_depth": 1}
+    }
+  },
+  "move_items": {
+    "reason": "The pointer is exactly between two lines of the grid, and the page got a slightly smaller number.",
+    "steps": {
+      "11": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 100, "w": 60, "h": 60}}, {"id": "item2", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 360, "y": 200, "w": 60, "h": 60}}]},
+      "21": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 60, "y": 100, "w": 60, "h": 60}}, {"id": "item2", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 320, "y": 200, "w": 60, "h": 60}}]},
+      "23": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 100, "w": 60, "h": 60}}, {"id": "item2", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 360, "y": 200, "w": 60, "h": 60}}]}
+    }
+  },
+  "undo_redo": {
+    "reason": "Undo and redo leave nothing selected that is not in the open note any more.",
+    "steps": {
+      "10": {"selected": []},
+      "17": {"selected": []}
+    }
+  },
+  "undo_keeps_typed_text": {
+    "reason": "Undo and redo leave nothing selected that is not in the open note any more.",
+    "steps": {
+      "18": {"selected": []}
+    }
+  },
+  "undo_can_select_an_item_of_another_note": {
+    "reason": "Undo and redo leave nothing selected that is not in the open note any more.",
+    "steps": {
+      "13": {"selected": []},
+      "15": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 100, "w": 100, "h": 80}}]},
+      "16": {"undo_depth": 2, "redo_depth": 1},
+      "17": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 100, "w": 100, "h": 80}}], "undo_depth": 2}
+    }
+  },
+  "delete_after_undo_leaves_phantom_step": {
+    "reason": "Undo and redo leave nothing selected that is not in the open note any more. So `Delete` finds nothing and is no step for the undo.",
+    "steps": {
+      "4": {"selected": []},
+      "5": {"undo_depth": 0, "redo_depth": 1},
+      "6": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 100, "y": 100, "w": 60, "h": 60}}], "undo_depth": 1, "redo_depth": 0}
+    }
+  },
+  "notes": {
+    "reason": "The name can be empty while it is being typed.",
+    "steps": {
+      "6": {"notes": [{"id": 1, "text": "one"}, {"id": 2, "text": "", "name": ""}]},
+      "7": {"notes": [{"id": 1, "text": "one"}, {"id": 2, "name": "Note 2", "text": ""}]}
+    }
+  },
+  "settings_sliders": {
+    "reason": "The size of texts is changed from the value that is shown, also while a shape is selected. A slider that is already at its end makes no step for the undo.",
+    "steps": {
+      "9": {"undo_depth": 4},
+      "11": {"font_size": 24}
+    }
+  },
+  "settings_stuck_for_text_items": {
+    "reason": "The width of lines is changed from the value that is shown, also while a text is selected. A slider that changes nothing makes no step for the undo.",
+    "steps": {
+      "8": {"width": 6},
+      "12": {"undo_depth": 4},
+      "13": {"undo_depth": 5},
+      "14": {"undo_depth": 5}
+    }
+  },
+  "slider_focus_blocks_shortcuts": {
+    "reason": "The keys go on working after a slider has been used.",
+    "steps": {
+      "7": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 20, "w": 60, "h": 60}}], "undo_depth": 1, "redo_depth": 1},
+      "8": {"tool": "pen", "wheel": {"mode": "tools", "hover": "pen", "x": 136, "y": 196}},
+      "9": {"items": [], "selected": [], "undo_depth": 2, "redo_depth": 0},
+      "11": {"wheel": null}
+    }
+  },
+  "settings_clear": {
+    "reason": "Clearing an empty note makes no step for the undo.",
+    "steps": {
+      "15": {"undo_depth": 5},
+      "19": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 20, "w": 60, "h": 60}}, {"id": "item2", "noteId": 2, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 120, "w": 60, "h": 60}}, {"id": "item3", "noteId": 2, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 220, "w": 60, "h": 60}}], "undo_depth": 4},
+      "20": {"items": [{"id": "item1", "noteId": 1, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 20, "w": 60, "h": 60}}, {"id": "item2", "noteId": 2, "type": "rect", "colorName": "red", "width": 4, "fontSize": 20, "box": {"x": 560, "y": 120, "w": 60, "h": 60}}], "undo_depth": 3}
+    }
+  },
+  "wheel": {
+    "reason": "An open wheel has room for its whole ring. Formerly the edges of the window could cut it off.",
+    "steps": {
+      "10": {"wheel_anchor": {"x": 116, "y": 116}},
+      "11": {"wheel": {"mode": "tools", "hover": "pen", "x": 116, "y": 116}},
+      "12": {"wheel": {"mode": "tools", "hover": "pen", "x": 968, "y": 605}, "wheel_anchor": {"x": 968, "y": 605}}
+    }
+  }
+}

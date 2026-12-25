@@ -1,0 +1,229 @@
+{
+ "function": "ScreenController._copy_images_to_clipboard",
+ "source": "app/screen/controller.py:609-625",
+ "notes": "clip_note is appended verbatim to the SHOT_SAVED line.",
+ "cases": [
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (image file copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 1,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (2 image files copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png",
+       "p1.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 2,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png",
+       "p1.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 3,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (3 image files copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png",
+       "p1.png",
+       "p2.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "windows",
+    "count": 3,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "files",
+      [
+       "p0.png",
+       "p1.png",
+       "p2.png"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (image copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 1,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (first image copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 2,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 3,
+    "error": null
+   },
+   "output": {
+    "clip_note": " (first image copied to clipboard)",
+    "clip_error": null,
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "platform": "linux",
+    "count": 3,
+    "error": "[WinError 5] Access is denied."
+   },
+   "output": {
+    "clip_note": " (clipboard failed: [WinError 5] Access is denied.)",
+    "clip_error": "[WinError 5] Access is denied.",
+    "calls": [
+     [
+      "image",
+      "p0.png"
+     ]
+    ]
+   }
+  }
+ ]
+}

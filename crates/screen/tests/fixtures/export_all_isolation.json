@@ -1,0 +1,87 @@
+{
+ "function": "export_all",
+ "source": "app/screen/exporter.py:105-118",
+ "notes": "Documents today's behaviour: failures reach only stdout and the caller is told nothing.",
+ "cases": [
+  {
+   "input": {
+    "failing_formats": []
+   },
+   "output": {
+    "attempted_in_order": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ],
+    "raised": null,
+    "stdout": ""
+   }
+  },
+  {
+   "input": {
+    "failing_formats": [
+     "recording.gif"
+    ]
+   },
+   "output": {
+    "attempted_in_order": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ],
+    "raised": null,
+    "stdout": "  [recording.gif] export failed: [Errno 28] No space left on device\n"
+   }
+  },
+  {
+   "input": {
+    "failing_formats": [
+     "recording.mp4"
+    ]
+   },
+   "output": {
+    "attempted_in_order": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ],
+    "raised": null,
+    "stdout": "  [recording.mp4] export failed: [Errno 28] No space left on device\n"
+   }
+  },
+  {
+   "input": {
+    "failing_formats": [
+     "frames.png"
+    ]
+   },
+   "output": {
+    "attempted_in_order": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ],
+    "raised": null,
+    "stdout": "  [frames.png] export failed: [Errno 28] No space left on device\n"
+   }
+  },
+  {
+   "input": {
+    "failing_formats": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ]
+   },
+   "output": {
+    "attempted_in_order": [
+     "recording.gif",
+     "recording.mp4",
+     "frames.png"
+    ],
+    "raised": null,
+    "stdout": "  [recording.gif] export failed: [Errno 28] No space left on device\n  [recording.mp4] export failed: [Errno 28] No space left on device\n  [frames.png] export failed: [Errno 28] No space left on device\n"
+   }
+  }
+ ]
+}

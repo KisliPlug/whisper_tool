@@ -1,0 +1,576 @@
+{
+ "function": "export_gif",
+ "source": "app/screen/exporter.py:21-32",
+ "notes": "delay_cs is what a player sees. decoded_frames_are_exact is false only when a frame had more than 256 colours. gif_b64 is for reference; do not compare bytes.",
+ "cases": [
+  {
+   "name": "three different frames",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 3,
+    "frames_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 64,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAACAAGAAAIDgABCBxIsKDBgwgTDgwIACH5BAgGAAAALAAAAAAIAAYAgQD/AAAAAAAAAAAAAAgOAAEIHEiwoMGDCBMODAgAIfkECAYAAAAsAAAAAAgABgCFP0E8NkE3LUEyPzQ3NjQyLTQtJEEtG0EoJDQoGzQjPycyNictLScoJCcjGyceEkEjCUEeAEEZEjQeCTQZADQUEicZCScUACcPPxotNhooLRojJBoeGxoZEhoUCRoPABoKPw0oNg0jLQ0ePwAjNgAeLQAZJA0ZGw0UJAAUGwAPEg0PCQ0KAA0FEgAKCQAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDkAX7hokQJFCRIjWKxQccKEiBAgPnjowGGDhgwYLlio4KABgwUKKEyQkABBAQIDIkB4cMCAgAAAAgIAOw=="
+   }
+  },
+  {
+   "name": "a repeated frame extends the previous delay",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 6,
+    "frames_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 20,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 13,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 64,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIFAAAACwAAAAACAAGAAAIDgABCBxIsKDBgwgTDgwIACH5BAgNAAAALAAAAAAIAAYAgQD/AAAAAAAAAAAAAAgOAAEIHEiwoMGDCBMODAgAIfkECAYAAAAsAAAAAAgABgCFP0E8NkE3LUEyPzQ3NjQyLTQtJEEtG0EoJDQoGzQjPycyNictLScoJCcjGyceEkEjCUEeAEEZEjQeCTQZADQUEicZCScUACcPPxotNhooLRojJBoeGxoZEhoUCRoPABoKPw0oNg0jLQ0ePwAjNgAeLQAZJA0ZGw0UJAAUGwAPEg0PCQ0KAA0FEgAKCQAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDkAX7hokQJFCRIjWKxQccKEiBAgPnjowGGDhgwYLlio4KABgwUKKEyQkABBAQIDIkB4cMCAgAAAAgIAOw=="
+   }
+  },
+  {
+   "name": "the first frame comes back later",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 4,
+    "frames_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 13,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAACAAGAAAIDgABCBxIsKDBgwgTDgwIACH5BAgGAAAALAAAAAAIAAYAgQD/AAAAAAAAAAAAAAgOAAEIHEiwoMGDCBMODAgAIfkECA0AAAAsAAAAAAgABgCB/wAAAAAAAAAAAAAACA4AAQgcSLCgwYMIEw4MCAA7"
+   }
+  },
+  {
+   "name": "every frame identical",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 4,
+    "frames_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 26,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIGgAAACwAAAAACAAGAAAIDgABCBxIsKDBgwgTDgwIADs="
+   }
+  },
+  {
+   "name": "one frame",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 1,
+    "frames_rgb_b64": [
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 64,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oABoKCRoPEhoUGxoZJBoeLRojNhooPxotACcPCScUEicZGyceJCcjLScoNictPycyADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3AEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIUAAD9BPDZBNy1BMj80NzY0Mi00LSRBLRtBKCQ0KBs0Iz8nMjYnLS0nKCQnIxsnHhJBIwlBHgBBGRI0Hgk0GQA0FBInGQknFAAnDz8aLTYaKC0aIyQaHhsaGRIaFAkaDwAaCj8NKDYNIy0NHj8AIzYAHi0AGSQNGRsNFCQAFBsADxINDwkNCgANBRIACgkABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAACAAGAAAIOQBfuGiRAkUJEiNYrFBxwoSIECA+eOjAYYOGDBguWKjgoAGDBQooTJCQAEEBAgMiQHhwwICAAAACAgA7"
+   }
+  },
+  {
+   "name": "one frame, both sides at least 16 px",
+   "input": {
+    "fps": 15,
+    "width": 20,
+    "height": 18,
+    "frame_count": 1,
+    "frames_rgb_b64": [
+     "AAAACQAFEgAKGwAPJAAULQAZNgAePwAjSAAoUQAtWgAyYwA3bAA8dQBBfgBGhwBLkABQmQBVogBaqwBfAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jPw0oSA0tUQ0yWg03Yw08bA1BdQ1Gfg1Lhw1QkA1VmQ1aog1fqw1kABoKCRoPEhoUGxoZJBoeLRojNhooPxotSBoyURo3Who8YxpBbBpGdRpLfhpQhxpVkBpamRpfohpkqxppACcPCScUEicZGyceJCcjLScoNictPycySCc3USc8WidBYydGbCdLdSdQfidVhydakCdfmSdkoidpqyduADQUCTQZEjQeGzQjJDQoLTQtNjQyPzQ3SDQ8UTRBWjRGYzRLbDRQdTRVfjRahzRfkDRkmTRpojRuqzRzAEEZCUEeEkEjG0EoJEEtLUEyNkE3P0E8SEFBUUFGWkFLY0FQbEFVdUFafkFfh0FkkEFpmUFuokFzq0F4AE4eCU4jEk4oG04tJE4yLU43Nk48P05BSE5GUU5LWk5QY05VbE5adU5ffk5kh05pkE5umU5zok54q059AFsjCVsoElstG1syJFs3LVs8NltBP1tGSFtLUVtQWltVY1tabFtfdVtkfltph1tukFtzmVt4olt9q1uCAGgoCWgtEmgyG2g3JGg8LWhBNmhGP2hLSGhQUWhVWmhaY2hfbGhkdWhpfmhuh2hzkGh4mWh9omiCq2iHAHUtCXUyEnU3G3U8JHVBLXVGNnVLP3VQSHVVUXVaWnVfY3VkbHVpdXVufnVzh3V4kHV9mXWConWHq3WMAIIyCYI3EoI8G4JBJIJGLYJLNoJQP4JVSIJaUYJfWoJkY4JpbIJudYJzfoJ4h4J9kIKCmYKHooKMq4KRAI83CY88Eo9BG49GJI9LLY9QNo9VP49aSI9fUY9kWo9pY49ubI9zdY94fo99h4+CkI+HmY+Moo+Rq4+WAJw8CZxBEpxGG5xLJJxQLZxVNpxaP5xfSJxkUZxpWpxuY5xzbJx4dZx9fpyCh5yHkJyMmZyRopyWq5ybAKlBCalGEqlLG6lQJKlVLalaNqlfP6lkSKlpUaluWqlzY6l4bKl9damCfqmHh6mMkKmRmamWoqmbq6mgALZGCbZLErZQG7ZVJLZaLbZfNrZkP7ZpSLZuUbZzWrZ4Y7Z9bLaCdbaHfraMh7aRkLaWmbaboragq7alAMNLCcNQEsNVG8NaJMNfLcNkNsNpP8NuSMNzUcN4WsN9Y8OCbMOHdcOMfsORh8OWkMObmcOgosOlq8OqANBQCdBVEtBaG9BfJNBkLdBpNtBuP9BzSNB4UdB9WtCCY9CHbNCMddCRftCWh9CbkNCgmdClotCqq9CvAN1VCd1aEt1fG91kJN1pLd1uNt1zP914SN19Ud2CWt2HY92MbN2Rdd2Wft2bh92gkN2lmd2qot2vq920"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 20,
+    "height": 18,
+    "global_table_entries": 256,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 20,
+      "height": 18,
+      "interlaced": true,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": false,
+    "decoded_rgb_b64": [
+     "AAAACQAFFwANFwANKQAXKQAXNgAeRAAmRAAmVgAwVgAwYwA3cQA/cQA/fgBGhwBLkABQmQBVpwBdpwBdABQICQ0KFw0SFw0SKQ0cKQ0cNg0jRA0rRA0rUQ0yWg03Yw08cQ1EcQ1Egw1Ogw1OkBRYmQ1apw1ipw1iABQICRoPFxoXFxoXKRohKRohNhooRBowRBowURo3Who8YxpBcRpJcRpJfhpQhxpVkBRYmRpfpxpnpxpnAC4SCScUFyccFyccJCcjLScoNictRCc1RCc1Vic/Vic/YydGcSdOcSdOfidVhydakCdfmSdkpydspydsAC4SCTQZFzQhFzQhKTQrKTQrNjQyRDQ6RDQ6UTRBWjRGYzRLcTRTcTRTfjRahzRfkDRkmTRppzRxpzRxAEEZCUEeF0EmF0EmKUEwKUEwNkE3REE/REE/UUFGWkFLY0FQcUFYcUFYg0Fig0FikEFpmUFup0F2p0F2AE4eCU4jF04rF04rJE4yLU43Nk48RE5ERE5EUU5LWk5QY05VcU5dcU5dg05ng05nkFVxmU5zp057p057AFsjCVsoF1swF1swKVs6KVs6NltBRFtJRFtJVltTVltTY1tacVticVtifltph1tukFVxmVt4p1uAp1uAAGgoCWgtF2g1F2g1KWg/KWg/NmhGRGhORGhOVmhYVmhYY2hfcWhncWhnfmhuh2hzkGh4mWh9p2iFp2iFAHUtCXUyF3U6F3U6JHVBLXVGNnVLRHVTRHVTVnVdVnVdY3VkcXVscXVsfnVzh3V4kHV9mXWCp3WKp3WKAIIyCYI3F4I/F4I/KYJJKYJJNoJQRIJYRIJYVoJiVoJiY4JpcYJxcYJxg4J7g4J7kIKCmYKHp4KPp4KPAI83CY88F49EF49EJI9LLY9QNo9VRI9dRI9dUY9kWo9pY49ucY92cY92g4+Ag4+AkI+HmY+Mp4+Up4+UAKM/CZxBEpxGG5xLKZxTKZxTNpxaRJxiRJxiUZxpWpxuY5xzcZx7cZx7fpyCh5yHkJyMmZyRp5yZp5yZAKM/CalGF6lOF6lOJKlVLalaNqlfRKlnRKlnVqlxVqlxY6l4camAcamAfqmHh6mMkKmRmamWp6mep6meALZGCbZLF7ZTF7ZTJLZaLbZfNrZkRLZsRLZsVrZ2VrZ2Y7Z9cbaFcbaFfraMh7aRkLaWmbabp7ajp7ajAMNLCcNQF8NYF8NYJMNfLcNkNsNpRMNxRMNxVsN7VsN7Y8OCccOKccOKg8OUg8OUkMObmcOgp8Oop8OoANdTCdBVF9BdF9BdKdBnKdBnNtBuRNB2RNB2VtCAVtCAY9CHbNCMddCRg9CZg9CZkNCgmdClp9Ctp9CtANdTCd1aF91iF91iJN1pLd1uNt1zRN17RN17Ud2CWt2HY92Mcd2Ucd2Ug92eg92ekN2lmd2qp92yp92y"
+    ],
+    "gif_b64": "R0lGODlhFAASAIcAAKfdspndqqfQrZnQpZDdpZDQoIPdnoPQmafDqJnDoJDDm4PDlKe2o5m2m5C2loe2kX62jHHdlGPdjHXQkWzQjGPQh1rdh1HdglbQgHHDimPDglbDe3G2hWO2fVa2dqepnpmplqecmZmckZCpkZCcjIepjH6ph4ech36cgnGpgGOpeHGce2Occ1apcVqcblGcaUTdezbdc0TQdjbQbi3dbiTdaSnQZ0TDcTbDaS3DZCTDXxfdYgndWhfQXQnQVQDXUxfDWAnDUADDS0S2bDa2ZC22XyS2Whe2Uwm2SwC2RkSpZzapX0ScYjacWi2pWiSpVSmcUxepTgmpRhucSxKcRgmcQQCjP6ePlJmPjKeCj5mCh5CPh5CCgoOPgIOCe6d1ipl1gpB1fYd1eH51c6dohZlofZBoeIdoc35obnGPdmOPbnGCcWOCaVqPaVGPZFaCYnF1bGN1ZFZ1XXFoZ2NoX1ZoWESPXTaPVUSCWDaCUC2PUCSPSymCSUR1UzZ1Sy11RiR1QRePRAmPPBeCPwmCNwCPNwCCMhd1Ogl1MgB1LURoTjZoRiloPxdoNQloLQBoKKdbgJlbeKdOe5lOc5BVcYdbbn5baYNOZ6dBdplBbpBBaYNBYnFbYmNbWnFOXWNOVVZbU1pOUFFOS3FBWGNBUFpBS1FBRqc0cZk0aacnbJknZJA0ZJAnX4c0X340WocnWn4nVXE0U2M0S3EnTmMnRlo0RlE0QVYnP0RbSTZbQURORDZOPClbOi1ONyROMkRBPzZBNylBMBdbMAlbKBdOKwlOIwBbIwBOHhdBJglBHgBBGUQ0OjY0MkQnNTYnLSk0Ky0nKCQnIxc0IQk0GRcnHAknFAAuEqcaZ5kaX6cNYpkNWpAUWIcaVX4aUIMNTqcAXZkAVZAAUIcAS34ARnEaSWMaQXENRGMNPFoaPFEaN1oNN1ENMnEAP2MAN1YAMEQaMDYaKEQNKzYNIykaISkNHEQAJjYAHikAFxcaFwkaDxcNEgkNCgAUCBcADQkABQAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAAFAASAEAI/wD/+evX7949e/XquXPXjh27ceLCgfv27ZGjRo0YMVqkSFGdOnTmzEFzxkwZMmR++OjRw4aNGTJkYMBQgcKEAwcKDBAgwNo0adKePWO2bJmtWrJixXLVahWqU6esVKEyBQqUJkyYvHDBYsUKFCdIiAgRgl8+fPjmzYP37l06dOXIkevGbRu2a9eOFSNGzFevXbp0iQr1yZOnS5coTZIkyRChQYP48MmDB8+bN2zWrPHihYuWLFmSIDlyxEgRIkOGePDQgQMHCA8cNGDAgN8+ffro0ZMXL946defMmfPmbZu2bNmsVaNGLRo0Z82a3bpFa9YsWK9YqUqVSlkyZMiCBaYD9uuXqVKkRo3atElTJkyYjA0TJowXr1y4cIEC1YkTJ0uVUBIJJJAkgsghhwDyhx999CGHHHHAAccYYoQBxhdfFCJIIIHsoccddtjhRhtqpJFGF11sgcUVV1ghRRRRPOHEEkoo0UILKqSQggkljADCBx8IEQQQQOiQAw433LDBBhpkkMECCyiQAAII/MDDDjvUQEMMMMBwgQUSRBCBAQYQEAAAAAQEADs="
+   }
+  },
+  {
+   "name": "small change keeps full-size frames",
+   "input": {
+    "fps": 15,
+    "width": 8,
+    "height": 6,
+    "frame_count": 3,
+    "frames_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAAAQID/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 8,
+    "height": 6,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 8,
+      "height": 6,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAAAQID/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA",
+     "/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"
+    ],
+    "gif_b64": "R0lGODlhCAAGAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAACAAGAAAIDgABCBxIsKDBgwgTDgwIACH5BAgGAAAALAAAAAAIAAYAgf8AAAECAwAAAAAAAAgPAAEIHEiwIMEABhMqTBgQACH5BAgGAAAALAAAAAAIAAYAgf8AAAAAAAAAAAAAAAgOAAEIHEiwoMGDCBMODAgAOw=="
+   }
+  },
+  {
+   "name": "odd size stays odd",
+   "input": {
+    "fps": 15,
+    "width": 7,
+    "height": 5,
+    "frame_count": 2,
+    "frames_rgb_b64": [
+     "AAAACQAFEgAKGwAPJAAULQAZNgAeAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jABoKCRoPEhoUGxoZJBoeLRojNhooACcPCScUEicZGyceJCcjLScoNictADQUCTQZEjQeGzQjJDQoLTQtNjQy",
+     "KAAAMQAFOgAKQwAPTAAUVQAZXgAeKA0FMQ0KOg0PQw0UTA0ZVQ0eXg0jKBoKMRoPOhoUQxoZTBoeVRojXhooKCcPMScUOicZQyceTCcjVScoXictKDQUMTQZOjQeQzQjTDQoVTQtXjQy"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 7,
+    "height": 5,
+    "global_table_entries": 64,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 7,
+      "height": 5,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 7,
+      "height": 5,
+      "interlaced": false,
+      "local_table_entries": 64,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "AAAACQAFEgAKGwAPJAAULQAZNgAeAA0FCQ0KEg0PGw0UJA0ZLQ0eNg0jABoKCRoPEhoUGxoZJBoeLRojNhooACcPCScUEicZGyceJCcjLScoNictADQUCTQZEjQeGzQjJDQoLTQtNjQy",
+     "KAAAMQAFOgAKQwAPTAAUVQAZXgAeKA0FMQ0KOg0PQw0UTA0ZVQ0eXg0jKBoKMRoPOhoUQxoZTBoeVRojXhooKCcPMScUOicZQyceTCcjVScoXictKDQUMTQZOjQeQzQjTDQoVTQtXjQy"
+    ],
+    "gif_b64": "R0lGODlhBwAFAIUAADY0Mi00LSQ0KDYnLS0nKCQnIxs0IxsnHjYaKC0aIyQaHhsaGRI0Hgk0GQA0FBInGQknFAAnDxIaFAkaDwAaCjYNIy0NHiQNGTYAHi0AGSQAFBsNFBsADxINDwkNCgANBRIACgkABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAABwAFAAAIKgBFhADBQUMGDB88dNhwwUIFChMkLFCQAEEECA8OFCAwwEEDBgYEBAAQEAAh+QQIBgAAACwAAAAABwAFAIVeNDJVNC1MNCheJy1VJyhMJyNDNCNDJx5eGihVGiNMGh5DGhk6NB4xNBkoNBQ6JxkxJxQoJw86GhQxGg8oGgpeDSNVDR5MDRleAB5VABlMABRDDRRDAA86DQ8xDQooDQU6AAoxAAUoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIKgBFhADBQUMGDB88dNhwwUIFChMkLFCQAEEECA8OFCAwwEEDBgYEBAAQEAA7"
+   }
+  },
+  {
+   "name": "exactly 256 colours",
+   "input": {
+    "fps": 15,
+    "width": 16,
+    "height": 16,
+    "frame_count": 2,
+    "frames_rgb_b64": [
+     "AAAAAQEBAgICAwMDBAQEBQUFBgYGBwcHCAgICQkJCgoKCwsLDAwMDQ0NDg4ODw8PEBAQEREREhISExMTFBQUFRUVFhYWFxcXGBgYGRkZGhoaGxsbHBwcHR0dHh4eHx8fICAgISEhIiIiIyMjJCQkJSUlJiYmJycnKCgoKSkpKioqKysrLCwsLS0tLi4uLy8vMDAwMTExMjIyMzMzNDQ0NTU1NjY2Nzc3ODg4OTk5Ojo6Ozs7PDw8PT09Pj4+Pz8/QEBAQUFBQkJCQ0NDRERERUVFRkZGR0dHSEhISUlJSkpKS0tLTExMTU1NTk5OT09PUFBQUVFRUlJSU1NTVFRUVVVVVlZWV1dXWFhYWVlZWlpaW1tbXFxcXV1dXl5eX19fYGBgYWFhYmJiY2NjZGRkZWVlZmZmZ2dnaGhoaWlpampqa2trbGxsbW1tbm5ub29vcHBwcXFxcnJyc3NzdHR0dXV1dnZ2d3d3eHh4eXl5enp6e3t7fHx8fX19fn5+f39/gICAgYGBgoKCg4ODhISEhYWFhoaGh4eHiIiIiYmJioqKi4uLjIyMjY2Njo6Oj4+PkJCQkZGRkpKSk5OTlJSUlZWVlpaWl5eXmJiYmZmZmpqam5ubnJycnZ2dnp6en5+foKCgoaGhoqKio6OjpKSkpaWlpqamp6enqKioqampqqqqq6urrKysra2trq6ur6+vsLCwsbGxsrKys7OztLS0tbW1tra2t7e3uLi4ubm5urq6u7u7vLy8vb29vr6+v7+/wMDAwcHBwsLCw8PDxMTExcXFxsbGx8fHyMjIycnJysrKy8vLzMzMzc3Nzs7Oz8/P0NDQ0dHR0tLS09PT1NTU1dXV1tbW19fX2NjY2dnZ2tra29vb3Nzc3d3d3t7e39/f4ODg4eHh4uLi4+Pj5OTk5eXl5ubm5+fn6Ojo6enp6urq6+vr7Ozs7e3t7u7u7+/v8PDw8fHx8vLy8/Pz9PT09fX19vb29/f3+Pj4+fn5+vr6+/v7/Pz8/f39/v7+////",
+     "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ"
+    ]
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 16,
+    "height": 16,
+    "global_table_entries": 256,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 16,
+      "height": 16,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 16,
+      "height": 16,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": [
+     "AAAAAQEBAgICAwMDBAQEBQUFBgYGBwcHCAgICQkJCgoKCwsLDAwMDQ0NDg4ODw8PEBAQEREREhISExMTFBQUFRUVFhYWFxcXGBgYGRkZGhoaGxsbHBwcHR0dHh4eHx8fICAgISEhIiIiIyMjJCQkJSUlJiYmJycnKCgoKSkpKioqKysrLCwsLS0tLi4uLy8vMDAwMTExMjIyMzMzNDQ0NTU1NjY2Nzc3ODg4OTk5Ojo6Ozs7PDw8PT09Pj4+Pz8/QEBAQUFBQkJCQ0NDRERERUVFRkZGR0dHSEhISUlJSkpKS0tLTExMTU1NTk5OT09PUFBQUVFRUlJSU1NTVFRUVVVVVlZWV1dXWFhYWVlZWlpaW1tbXFxcXV1dXl5eX19fYGBgYWFhYmJiY2NjZGRkZWVlZmZmZ2dnaGhoaWlpampqa2trbGxsbW1tbm5ub29vcHBwcXFxcnJyc3NzdHR0dXV1dnZ2d3d3eHh4eXl5enp6e3t7fHx8fX19fn5+f39/gICAgYGBgoKCg4ODhISEhYWFhoaGh4eHiIiIiYmJioqKi4uLjIyMjY2Njo6Oj4+PkJCQkZGRkpKSk5OTlJSUlZWVlpaWl5eXmJiYmZmZmpqam5ubnJycnZ2dnp6en5+foKCgoaGhoqKio6OjpKSkpaWlpqamp6enqKioqampqqqqq6urrKysra2trq6ur6+vsLCwsbGxsrKys7OztLS0tbW1tra2t7e3uLi4ubm5urq6u7u7vLy8vb29vr6+v7+/wMDAwcHBwsLCw8PDxMTExcXFxsbGx8fHyMjIycnJysrKy8vLzMzMzc3Nzs7Oz8/P0NDQ0dHR0tLS09PT1NTU1dXV1tbW19fX2NjY2dnZ2tra29vb3Nzc3d3d3t7e39/f4ODg4eHh4uLi4+Pj5OTk5eXl5ubm5+fn6Ojo6enp6urq6+vr7Ozs7e3t7u7u7+/v8PDw8fHx8vLy8/Pz9PT09fX19vb29/f3+Pj4+fn5+vr6+/v7/Pz8/f39/v7+////",
+     "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ"
+    ],
+    "gif_b64": "R0lGODlhEAAQAIcAAP////7+/v39/fz8/Pv7+/r6+vn5+fj4+Pf39/b29vX19fT09PPz8/Ly8vHx8fDw8O/v7+7u7u3t7ezs7Ovr6+rq6unp6ejo6Ofn5+bm5uXl5eTk5OPj4+Li4uHh4eDg4N/f397e3t3d3dzc3Nvb29ra2tnZ2djY2NfX19bW1tXV1dTU1NPT09LS0tHR0dDQ0M/Pz87Ozs3NzczMzMvLy8rKysnJycjIyMfHx8bGxsXFxcTExMPDw8LCwsHBwcDAwL+/v76+vr29vby8vLu7u7q6urm5ubi4uLe3t7a2trW1tbS0tLOzs7KysrGxsbCwsK+vr66urq2traysrKurq6qqqqmpqaioqKenp6ampqWlpaSkpKOjo6KioqGhoaCgoJ+fn56enp2dnZycnJubm5qampmZmZiYmJeXl5aWlpWVlZSUlJOTk5KSkpGRkZCQkI+Pj46Ojo2NjYyMjIuLi4qKiomJiYiIiIeHh4aGhoWFhYSEhIODg4KCgoGBgYCAgH9/f35+fn19fXx8fHt7e3p6enl5eXh4eHd3d3Z2dnV1dXR0dHNzc3JycnFxcXBwcG9vb25ubm1tbWxsbGtra2pqamlpaWhoaGdnZ2ZmZmVlZWRkZGNjY2JiYmFhYWBgYF9fX15eXl1dXVxcXFtbW1paWllZWVhYWFdXV1ZWVlVVVVRUVFNTU1JSUlFRUVBQUE9PT05OTk1NTUxMTEtLS0pKSklJSUhISEdHR0ZGRkVFRURERENDQ0JCQkFBQUBAQD8/Pz4+Pj09PTw8PDs7Ozo6Ojk5OTg4ODc3NzY2NjU1NTQ0NDMzMzIyMjExMTAwMC8vLy4uLi0tLSwsLCsrKyoqKikpKSgoKCcnJyYmJiUlJSQkJCMjIyIiIiEhISAgIB8fHx4eHh0dHRwcHBsbGxoaGhkZGRgYGBcXFxYWFhUVFRQUFBMTExISEhERERAQEA8PDw4ODg0NDQwMDAsLCwoKCgkJCQgICAcHBwYGBgUFBQQEBAMDAwICAgEBAQAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIBgAAACwAAAAAEAAQAAAI/wD/+evHb5++fPju2atHb568ePDeuWvHbp26dOjOmStHbpy4cOC+eevGbZu2bNiuWatGbZq0aNCeOWvGbJmyZMiOGStGbJiwYMB++erFa5euXLhu2apFa5asWLBeuWrFapWqVKhOmSpFapSoUKA+eerEaZOmTJguWapEaZKkSJAeOWrEaJGiRIgOGSpEaJCgQID++OnDZ4+ePHju2KlDZ46cOHDeuGnDZo2aNGjOmClDZoyYMGC+eOnCZYuWLFiuWKlCZYqUKFCeOGnCZImSJEiOGClCZIiQIEB++OjBY4eOHDhu2KhBY4aMGDBeuGjBYoWKFChOmChBYoSIECA+eCTowGGDhgwYLlioQGGChAgQHjhowGCBggQIDhgoQGCAgAAABAQAIfkECAYAAAAsAAAAABAAEACBCQkJAAAAAAAAAAAACB0AAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYEBAQA7"
+   }
+  },
+  {
+   "name": "more than 256 colours is quantised",
+   "input": {
+    "fps": 15,
+    "width": 64,
+    "height": 48,
+    "frame_count": 2,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 64,
+    "height": 48,
+    "global_table_entries": 256,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 64,
+      "height": 48,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 64,
+      "height": 48,
+      "interlaced": false,
+      "local_table_entries": 256,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": false,
+    "decoded_rgb_b64": null,
+    "gif_b64": null
+   }
+  },
+  {
+   "name": "large flat frame still gets a small table",
+   "input": {
+    "fps": 15,
+    "width": 600,
+    "height": 500,
+    "frame_count": 2,
+    "frames_rgb_b64": null
+   },
+   "output": {
+    "signature": "GIF89a",
+    "width": 600,
+    "height": 500,
+    "global_table_entries": 4,
+    "background": 0,
+    "loop": 0,
+    "frames": [
+     {
+      "left": 0,
+      "top": 0,
+      "width": 600,
+      "height": 500,
+      "interlaced": false,
+      "local_table_entries": 0,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     },
+     {
+      "left": 0,
+      "top": 0,
+      "width": 600,
+      "height": 500,
+      "interlaced": false,
+      "local_table_entries": 4,
+      "delay_cs": 6,
+      "disposal": 2,
+      "transparent_index": null
+     }
+    ],
+    "decoded_frames_are_exact": true,
+    "decoded_rgb_b64": null,
+    "gif_b64": null
+   }
+  }
+ ]
+}

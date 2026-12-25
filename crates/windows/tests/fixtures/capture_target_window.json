@@ -1,0 +1,64 @@
+{
+ "function": "app.inserter.TextInserter.capture_target_window",
+ "revision": "f7e34b7",
+ "notes": "",
+ "cases": [
+  {
+   "input": {
+    "foreground": 788186
+   },
+   "output": {
+    "target_hwnd": 788186,
+    "log": [
+     {
+      "log": "INFO",
+      "message": "PASTE_TARGET | captured hwnd=0xC06DA"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "foreground": 7275986
+   },
+   "output": {
+    "target_hwnd": 7275986,
+    "log": [
+     {
+      "log": "INFO",
+      "message": "PASTE_TARGET | captured hwnd=0x6F05D2"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "foreground": 0
+   },
+   "output": {
+    "target_hwnd": null,
+    "log": [
+     {
+      "log": "INFO",
+      "message": "PASTE_TARGET | captured hwnd=0x0"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "foreground": 101,
+    "raise_in": "GetForegroundWindow"
+   },
+   "output": {
+    "target_hwnd": null,
+    "log": [
+     {
+      "log": "INFO",
+      "message": "PASTE_TARGET | captured hwnd=0x0"
+     }
+    ]
+   }
+  }
+ ]
+}

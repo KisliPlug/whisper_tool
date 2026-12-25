@@ -1,0 +1,1272 @@
+{
+ "function": "app.platform.linux_ipc.IpcHotkeyManager._dispatch",
+ "source": "app/platform/linux_ipc.py:206-238",
+ "notes": "Every case starts with a fresh manager; lines run in order and share the held state.",
+ "cases": [
+  {
+   "name": "empty line",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     ""
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR empty",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "action without name",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press",
+     "tap",
+     "bogus",
+     "f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR missing name",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR missing name",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR missing name",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR missing name",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "hold cycle",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f21",
+     "release f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "press repeats while held",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f21",
+     "press f21",
+     "press f21",
+     "release f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK already-pressed",
+     "fired": [],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK already-pressed",
+     "fired": [],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "release without press",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "release f21",
+     "press f21",
+     "release f21",
+     "release f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK not-pressed",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK not-pressed",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "lost release swallows the next press",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f21",
+     "press f21",
+     "release f21",
+     "press f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK already-pressed",
+     "fired": [],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two holds are independent",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f21",
+     "press f19",
+     "release f21",
+     "release f19"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f19",
+       "press"
+      ]
+     ],
+     "held": [
+      "f19",
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": [
+      "f19"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f19",
+       "release"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "toggle",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap f17",
+     "tap f17",
+     "tap ctrl+f17"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "ctrl+f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "tap on a hold binding",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR mode hold got tap",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "press and release on a toggle binding",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f17",
+     "release f17"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR mode toggle got press",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR mode toggle got release",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "unknown action on known name",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "hold f21",
+     "toggle f17",
+     "--config f21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR action hold",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR action toggle",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR action --config",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "unknown name is reported before unknown action",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "bogus nope",
+     "press nope"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown nope",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR unknown nope",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "case is ignored",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "PRESS F21",
+     "Release F21",
+     "Tap Ctrl+F17"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "ctrl+f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "extra words are ignored",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press f21 now please",
+     "release f21 2",
+     "tap f17 f18"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "arguments swapped",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "f21 press"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown press",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "any whitespace separates",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press\tf21",
+     "release  \t f21",
+     "tap f17",
+     "tap　f18"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f17",
+       "tap"
+      ]
+     ],
+     "held": []
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f18",
+       "tap"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "ascii separators 1c-1f split like python",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "press\u001cf21",
+     "release\u001ff21"
+    ]
+   },
+   "output": [
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "press"
+      ]
+     ],
+     "held": [
+      "f21"
+     ]
+    },
+    {
+     "reply": "OK",
+     "fired": [
+      [
+       "f21",
+       "release"
+      ]
+     ],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "zero width space does not separate",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap​f17"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR missing name",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "label with inner space is unreachable",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap scroll lock"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown scroll",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "run.sh liveness probe",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap __runsh_probe__"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown __runsh_probe__",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "non-ascii names",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap ГОЛОС",
+     "tap ΑΣ",
+     "tap İ"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown голос",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR unknown ας",
+     "fired": [],
+     "held": []
+    },
+    {
+     "reply": "ERR unknown i̇",
+     "fired": [],
+     "held": []
+    }
+   ]
+  },
+  {
+   "name": "replacement characters",
+   "input": {
+    "bindings": [
+     [
+      "hold",
+      "f21"
+     ],
+     [
+      "hold",
+      "f19"
+     ],
+     [
+      "toggle",
+      "ctrl+f17"
+     ],
+     [
+      "toggle",
+      "f20"
+     ],
+     [
+      "toggle",
+      "f17"
+     ],
+     [
+      "toggle",
+      "f18"
+     ]
+    ],
+    "lines": [
+     "tap ��"
+    ]
+   },
+   "output": [
+    {
+     "reply": "ERR unknown ��",
+     "fired": [],
+     "held": []
+    }
+   ]
+  }
+ ]
+}

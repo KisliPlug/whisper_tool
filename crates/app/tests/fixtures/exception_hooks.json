@@ -1,0 +1,18 @@
+{
+  "function": "main.install_exception_hooks",
+  "cases": [
+    {"input": {"where": "main thread", "exception": "ValueError('bad')", "log_write_fails": false}, "output": {"log": [{"level": "CRITICAL", "message": "UNCAUGHT     | main thread\nTraceback (most recent call last):\n  <stack frames>\nValueError: bad"}], "previous_sys_hook_called_with": ["ValueError"], "stderr": ""}},
+    {"input": {"where": "main thread", "exception": "ValueError('bad')", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": ["ValueError"], "stderr": ""}},
+    {"input": {"where": "main thread", "exception": "KeyboardInterrupt()", "log_write_fails": false}, "output": {"log": [], "previous_sys_hook_called_with": ["KeyboardInterrupt"], "stderr": ""}},
+    {"input": {"where": "main thread", "exception": "KeyboardInterrupt()", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": ["KeyboardInterrupt"], "stderr": ""}},
+    {"input": {"where": "main thread", "exception": "SystemExit(3)", "log_write_fails": false}, "output": {"log": [], "previous_sys_hook_called_with": ["SystemExit"], "stderr": ""}},
+    {"input": {"where": "main thread", "exception": "SystemExit(3)", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": ["SystemExit"], "stderr": ""}},
+    {"input": {"where": "worker thread", "exception": "ValueError('bad')", "log_write_fails": false}, "output": {"log": [{"level": "CRITICAL", "message": "UNCAUGHT     | thread=audio-warmup\nTraceback (most recent call last):\n  <stack frames>\nValueError: bad"}], "previous_sys_hook_called_with": [], "stderr": "\n[UNCAUGHT thread=audio-warmup]\nTraceback (most recent call last):\n  <stack frames>\nValueError: bad\n\n"}},
+    {"input": {"where": "worker thread", "exception": "ValueError('bad')", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": [], "stderr": "\n[UNCAUGHT thread=audio-warmup]\nTraceback (most recent call last):\n  <stack frames>\nValueError: bad\n\n"}},
+    {"input": {"where": "worker thread", "exception": "KeyboardInterrupt()", "log_write_fails": false}, "output": {"log": [], "previous_sys_hook_called_with": [], "stderr": ""}},
+    {"input": {"where": "worker thread", "exception": "KeyboardInterrupt()", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": [], "stderr": ""}},
+    {"input": {"where": "worker thread", "exception": "SystemExit(3)", "log_write_fails": false}, "output": {"log": [], "previous_sys_hook_called_with": [], "stderr": ""}},
+    {"input": {"where": "worker thread", "exception": "SystemExit(3)", "log_write_fails": true}, "output": {"log": [], "previous_sys_hook_called_with": [], "stderr": ""}},
+    {"input": {"where": "worker thread without a thread object", "exception": "ValueError('bad')", "log_write_fails": false}, "output": {"log": [{"level": "CRITICAL", "message": "UNCAUGHT     | thread=?\nTraceback (most recent call last):\n  <stack frames>\nValueError: bad"}]}}
+  ]
+}

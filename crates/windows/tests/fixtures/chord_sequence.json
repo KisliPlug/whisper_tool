@@ -1,0 +1,128 @@
+{
+ "function": "app.inserter._chord_sequence",
+ "revision": "f7e34b7",
+ "notes": "",
+ "cases": [
+  {
+   "input": {
+    "mod_vks": [],
+    "key_vk": 86
+   },
+   "output": [
+    {
+     "vk": 86,
+     "keyup": false
+    },
+    {
+     "vk": 86,
+     "keyup": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "mod_vks": [
+     17
+    ],
+    "key_vk": 86
+   },
+   "output": [
+    {
+     "vk": 17,
+     "keyup": false
+    },
+    {
+     "vk": 86,
+     "keyup": false
+    },
+    {
+     "vk": 86,
+     "keyup": true
+    },
+    {
+     "vk": 17,
+     "keyup": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "mod_vks": [
+     17,
+     16
+    ],
+    "key_vk": 86
+   },
+   "output": [
+    {
+     "vk": 17,
+     "keyup": false
+    },
+    {
+     "vk": 16,
+     "keyup": false
+    },
+    {
+     "vk": 86,
+     "keyup": false
+    },
+    {
+     "vk": 86,
+     "keyup": true
+    },
+    {
+     "vk": 16,
+     "keyup": true
+    },
+    {
+     "vk": 17,
+     "keyup": true
+    }
+   ]
+  },
+  {
+   "input": {
+    "mod_vks": [
+     17,
+     16,
+     18
+    ],
+    "key_vk": 45
+   },
+   "output": [
+    {
+     "vk": 17,
+     "keyup": false
+    },
+    {
+     "vk": 16,
+     "keyup": false
+    },
+    {
+     "vk": 18,
+     "keyup": false
+    },
+    {
+     "vk": 45,
+     "keyup": false
+    },
+    {
+     "vk": 45,
+     "keyup": true
+    },
+    {
+     "vk": 18,
+     "keyup": true
+    },
+    {
+     "vk": 16,
+     "keyup": true
+    },
+    {
+     "vk": 17,
+     "keyup": true
+    }
+   ]
+  }
+ ]
+}

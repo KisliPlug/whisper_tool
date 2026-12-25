@@ -1,0 +1,113 @@
+{
+    "function":  "Open-Log / Open-PathOrParent",
+    "source":  "whisper-tray.ps1:377-391",
+    "note":  "\u003cfolder\u003e stands for an existing folder.",
+    "cases":  [
+                  {
+                      "input":  {
+                                    "function":  "Open-Log",
+                                    "path":  "existing file"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "notepad.exe",
+                                                               "args":  "\u003cfolder\u003e\\exists.log"
+                                                           }
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-PathOrParent",
+                                    "path":  "existing file"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "\u003cfolder\u003e\\exists.log",
+                                                               "args":  ""
+                                                           }
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-Log",
+                                    "path":  "missing file, folder exists"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "explorer.exe",
+                                                               "args":  "\u003cfolder\u003e"
+                                                           }
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-PathOrParent",
+                                    "path":  "missing file, folder exists"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "explorer.exe",
+                                                               "args":  "\u003cfolder\u003e"
+                                                           }
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-Log",
+                                    "path":  "nothing exists"
+                                },
+                      "output":  {
+                                     "start_process":  [
+
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-PathOrParent",
+                                    "path":  "nothing exists"
+                                },
+                      "output":  {
+                                     "start_process":  [
+
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-Log",
+                                    "path":  "existing folder"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "notepad.exe",
+                                                               "args":  "\u003cfolder\u003e"
+                                                           }
+                                                       ]
+                                 }
+                  },
+                  {
+                      "input":  {
+                                    "function":  "Open-PathOrParent",
+                                    "path":  "existing folder"
+                                },
+                      "output":  {
+                                     "start_process":  [
+                                                           {
+                                                               "file":  "\u003cfolder\u003e",
+                                                               "args":  ""
+                                                           }
+                                                       ]
+                                 }
+                  }
+              ]
+}

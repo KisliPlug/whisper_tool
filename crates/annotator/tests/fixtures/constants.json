@@ -1,0 +1,97 @@
+{
+ "function": "module constants of App.jsx",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Order matters: it is the order around the ring, clockwise from the top.",
+ "cases": [
+  {
+   "input": null,
+   "output": {
+    "colors": [
+     [
+      "red",
+      "#ff2a2a"
+     ],
+     [
+      "orange",
+      "#f97316"
+     ],
+     [
+      "yellow",
+      "#facc15"
+     ],
+     [
+      "green",
+      "#22c55e"
+     ],
+     [
+      "cyan",
+      "#06b6d4"
+     ],
+     [
+      "blue",
+      "#1e90ff"
+     ],
+     [
+      "purple",
+      "#a855f7"
+     ],
+     [
+      "white",
+      "#ffffff"
+     ],
+     [
+      "black",
+      "#111111"
+     ]
+    ],
+    "tool_labels": {
+     "select": "Select",
+     "pen": "Pen",
+     "line": "Line",
+     "arrow": "Arrow",
+     "rect": "Rect",
+     "triangle": "Triangle",
+     "ellipse": "Circle",
+     "text": "Text",
+     "clear": "Clear"
+    },
+    "tool_shortcuts": {
+     "select": "S",
+     "pen": "P",
+     "line": "L",
+     "arrow": "A",
+     "rect": "R",
+     "triangle": "G",
+     "ellipse": "C",
+     "text": "T"
+    },
+    "tool_by_code": {
+     "KeyS": "select",
+     "KeyP": "pen",
+     "KeyL": "line",
+     "KeyA": "arrow",
+     "KeyR": "rect",
+     "KeyG": "triangle",
+     "KeyC": "ellipse",
+     "KeyT": "text"
+    },
+    "ring_tools": [
+     "select",
+     "pen",
+     "line",
+     "arrow",
+     "rect",
+     "triangle",
+     "ellipse",
+     "text",
+     "clear"
+    ],
+    "min_box": 8,
+    "default_wheel_anchor": {
+     "x": 136,
+     "y": 196
+    }
+   }
+  }
+ ]
+}

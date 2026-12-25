@@ -1,0 +1,66 @@
+{
+ "function": "ctypes structure layouts (x64)",
+ "revision": "f7e34b7",
+ "notes": "",
+ "cases": [
+  {
+   "input": "KEYBDINPUT",
+   "output": {
+    "size": 24,
+    "offsets": {
+     "wVk": 0,
+     "wScan": 2,
+     "dwFlags": 4,
+     "time": 8,
+     "dwExtraInfo": 16
+    }
+   }
+  },
+  {
+   "input": "MOUSEINPUT",
+   "output": {
+    "size": 32,
+    "offsets": {
+     "dx": 0,
+     "dy": 4,
+     "mouseData": 8,
+     "dwFlags": 12,
+     "time": 16,
+     "dwExtraInfo": 24
+    }
+   }
+  },
+  {
+   "input": "INPUTUNION",
+   "output": {
+    "size": 32,
+    "offsets": {
+     "ki": 0,
+     "mi": 0
+    }
+   }
+  },
+  {
+   "input": "INPUT",
+   "output": {
+    "size": 40,
+    "offsets": {
+     "type": 0,
+     "union": 8
+    }
+   }
+  },
+  {
+   "input": "DropFiles",
+   "output": {
+    "size": 20,
+    "offsets": {
+     "pFiles": 0,
+     "pt": 4,
+     "fNC": 12,
+     "fWide": 16
+    }
+   }
+  }
+ ]
+}

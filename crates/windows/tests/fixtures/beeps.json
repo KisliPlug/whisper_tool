@@ -1,0 +1,163 @@
+{
+ "function": "app.platform.windows beep functions",
+ "revision": "f7e34b7",
+ "notes": "Pairs of [frequency_hz, duration_ms], played back to back and blocking. The first failure stops the rest.",
+ "cases": [
+  {
+   "input": {
+    "name": "voice_beep_start",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     800,
+     150
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "voice_beep_start",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     800,
+     150
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "voice_beep_stop",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     400,
+     150
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "voice_beep_stop",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     400,
+     150
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "voice_beep_error",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     300,
+     100
+    ],
+    [
+     300,
+     100
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "voice_beep_error",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     300,
+     100
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_video_start",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     660,
+     80
+    ],
+    [
+     988,
+     100
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_video_start",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     660,
+     80
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_video_stop",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     988,
+     70
+    ],
+    [
+     660,
+     110
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_video_stop",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     988,
+     70
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_shutter",
+    "beep_fails": false
+   },
+   "output": [
+    [
+     1500,
+     40
+    ]
+   ]
+  },
+  {
+   "input": {
+    "name": "sound_shutter",
+    "beep_fails": true
+   },
+   "output": [
+    [
+     1500,
+     40
+    ]
+   ]
+  }
+ ]
+}

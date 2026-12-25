@@ -1,0 +1,207 @@
+{
+ "function": "app.platform.linux_ipc.IpcHotkeyManager.add_hold/add_toggle",
+ "source": "app/platform/linux_ipc.py:90-113",
+ "notes": "Input is a list of [mode, label]. Registration stops at the first error.",
+ "cases": [
+  {
+   "name": "defaults",
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "hold",
+     "f19"
+    ],
+    [
+     "toggle",
+     "ctrl+f17"
+    ],
+    [
+     "toggle",
+     "f20"
+    ],
+    [
+     "toggle",
+     "f17"
+    ],
+    [
+     "toggle",
+     "f18"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "f21": "hold",
+     "f19": "hold",
+     "ctrl+f17": "toggle",
+     "f20": "toggle",
+     "f17": "toggle",
+     "f18": "toggle"
+    },
+    "error": null
+   }
+  },
+  {
+   "name": "labels are normalized",
+   "input": [
+    [
+     "hold",
+     " F21 "
+    ],
+    [
+     "toggle",
+     "Ctrl+F17"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "f21": "hold",
+     "ctrl+f17": "toggle"
+    },
+    "error": null
+   }
+  },
+  {
+   "name": "same label twice",
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "hold",
+     "f21"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "f21": "hold"
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey trigger already bound: 'f21'"
+    }
+   }
+  },
+  {
+   "name": "same label across kinds",
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "toggle",
+     "f21"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "f21": "hold"
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey trigger already bound: 'f21'"
+    }
+   }
+  },
+  {
+   "name": "duplicate after normalizing",
+   "input": [
+    [
+     "hold",
+     "f21"
+    ],
+    [
+     "toggle",
+     " F21 "
+    ]
+   ],
+   "output": {
+    "registered": {
+     "f21": "hold"
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey trigger already bound: 'f21'"
+    }
+   }
+  },
+  {
+   "name": "empty label is accepted",
+   "input": [
+    [
+     "toggle",
+     ""
+    ]
+   ],
+   "output": {
+    "registered": {
+     "": "toggle"
+    },
+    "error": null
+   }
+  },
+  {
+   "name": "two empty labels clash",
+   "input": [
+    [
+     "toggle",
+     ""
+    ],
+    [
+     "hold",
+     "  "
+    ]
+   ],
+   "output": {
+    "registered": {
+     "": "toggle"
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey trigger already bound: ''"
+    }
+   }
+  },
+  {
+   "name": "label with quote",
+   "input": [
+    [
+     "toggle",
+     "it's"
+    ],
+    [
+     "toggle",
+     "it's"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "it's": "toggle"
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "Hotkey trigger already bound: \"it's\""
+    }
+   }
+  },
+  {
+   "name": "inner spaces are kept",
+   "input": [
+    [
+     "toggle",
+     "ctrl + f17"
+    ]
+   ],
+   "output": {
+    "registered": {
+     "ctrl + f17": "toggle"
+    },
+    "error": null
+   }
+  }
+ ]
+}

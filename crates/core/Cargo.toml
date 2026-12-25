@@ -1,0 +1,29 @@
+[package]
+name = "tool-core"
+description = "Rules and shared types of Whisper Screen Tools, free of operating system calls"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# A new file in `tests/` belongs into `tests/main.rs`.
+autotests = false
+
+[lib]
+doctest = false
+
+[dependencies]
+png.workspace = true
+regex.workspace = true
+saphyr-parser = "0.4.1"
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tool-fixtures.workspace = true
+
+[[test]]
+name = "all"
+path = "tests/main.rs"
+
+[lints]
+workspace = true

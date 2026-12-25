@@ -1,0 +1,1187 @@
+{
+ "function": "CommandNotifier._tick_recording (level -> column extents)",
+ "source": "app/notifier.py:476-497",
+ "note": "Column y extents before Tk smoothing. mid=36, max_half=34, min half=1.",
+ "cases": [
+  {
+   "input": {
+    "level": -1.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 1e-09,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 1e-06,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 9.999e-06,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 1e-05,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 1.0001e-05,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 2e-05,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0001,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0005,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.001,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0017765011306288838,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0017782794100389228,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0017800576894489615,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0019,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 34.44110816512851,
+    "y_bottom": 37.55889183487149
+   }
+  },
+  {
+   "input": {
+    "level": 0.002,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 33.67078657046324,
+    "y_bottom": 38.32921342953676
+   }
+  },
+  {
+   "input": {
+    "level": 0.0025,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 31.093279034232356,
+    "y_bottom": 40.90672096576765
+   }
+  },
+  {
+   "input": {
+    "level": 0.003,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 29.376129112581502,
+    "y_bottom": 42.6238708874185
+   }
+  },
+  {
+   "input": {
+    "level": 0.004,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 26.997500929342316,
+    "y_bottom": 45.002499070657684
+   }
+  },
+  {
+   "input": {
+    "level": 0.3977090633829437,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.004400709387511,
+    "y_bottom": 69.99559929061249
+   }
+  },
+  {
+   "input": {
+    "level": 0.3981071705534972,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.39850527772405064,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.5,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.7,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 1.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 2.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 100.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": "inf",
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": "nan",
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.001,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0010816603471464905,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0011699891065890665,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0012655308231907408,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0013688745095370807,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0014806572771858607,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0016015682644458355,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.0017323528848992849,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 35.0,
+    "y_bottom": 37.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.001873817422860383,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 34.677747064337055,
+    "y_bottom": 37.322252935662945
+   }
+  },
+  {
+   "input": {
+    "level": 0.0020268340041003042,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 33.48885063298984,
+    "y_bottom": 38.51114936701016
+   }
+  },
+  {
+   "input": {
+    "level": 0.0021923459724834467,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 32.510553582700126,
+    "y_bottom": 39.489446417299874
+   }
+  },
+  {
+   "input": {
+    "level": 0.0023713737056616554,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 31.639177371911025,
+    "y_bottom": 40.360822628088975
+   }
+  },
+  {
+   "input": {
+    "level": 0.0025650209056800456,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 30.837225362069024,
+    "y_bottom": 41.16277463793098
+   }
+  },
+  {
+   "input": {
+    "level": 0.002774481403275884,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 30.085639565129078,
+    "y_bottom": 41.91436043487092
+   }
+  },
+  {
+   "input": {
+    "level": 0.003001046517818875,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 29.373037090195485,
+    "y_bottom": 42.62696290980452
+   }
+  },
+  {
+   "input": {
+    "level": 0.0032461130182667277,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 28.691924453840528,
+    "y_bottom": 43.30807554615947
+   }
+  },
+  {
+   "input": {
+    "level": 0.003511191734215131,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 28.03703353919432,
+    "y_bottom": 43.96296646080568
+   }
+  },
+  {
+   "input": {
+    "level": 0.0037979168701290267,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 27.404480271041745,
+    "y_bottom": 44.59551972895825
+   }
+  },
+  {
+   "input": {
+    "level": 0.004108056080177276,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 26.79129569630935,
+    "y_bottom": 45.20870430369065
+   }
+  },
+  {
+   "input": {
+    "level": 0.0044435213657818,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 26.195145032855308,
+    "y_bottom": 45.80485496714469
+   }
+  },
+  {
+   "input": {
+    "level": 0.004806380863064389,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 25.614149649149553,
+    "y_bottom": 46.38585035085045
+   }
+  },
+  {
+   "input": {
+    "level": 0.005198871592860476,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 25.046769106972864,
+    "y_bottom": 46.95323089302714
+   }
+  },
+  {
+   "input": {
+    "level": 0.005623413251903491,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 24.491720089518317,
+    "y_bottom": 47.50827991048168
+   }
+  },
+  {
+   "input": {
+    "level": 0.006082623130202106,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 23.94791895362916,
+    "y_bottom": 48.052081046370844
+   }
+  },
+  {
+   "input": {
+    "level": 0.006579332246575682,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 23.414439955233,
+    "y_bottom": 48.585560044767
+   }
+  },
+  {
+   "input": {
+    "level": 0.007116602801823153,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 22.890484189465795,
+    "y_bottom": 49.109515810534205
+   }
+  },
+  {
+   "input": {
+    "level": 0.007697747057123711,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 22.375356047424837,
+    "y_bottom": 49.62464395257516
+   }
+  },
+  {
+   "input": {
+    "level": 0.008326347754054308,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 21.868445066068446,
+    "y_bottom": 50.131554933931554
+   }
+  },
+  {
+   "input": {
+    "level": 0.009006280202112787,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 21.36921172501937,
+    "y_bottom": 50.63078827498063
+   }
+  },
+  {
+   "input": {
+    "level": 0.00974173616991588,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 20.877176182974594,
+    "y_bottom": 51.122823817025406
+   }
+  },
+  {
+   "input": {
+    "level": 0.010537249727360731,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 20.39190923805122,
+    "y_bottom": 51.60809076194878
+   }
+  },
+  {
+   "input": {
+    "level": 0.011397725198066271,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 19.913024994466387,
+    "y_bottom": 52.08697500553362
+   }
+  },
+  {
+   "input": {
+    "level": 0.012328467394420659,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 19.440174855156798,
+    "y_bottom": 52.5598251448432
+   }
+  },
+  {
+   "input": {
+    "level": 0.01333521432163324,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 18.973042556698672,
+    "y_bottom": 53.02695744330133
+   }
+  },
+  {
+   "input": {
+    "level": 0.014424172552410663,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 18.51134003222877,
+    "y_bottom": 53.48865996777123
+   }
+  },
+  {
+   "input": {
+    "level": 0.01560205549034139,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 18.054803938494704,
+    "y_bottom": 53.9451960615053
+   }
+  },
+  {
+   "input": {
+    "level": 0.01687612475788148,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 17.603192720333467,
+    "y_bottom": 54.39680727966653
+   }
+  },
+  {
+   "input": {
+    "level": 0.018254234964097563,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 17.156284113616096,
+    "y_bottom": 54.843715886383904
+   }
+  },
+  {
+   "input": {
+    "level": 0.019744882128159367,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 16.713873008633275,
+    "y_bottom": 55.28612699136673
+   }
+  },
+  {
+   "input": {
+    "level": 0.021357256057111397,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 16.27576961186757,
+    "y_bottom": 55.724230388132426
+   }
+  },
+  {
+   "input": {
+    "level": 0.02310129700083159,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 15.841797856399182,
+    "y_bottom": 56.15820214360082
+   }
+  },
+  {
+   "input": {
+    "level": 0.024987756933453682,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 15.411794020753675,
+    "y_bottom": 56.588205979246325
+   }
+  },
+  {
+   "input": {
+    "level": 0.027028265839051636,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 14.985605523495323,
+    "y_bottom": 57.01439447650468
+   }
+  },
+  {
+   "input": {
+    "level": 0.02923540341023621,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 14.563089866791731,
+    "y_bottom": 57.43691013320827
+   }
+  },
+  {
+   "input": {
+    "level": 0.03162277660168379,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 14.144113706888767,
+    "y_bottom": 57.85588629311123
+   }
+  },
+  {
+   "input": {
+    "level": 0.034205103516713214,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 13.728552033213457,
+    "y_bottom": 58.27144796678654
+   }
+  },
+  {
+   "input": {
+    "level": 0.03699830414406964,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 13.316287440870205,
+    "y_bottom": 58.683712559129795
+   }
+  },
+  {
+   "input": {
+    "level": 0.04001959850430581,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 12.90720948377044,
+    "y_bottom": 59.092790516229556
+   }
+  },
+  {
+   "input": {
+    "level": 0.04328761281083059,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 12.501214097656117,
+    "y_bottom": 59.49878590234388
+   }
+  },
+  {
+   "input": {
+    "level": 0.04682249430010587,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 12.098203083936085,
+    "y_bottom": 59.901796916063915
+   }
+  },
+  {
+   "input": {
+    "level": 0.05064603543891709,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 11.698083646623584,
+    "y_bottom": 60.30191635337641
+   }
+  },
+  {
+   "input": {
+    "level": 0.0547818082744525,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 11.300767975798358,
+    "y_bottom": 60.69923202420164
+   }
+  },
+  {
+   "input": {
+    "level": 0.05925530975545678,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 10.906172871963026,
+    "y_bottom": 61.09382712803698
+   }
+  },
+  {
+   "input": {
+    "level": 0.06409411892036021,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 10.514219406455314,
+    "y_bottom": 61.48578059354469
+   }
+  },
+  {
+   "input": {
+    "level": 0.06932806692144523,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 10.124832613743347,
+    "y_bottom": 61.87516738625665
+   }
+  },
+  {
+   "input": {
+    "level": 0.07498942093324558,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 9.737941211993096,
+    "y_bottom": 62.262058788006904
+   }
+  },
+  {
+   "input": {
+    "level": 0.08111308307896872,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 9.353477348772884,
+    "y_bottom": 62.646522651227116
+   }
+  },
+  {
+   "input": {
+    "level": 0.0877368056013194,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 8.971376369164908,
+    "y_bottom": 63.02862363083509
+   }
+  },
+  {
+   "input": {
+    "level": 0.09490142360424729,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 8.591576603898787,
+    "y_bottom": 63.40842339610121
+   }
+  },
+  {
+   "input": {
+    "level": 0.10265110680046623,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 8.214019175418397,
+    "y_bottom": 63.7859808245816
+   }
+  },
+  {
+   "input": {
+    "level": 0.11103363181676379,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 7.838647820046795,
+    "y_bottom": 64.16135217995321
+   }
+  },
+  {
+   "input": {
+    "level": 0.12010067673585634,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 7.465408724633484,
+    "y_bottom": 64.53459127536652
+   }
+  },
+  {
+   "input": {
+    "level": 0.1299081396906348,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 7.094250376257268,
+    "y_bottom": 64.90574962374274
+   }
+  },
+  {
+   "input": {
+    "level": 0.14051648347492685,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 6.725123423721893,
+    "y_bottom": 65.2748765762781
+   }
+  },
+  {
+   "input": {
+    "level": 0.1519911082952933,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 6.357980549724534,
+    "y_bottom": 65.64201945027547
+   }
+  },
+  {
+   "input": {
+    "level": 0.16440275496186682,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 5.992776352701128,
+    "y_bottom": 66.00722364729887
+   }
+  },
+  {
+   "input": {
+    "level": 0.1778279410038923,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 5.629467237461284,
+    "y_bottom": 66.37053276253872
+   }
+  },
+  {
+   "input": {
+    "level": 0.19234943239861577,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 5.268011313820541,
+    "y_bottom": 66.73198868617946
+   }
+  },
+  {
+   "input": {
+    "level": 0.20805675382171715,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 4.908368302521126,
+    "y_bottom": 67.09163169747887
+   }
+  },
+  {
+   "input": {
+    "level": 0.2250467405649703,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 4.550499447805954,
+    "y_bottom": 67.44950055219405
+   }
+  },
+  {
+   "input": {
+    "level": 0.24342413552369196,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 4.194367436075247,
+    "y_bottom": 67.80563256392475
+   }
+  },
+  {
+   "input": {
+    "level": 0.263302234934391,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 3.8399363201124714,
+    "y_bottom": 68.16006367988753
+   }
+  },
+  {
+   "input": {
+    "level": 0.2848035868435802,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 3.487171448416966,
+    "y_bottom": 68.51282855158303
+   }
+  },
+  {
+   "input": {
+    "level": 0.3080607466137926,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 3.136039399225524,
+    "y_bottom": 68.86396060077448
+   }
+  },
+  {
+   "input": {
+    "level": 0.333217094124482,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.7865079188453663,
+    "y_bottom": 69.21349208115464
+   }
+  },
+  {
+   "input": {
+    "level": 0.36042771770583165,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.4385458639564064,
+    "y_bottom": 69.5614541360436
+   }
+  },
+  {
+   "input": {
+    "level": 0.38986037025490716,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.092123147572437,
+    "y_bottom": 69.90787685242756
+   }
+  },
+  {
+   "input": {
+    "level": 0.4216965034285822,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.45613238628902153,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.49338031529814014,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.5336699231206307,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.5772495943043023,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.6243879965653626,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.6753757371189918,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.7305271542664457,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.7901822552837815,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.854708812559251,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 0.9245046309020042,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  },
+  {
+   "input": {
+    "level": 1.0,
+    "canvas_height": 72
+   },
+   "output": {
+    "y_top": 2.0,
+    "y_bottom": 70.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+[package]
+name = "tool-speech"
+description = "Speech recognition rules, model files and the client of the recognition process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# A new file in `tests/` belongs into `tests/main.rs`.
+autotests = false
+
+[lib]
+doctest = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tool-core.workspace = true
+tool-os.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tool-fixtures.workspace = true
+
+[[test]]
+name = "all"
+path = "tests/main.rs"
+
+# It starts itself as the recognition process, so it needs a `main` of its own.
+[[test]]
+name = "engine_process"
+path = "tests/engine_process/main.rs"
+harness = false
+
+[lints]
+workspace = true

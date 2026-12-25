@@ -1,0 +1,472 @@
+{
+ "function": "app.platform.linux.grab_region",
+ "source": "app/platform/linux.py:578-613",
+ "notes": "rgb_hex holds rows top to bottom, 3 bytes per pixel.",
+ "cases": [
+  {
+   "name": "rgb image",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "stdout_base64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAGUlEQVR4nGP4z8DAAMYsTEzMv/78bHNQBAA+JQbfwL3+igAAAABJRU5ErkJggg=="
+    }
+   },
+   "output": {
+    "returned": {
+     "width": 3,
+     "height": 2,
+     "channels": 3,
+     "rgb_hex": "ff000000ff000000ff010203fafbfc804020"
+    },
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "alpha channel is dropped, not blended",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "stdout_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAIUlEQVR4nGP4z8Dwn+E/Awj8b2BkYmZk+PX7z78GBwVfAHjuCaCohlYJAAAAAElFTkSuQmCC"
+    }
+   },
+   "output": {
+    "returned": {
+     "width": 2,
+     "height": 3,
+     "channels": 3,
+     "rgb_hex": "ff000000ff000000ff010203fafbfc804020"
+    },
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "geometry is passed through",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": " -1920,-10 1x1 \n"
+    },
+    "grim": {
+     "stdout_base64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAGUlEQVR4nGP4z8DAAMYsTEzMv/78bHNQBAA+JQbfwL3+igAAAABJRU5ErkJggg=="
+    }
+   },
+   "output": {
+    "returned": {
+     "width": 3,
+     "height": 2,
+     "channels": 3,
+     "rgb_hex": "ff000000ff000000ff010203fafbfc804020"
+    },
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "-1920,-10 1x1",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "slurp is missing",
+   "input": {
+    "tools": [
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": []
+   }
+  },
+  {
+   "name": "grim is missing",
+   "input": {
+    "tools": [
+     "slurp"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": []
+   }
+  },
+  {
+   "name": "cancelled",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "returncode": 1,
+     "stderr": "selection cancelled\n"
+    },
+    "grim": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "blank geometry",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": " \n"
+    },
+    "grim": {}
+   },
+   "output": {
+    "returned": null,
+    "error": null,
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "grim fails",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "returncode": 1,
+     "stderr_base64": "c3VwcGxpZWQgZ2VvbWV0cnkgZGlkIG5vdCBpbnRlcnNlY3Qgd2l0aCBhbnkgb3V0cHV0cwo="
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "grim failed for region '10,20 300x400': supplied geometry did not intersect with any outputs"
+    },
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "grim fails with invalid utf-8",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "returncode": 1,
+     "stderr_base64": "YmFkIP8gYnl0ZQo="
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "grim failed for region '10,20 300x400': bad � byte"
+    },
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "grim prints nothing",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "stdout_base64": ""
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "RuntimeError",
+     "message": "grim failed for region '10,20 300x400': "
+    },
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "slurp times out",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "raise": "TimeoutExpired"
+    },
+    "grim": {}
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['slurp', '-f', '%x,%y %wx%h']' timed out after 120 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "grim times out",
+   "input": {
+    "tools": [
+     "slurp",
+     "grim"
+    ],
+    "slurp": {
+     "stdout": "10,20 300x400\n"
+    },
+    "grim": {
+     "raise": "TimeoutExpired"
+    }
+   },
+   "output": {
+    "returned": null,
+    "error": {
+     "type": "TimeoutExpired",
+     "message": "Command '['grim', '-g', '10,20 300x400', '-']' timed out after 10 seconds"
+    },
+    "calls": [
+     {
+      "argv": [
+       "slurp",
+       "-f",
+       "%x,%y %wx%h"
+      ],
+      "stdin": null,
+      "timeout_s": 120,
+      "check": false,
+      "capture_output": true
+     },
+     {
+      "argv": [
+       "grim",
+       "-g",
+       "10,20 300x400",
+       "-"
+      ],
+      "stdin": null,
+      "timeout_s": 10,
+      "check": false,
+      "capture_output": true
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1066 @@
+{
+ "function": "app.platform._focus_lock_win state machine",
+ "revision": "f7e34b7",
+ "notes": "fail_get/fail_set list the 1-based GET/SET calls that fail. 0x2000=8192 GET, 0x2001=8193 SET.",
+ "cases": [
+  {
+   "input": {
+    "name": "auto-enable then exit",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "restore_if_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "restore_if_locked",
+      "ok": null,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "auto-enable adopts our own leftover",
+    "initial_ms": 600000,
+    "ops": [
+     "ensure_locked",
+     "restore_if_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       true
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "restore_if_locked",
+      "ok": null,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "auto-enable adopts a foreign larger value and lowers it on exit",
+    "initial_ms": 2147483647,
+    "ops": [
+     "ensure_locked",
+     "restore_if_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       2147483647,
+       true
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "restore_if_locked",
+      "ok": null,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "adopt boundary below",
+    "initial_ms": 599999,
+    "ops": [
+     "ensure_locked",
+     "unlock"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       599999,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "unlock",
+      "ok": [
+       600000,
+       599999
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 599999,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 599999,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "ensure twice",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "ensure_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       false
+      ],
+      "locked_after": true
+     }
+    ],
+    "final_timeout_ms": 600000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "ensure twice, previous value 0 reports -1",
+    "initial_ms": 0,
+    "ops": [
+     "ensure_locked",
+     "ensure_locked",
+     "unlock"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       0,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "ensure_locked",
+      "ok": [
+       -1,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "unlock",
+      "ok": [
+       600000,
+       0
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 0,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 0,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "toggle on and off",
+    "initial_ms": 200000,
+    "ops": [
+     "toggle",
+     "is_locked",
+     "toggle",
+     "is_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "toggle",
+      "ok": [
+       true,
+       200000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "is_locked",
+      "ok": true,
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       200000
+      ],
+      "locked_after": false
+     },
+     {
+      "op": "is_locked",
+      "ok": false,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "auto-enable then toggle off, on, off",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "toggle",
+     "toggle",
+     "toggle"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       200000
+      ],
+      "locked_after": false
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       true,
+       200000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       200000
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "toggle on lowers a foreign larger value, toggle off restores it",
+    "initial_ms": 2147483647,
+    "ops": [
+     "toggle",
+     "toggle"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "toggle",
+      "ok": [
+       true,
+       2147483647,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       2147483647
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 2147483647,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 2147483647,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "toggle after a crash never returns to the default",
+    "initial_ms": 600000,
+    "ops": [
+     "toggle",
+     "toggle"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "toggle",
+      "ok": [
+       true,
+       600000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       600000
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 600000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "unlock when not locked reads twice",
+    "initial_ms": 12345,
+    "ops": [
+     "unlock"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "unlock",
+      "ok": [
+       12345,
+       12345
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 12345,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "restore when not locked is a no-op",
+    "initial_ms": 200000,
+    "ops": [
+     "restore_if_locked"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "restore_if_locked",
+      "ok": null,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": []
+   }
+  },
+  {
+   "input": {
+    "name": "lock twice",
+    "initial_ms": 200000,
+    "ops": [
+     "lock",
+     "lock",
+     "unlock"
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "lock",
+      "ok": [
+       200000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "lock",
+      "ok": [
+       200000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "unlock",
+      "ok": [
+       600000,
+       200000
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "SET refused, LastError 0",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "is_locked"
+    ],
+    "fail_set": [
+     1
+    ]
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "error": {
+       "type": "OSError",
+       "message": "SystemParametersInfo(SET, 600000) failed, LastError=0. Windows can reject this call when the process is not allowed to change the foreground window."
+      },
+      "locked_after": false
+     },
+     {
+      "op": "is_locked",
+      "ok": false,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "SET refused, LastError 5, retry works",
+    "initial_ms": 200000,
+    "ops": [
+     "toggle",
+     "toggle",
+     "toggle"
+    ],
+    "fail_set": [
+     1
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "results": [
+     {
+      "op": "toggle",
+      "error": {
+       "type": "OSError",
+       "message": "SystemParametersInfo(SET, 600000) failed, LastError=5."
+      },
+      "locked_after": false
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       true,
+       200000,
+       600000
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "toggle",
+      "ok": [
+       false,
+       600000,
+       200000
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": false
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "GET fails",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "is_locked"
+    ],
+    "fail_get": [
+     1
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "error": {
+       "type": "OSError",
+       "message": "SystemParametersInfo(GET) failed, LastError=5"
+      },
+      "locked_after": false
+     },
+     {
+      "op": "is_locked",
+      "ok": false,
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "unlock SET refused stays locked",
+    "initial_ms": 200000,
+    "ops": [
+     "ensure_locked",
+     "unlock",
+     "is_locked",
+     "unlock"
+    ],
+    "fail_set": [
+     2
+    ],
+    "last_error": 5
+   },
+   "output": {
+    "results": [
+     {
+      "op": "ensure_locked",
+      "ok": [
+       200000,
+       600000,
+       false
+      ],
+      "locked_after": true
+     },
+     {
+      "op": "unlock",
+      "error": {
+       "type": "OSError",
+       "message": "SystemParametersInfo(SET, 200000) failed, LastError=5."
+      },
+      "locked_after": true
+     },
+     {
+      "op": "is_locked",
+      "ok": true,
+      "locked_after": true
+     },
+     {
+      "op": "unlock",
+      "ok": [
+       600000,
+       200000
+      ],
+      "locked_after": false
+     }
+    ],
+    "final_timeout_ms": 200000,
+    "spi_calls": [
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 600000,
+      "fWinIni": 2,
+      "ok": true
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": false
+     },
+     {
+      "action": 8192,
+      "uiParam": 0,
+      "pvParam": "out DWORD",
+      "fWinIni": 0,
+      "ok": true
+     },
+     {
+      "action": 8193,
+      "uiParam": 0,
+      "pvParam": 200000,
+      "fWinIni": 2,
+      "ok": true
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "function": "pointInBox(point, box, pad = 5)",
+ "source": "electron/annotator/src/App.jsx",
+ "notes": "Edges are inclusive.",
+ "cases": [
+  {
+   "input": {
+    "point": {
+     "x": 120,
+     "y": 120
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 95,
+     "y": 95
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 94.99,
+     "y": 100
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   },
+   "output": false
+  },
+  {
+   "input": {
+    "point": {
+     "x": 185,
+     "y": 145
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 185.01,
+     "y": 145
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    }
+   },
+   "output": false
+  },
+  {
+   "input": {
+    "point": {
+     "x": 92,
+     "y": 92
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    "pad": 8
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 91.9,
+     "y": 92
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    "pad": 8
+   },
+   "output": false
+  },
+  {
+   "input": {
+    "point": {
+     "x": 188,
+     "y": 148
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 80,
+     "h": 40
+    },
+    "pad": 8
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 100,
+     "y": 100
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 0,
+     "h": 0
+    },
+    "pad": 0
+   },
+   "output": true
+  },
+  {
+   "input": {
+    "point": {
+     "x": 101,
+     "y": 100
+    },
+    "box": {
+     "x": 100,
+     "y": 100,
+     "w": 0,
+     "h": 0
+    },
+    "pad": 0
+   },
+   "output": false
+  }
+ ]
+}
