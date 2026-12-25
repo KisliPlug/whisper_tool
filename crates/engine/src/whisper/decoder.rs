@@ -7,11 +7,12 @@ use tool_core::speech::{RecognitionError, SAMPLE_RATE};
 use tool_speech::recognition::SpeechModel;
 use whisper_rs::{
     FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperError, WhisperState,
-    get_lang_id, get_lang_str,
+    get_lang_id,
 };
 
 use super::hardware::Hardware;
-use super::window::{first_window, with_quiet_tail};
+use super::language::{Decision, Progress, Question};
+use super::window::with_quiet_tail;
 
 /// The language of models that know only one.
 const ENGLISH: &str = "en";
@@ -35,8 +36,8 @@ impl Decoder {
         let mut parameters = WhisperContextParameters::default();
         parameters.use_gpu(hardware.card.is_some());
         parameters.gpu_device(hardware.card.unwrap_or_default());
-        // The text stays the same, and a graphics card needs half the time.
-        parameters.flash_attn(true);
+        // The text stays the same. A graphics card needs half the time with it, the processor needs longer.
+        parameters.flash_attn(hardware.card.is_some());
         let context = WhisperContext::new_with_params(path, parameters)?;
         let state = Some(context.create_state()?);
         Ok(Self { context, state, beam_size, threads: hardware.threads })
@@ -44,23 +45,29 @@ impl Decoder {
 
     /// Does everything once that a phrase can need, so that the first phrase does not wait for it.
     pub(super) fn warm_up(&mut self, recording: &[f32]) -> Result<(), RecognitionError> {
-        if self.only_language().is_none() {
-            self.language_probabilities(recording)?;
-        }
         // The memory grows with the number of texts at once. A phrase must never have to ask for more.
         let mut parameters = parameters(self.beam_size.max(BEST_OF), self.threads, ENGLISH);
         parameters.set_max_tokens(4);
         parameters.set_temperature_inc(0.0);
-        self.run(parameters, recording).map(drop)
+        self.run_if(parameters, recording, &mut |_| true).map(drop)
     }
 
-    /// The position in the list is the number of the language in whisper.cpp.
-    fn detect_language(&mut self, speech: &[f32]) -> Result<Vec<f32>, WhisperError> {
-        let threads = self.threads.into();
-        let state = self.state()?;
-        state.pcm_to_mel(first_window(speech), threads)?;
-        let (_, probabilities) = state.lang_detect(0, threads)?;
-        Ok(probabilities)
+    /// Returns the segments, or nothing when the decision was to stop.
+    fn run_if(
+        &mut self,
+        mut parameters: FullParams,
+        speech: &[f32],
+        decision: &mut Decision,
+    ) -> Result<Option<Vec<String>>, RecognitionError> {
+        let mut question = Question::new(self.threads.into(), decision);
+        // SAFETY: the question is only used again after `run` has used up the parameters.
+        unsafe { question.ask_during(&mut parameters) };
+        let segments = self.run(parameters, speech);
+        match question.progress() {
+            Progress::Stopped => Ok(None),
+            Progress::Failed => Err(RecognitionError("the language could not be detected".to_owned())),
+            _ => segments.map(Some),
+        }
     }
 
     /// Returns the segments.
@@ -84,6 +91,13 @@ impl Decoder {
         };
         Ok(self.state.insert(state))
     }
+
+    fn parameters_for<'a>(&self, language: &'a str) -> Result<FullParams<'a, 'static>, RecognitionError> {
+        if get_lang_id(language).is_none() {
+            return Err(RecognitionError(format!("the model does not know the language {language}")));
+        }
+        Ok(parameters(self.beam_size, self.threads, language))
+    }
 }
 
 impl SpeechModel for Decoder {
@@ -91,19 +105,17 @@ impl SpeechModel for Decoder {
         (!self.context.is_multilingual()).then_some(ENGLISH)
     }
 
-    fn language_probabilities(&mut self, speech: &[f32]) -> Result<Vec<(String, f32)>, RecognitionError> {
-        let probabilities = self
-            .detect_language(speech)
-            .map_err(|error| RecognitionError(format!("the language could not be detected: {error}")))?;
-        let with_code = |(number, probability)| Some((get_lang_str(number)?.to_owned(), probability));
-        Ok((0..).zip(probabilities).filter_map(with_code).collect())
+    fn decode(&mut self, speech: &[f32], language: &str) -> Result<Vec<String>, RecognitionError> {
+        self.run(self.parameters_for(language)?, speech)
     }
 
-    fn decode(&mut self, speech: &[f32], language: &str) -> Result<Vec<String>, RecognitionError> {
-        if get_lang_id(language).is_none() {
-            return Err(RecognitionError(format!("the model does not know the language {language}")));
-        }
-        self.run(parameters(self.beam_size, self.threads, language), speech)
+    fn decode_if(
+        &mut self,
+        speech: &[f32],
+        language: &str,
+        goes_on: &mut dyn FnMut(Vec<(String, f32)>) -> bool,
+    ) -> Result<Option<Vec<String>>, RecognitionError> {
+        self.run_if(self.parameters_for(language)?, speech, goes_on)
     }
 }
 
@@ -153,9 +165,13 @@ fn strategy(beam_size: c_int) -> SamplingStrategy {
 
 #[cfg(test)]
 mod tests {
-    use tool_speech::language::KNOWN_CODES;
-    use whisper_rs::get_lang_max_id;
+    use std::env;
 
+    use tool_speech::language::KNOWN_CODES;
+    use whisper_rs::{get_lang_max_id, get_lang_str};
+
+    use super::super::messages;
+    use super::super::tests::recording;
     use super::*;
 
     #[test]
@@ -178,5 +194,20 @@ mod tests {
         let mut accepted = KNOWN_CODES;
         accepted.sort_unstable();
         assert_eq!(languages, accepted);
+    }
+
+    /// `ENGINE_TEST_MODEL` is the file of a speech model.
+    #[test]
+    #[ignore = "needs a model file"]
+    fn a_model_that_stops_writes_nothing_and_reports_no_error() {
+        messages::show_problems_only();
+        let hardware = Hardware::choose(1).unwrap();
+        let mut decoder = Decoder::load(&env::var("ENGINE_TEST_MODEL").unwrap(), 1, &hardware).unwrap();
+        let speech = recording("en_fleurs_04s.wav");
+        assert_eq!(decoder.decode_if(&speech, ENGLISH, &mut |_| false), Ok(None));
+        assert_eq!(decoder.state().unwrap().full_n_segments(), 0);
+        assert_eq!(messages::with_reason("no text".to_owned()), "no text");
+        let text = decoder.decode_if(&speech, ENGLISH, &mut |_| true).unwrap().unwrap().concat();
+        assert!(text.contains("half an hour"), "{text}");
     }
 }

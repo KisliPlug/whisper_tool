@@ -173,6 +173,27 @@ fn recordings_become_text() {
     }
 }
 
+/// Each time the engine expects the language of the phrase before.
+#[test]
+#[ignore = "needs a model file"]
+fn the_language_can_change_with_every_phrase() {
+    let mut clips = clips();
+    clips.retain(|clip| !clip.words.is_empty());
+    let (english, russian): (Vec<Clip>, Vec<Clip>) =
+        clips.into_iter().partition(|clip| clip.words.iter().all(|word| word.is_ascii()));
+    assert!(!english.is_empty() && !russian.is_empty());
+
+    let mut engine = Engine::start(1);
+    for (english, russian) in english.iter().zip(&russian) {
+        for (clip, language) in [(english, "en"), (russian, "ru")] {
+            let transcript = engine.transcribe(&clip.samples, &["ru", "en"]).unwrap();
+            check(clip, &transcript);
+            assert_eq!(transcript.language.as_deref(), Some(language), "{}", clip.name);
+        }
+    }
+    assert_eq!(engine.end().code(), Some(0));
+}
+
 /// A model that has to listen on behind the speech adds "to be continued" or repeats the last sentence.
 #[test]
 #[ignore = "needs a model file"]
@@ -184,8 +205,11 @@ fn a_long_dictation_ends_with_its_last_word() {
     assert!(samples.len() > 30 * SAMPLE_RATE as usize, "the recordings in Russian are too short");
 
     let mut engine = Engine::start(1);
-    let text = engine.transcribe(&samples, &["ru"]).unwrap().text;
-    assert_eq!(words(&text).last(), russian.last().unwrap().words.last(), "{text}");
+    // The engine expects the first language, so it does not begin again.
+    let transcript = engine.transcribe(&samples, &["ru", "en"]).unwrap();
+    let last_word = russian.last().unwrap().words.last();
+    assert_eq!(words(&transcript.text).last(), last_word, "{transcript:?}");
+    assert_eq!(transcript.language.as_deref(), Some("ru"));
     assert_eq!(engine.end().code(), Some(0));
 }
 

@@ -46,15 +46,10 @@ mod tests {
     use std::env;
     use std::path::Path;
 
+    use super::super::tests::recording;
     use super::*;
 
-    fn recording(path: &Path) -> Vec<f32> {
-        let mut file = hound::WavReader::open(path).unwrap();
-        file.samples::<i16>().map(|sample| f32::from(sample.unwrap()) / 32_768.0).collect()
-    }
-
-    /// `ENGINE_TEST_SILENCE_MODEL` is the file `ggml-silero-v6.2.0.bin`, `ENGINE_TEST_CLIPS` the folder with
-    /// the recordings.
+    /// `ENGINE_TEST_SILENCE_MODEL` is the file `ggml-silero-v6.2.0.bin`.
     #[test]
     #[ignore = "needs a model file"]
     fn the_model_gives_the_recorded_probabilities() {
@@ -67,10 +62,9 @@ mod tests {
             ..SpanRules::default()
         };
         let mut cutter = SilenceCutter::load(&env::var("ENGINE_TEST_SILENCE_MODEL").unwrap()).unwrap();
-        let clips = env::var_os("ENGINE_TEST_CLIPS").unwrap();
         for case in tool_fixtures::load(env!("CARGO_MANIFEST_DIR"), "whispercpp_vad_reference") {
             let name = Path::new(case.input["wav"].as_str().unwrap()).file_name().unwrap();
-            let recording = recording(&Path::new(&clips).join(name));
+            let recording = recording(name);
 
             let expected = case.output["probabilities"].as_array().unwrap();
             let actual = cutter.probabilities(recording.clone()).unwrap();

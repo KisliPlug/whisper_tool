@@ -11,11 +11,6 @@ const STEP: usize = SAMPLE_RATE as usize / 100;
 /// model sees a zero.
 const PULSE: f32 = 0.063;
 
-/// As much of the speech as the model hears at once. The language is told from it.
-pub(super) fn first_window(speech: &[f32]) -> &[f32] {
-    speech.get(..WINDOW).unwrap_or(speech)
-}
-
 /// The speech and behind it an even, very quiet sound, until the model has enough to hear.
 ///
 /// whisper.cpp would add complete silence. Short phrases then look like quotations to the model: it puts them in
@@ -37,13 +32,6 @@ mod tests {
     use std::f32::consts::TAU;
 
     use super::*;
-
-    #[test]
-    fn the_first_window_ends_after_thirty_seconds() {
-        let speech = vec![0.5; WINDOW + 1];
-        assert_eq!(first_window(&speech).len(), WINDOW);
-        assert_eq!(first_window(&speech[..STEP]).len(), STEP);
-    }
 
     #[test]
     fn a_short_phrase_fills_one_window() {

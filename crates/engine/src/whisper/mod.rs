@@ -2,6 +2,7 @@
 
 mod decoder;
 mod hardware;
+mod language;
 mod messages;
 mod silence;
 mod window;
@@ -106,7 +107,16 @@ fn start_and_size(path: &Path) -> io::Result<(Vec<u8>, u64)> {
 
 #[cfg(test)]
 mod tests {
+    use std::env;
+
     use super::*;
+
+    /// A file from the folder that `ENGINE_TEST_CLIPS` names.
+    pub(super) fn recording(name: impl AsRef<Path>) -> Vec<f32> {
+        let clips = env::var_os("ENGINE_TEST_CLIPS").unwrap();
+        let mut file = hound::WavReader::open(Path::new(&clips).join(name)).unwrap();
+        file.samples::<i16>().map(|sample| f32::from(sample.unwrap()) / 32_768.0).collect()
+    }
 
     #[test]
     fn the_beam_size_has_limits() {

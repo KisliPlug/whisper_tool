@@ -4,6 +4,8 @@
 use std::cell::RefCell;
 use std::ops::Range;
 use std::rc::Rc;
+use std::thread;
+use std::time::{Duration, Instant};
 
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
@@ -32,6 +34,15 @@ impl SilenceCutter for RecordedSpans {
     }
 }
 
+/// Somebody speaks all the time.
+struct NoSilence;
+
+impl SilenceCutter for NoSilence {
+    fn cut(&mut self, recording: &[f32]) -> Result<Vec<f32>, RecognitionError> {
+        Ok(recording.to_vec())
+    }
+}
+
 #[derive(Default)]
 struct RecordedModel {
     only_language: Option<&'static str>,
@@ -45,22 +56,30 @@ impl SpeechModel for RecordedModel {
         self.only_language
     }
 
-    fn language_probabilities(&mut self, speech: &[f32]) -> Result<Vec<(String, f32)>, RecognitionError> {
-        self.calls.borrow_mut().push(Call::DetectLanguage { samples: speech.len() });
-        Ok(self.probabilities.clone())
-    }
-
     fn decode(&mut self, speech: &[f32], language: &str) -> Result<Vec<String>, RecognitionError> {
         let language = Some(language.to_owned());
         self.calls.borrow_mut().push(Call::Transcribe { samples: speech.len(), language });
         Ok(self.pieces.clone())
     }
+
+    fn decode_if(
+        &mut self,
+        speech: &[f32],
+        language: &str,
+        goes_on: &mut dyn FnMut(Vec<(String, f32)>) -> bool,
+    ) -> Result<Option<Vec<String>>, RecognitionError> {
+        self.calls.borrow_mut().push(Call::DetectLanguage { samples: speech.len() });
+        goes_on(self.probabilities.clone()).then(|| self.decode(speech, language)).transpose()
+    }
 }
 
-/// Lets the model recognize a recording of this length in which somebody speaks all the time.
+/// Lets the model recognize a recording of this length.
 fn recognize(model: RecordedModel, samples: usize, languages: &[String]) -> Transcript {
-    let everything = RecordedSpans(vec![Range { start: 0, end: samples }]);
-    PhraseRecognizer::new(everything, model).transcribe(&vec![0.0; samples], languages).unwrap()
+    PhraseRecognizer::new(NoSilence, model).transcribe(&vec![0.0; samples], languages).unwrap()
+}
+
+fn codes(languages: &[&str]) -> Vec<String> {
+    languages.iter().map(ToString::to_string).collect()
 }
 
 fn read<T: DeserializeOwned>(value: &Value) -> T {
@@ -194,7 +213,7 @@ fn an_english_model_is_not_asked_for_the_language() {
     let calls = Rc::default();
     let model =
         RecordedModel { only_language: Some("en"), calls: Rc::clone(&calls), ..RecordedModel::default() };
-    let transcript = recognize(model, 16_000, &["ru".to_owned(), "de".to_owned()]);
+    let transcript = recognize(model, 16_000, &codes(&["ru", "de"]));
     assert_eq!((transcript.language.as_deref(), transcript.probability), (Some("en"), None));
     assert_eq!(*calls.borrow(), [Call::Transcribe { samples: 16_000, language: Some("en".to_owned()) }]);
 }
@@ -203,4 +222,141 @@ fn an_english_model_is_not_asked_for_the_language() {
 fn all_languages_of_the_model_are_known() {
     let recorded = load(CRATE, "language_codes").remove(0).output;
     assert_eq!(KNOWN_CODES.as_slice(), read::<Vec<String>>(&recorded));
+}
+
+/// The first sample of a phrase is the position of its language in this list. Behind it there is nothing to hear.
+const SPOKEN: [&str; 3] = ["ru", "en", "de"];
+
+/// Writes the name of the language that it has been told.
+struct Polyglot {
+    calls: Rc<RefCell<Vec<String>>>,
+}
+
+impl SpeechModel for Polyglot {
+    fn only_language(&self) -> Option<&str> {
+        None
+    }
+
+    fn decode(&mut self, _speech: &[f32], language: &str) -> Result<Vec<String>, RecognitionError> {
+        self.calls.borrow_mut().push(language.to_owned());
+        Ok(vec![language.to_owned()])
+    }
+
+    fn decode_if(
+        &mut self,
+        speech: &[f32],
+        language: &str,
+        goes_on: &mut dyn FnMut(Vec<(String, f32)>) -> bool,
+    ) -> Result<Option<Vec<String>>, RecognitionError> {
+        let Some(spoken) = SPOKEN.get(speech[0] as usize) else { return Ok(Some(Vec::new())) };
+        let probability = |code: &str| if code == *spoken { 0.8 } else { 0.1 };
+        if goes_on(SPOKEN.map(|code| (code.to_owned(), probability(code))).into()) {
+            return self.decode(speech, language).map(Some);
+        }
+        self.calls.borrow_mut().push(format!("not {language}"));
+        Ok(None)
+    }
+}
+
+struct Conversation {
+    recognizer: PhraseRecognizer<NoSilence, Polyglot>,
+    calls: Rc<RefCell<Vec<String>>>,
+}
+
+impl Conversation {
+    fn new() -> Self {
+        let calls = Rc::default();
+        let model = Polyglot { calls: Rc::clone(&calls) };
+        Self { recognizer: PhraseRecognizer::new(NoSilence, model), calls }
+    }
+
+    fn hear(&mut self, sample: f32, allowed: &[&str]) -> Transcript {
+        self.recognizer.transcribe(&[sample], &codes(allowed)).unwrap()
+    }
+
+    /// What the model has to do for a phrase. The text must be in the language of the phrase.
+    fn say(&mut self, language: &str, allowed: &[&str]) -> Vec<String> {
+        let position = SPOKEN.iter().position(|spoken| *spoken == language).unwrap();
+        let transcript = self.hear(position as f32, allowed);
+        assert_eq!((transcript.text.as_str(), transcript.language.as_deref()), (language, Some(language)));
+        self.calls.take()
+    }
+}
+
+#[test]
+fn the_model_begins_again_only_when_the_language_changes() {
+    for allowed in [["en", "ru"].as_slice(), &[]] {
+        let mut conversation = Conversation::new();
+        assert_eq!(conversation.say("en", allowed), ["en"]);
+        assert_eq!(conversation.say("ru", allowed), ["not en", "ru"]);
+        assert_eq!(conversation.say("ru", allowed), ["ru"]);
+        assert_eq!(conversation.say("en", allowed), ["not ru", "en"]);
+    }
+}
+
+#[test]
+fn the_language_before_is_only_expected_when_it_is_allowed() {
+    let mut conversation = Conversation::new();
+    assert_eq!(conversation.say("ru", &["ru", "en"]), ["ru"]);
+    assert_eq!(conversation.say("de", &["en", "de"]), ["not en", "de"]);
+}
+
+#[test]
+fn a_phrase_without_a_choice_is_no_hint_for_the_next_one() {
+    let mut conversation = Conversation::new();
+    assert_eq!(conversation.say("ru", &["ru", "en"]), ["ru"]);
+    assert_eq!(conversation.say("en", &["en"]), ["en"]);
+    assert_eq!(conversation.say("ru", &["ru", "en"]), ["ru"]);
+}
+
+#[test]
+fn a_sound_too_short_to_hear_has_no_text() {
+    let transcript = Conversation::new().hear(SPOKEN.len() as f32, &["ru", "en"]);
+    assert_eq!((transcript.text.as_str(), transcript.probability), ("", None));
+}
+
+/// Takes this long to hear and to write.
+struct SlowModel {
+    hearing: Duration,
+    writing: Duration,
+}
+
+impl SpeechModel for SlowModel {
+    fn only_language(&self) -> Option<&str> {
+        None
+    }
+
+    fn decode(&mut self, _speech: &[f32], _language: &str) -> Result<Vec<String>, RecognitionError> {
+        thread::sleep(self.hearing + self.writing);
+        Ok(Vec::new())
+    }
+
+    fn decode_if(
+        &mut self,
+        _speech: &[f32],
+        language: &str,
+        goes_on: &mut dyn FnMut(Vec<(String, f32)>) -> bool,
+    ) -> Result<Option<Vec<String>>, RecognitionError> {
+        thread::sleep(self.hearing);
+        assert!(goes_on(vec![(language.to_owned(), 1.0)]));
+        thread::sleep(self.writing);
+        Ok(Some(Vec::new()))
+    }
+}
+
+#[test]
+fn no_moment_is_counted_twice() {
+    let model = SlowModel { hearing: Duration::from_millis(40), writing: Duration::from_millis(20) };
+    let mut recognizer = PhraseRecognizer::new(NoSilence, model);
+    let mut measure = |languages: &[&str]| {
+        let started = Instant::now();
+        let timings = recognizer.transcribe(&[0.0], &codes(languages)).unwrap().timings;
+        let sum = timings.silence_cutting + timings.language_detection + timings.decoding;
+        assert!(sum <= started.elapsed().as_secs_f64() * 1000.0, "{timings:?}");
+        timings
+    };
+    let with_choice = measure(&["en", "ru"]);
+    assert!(with_choice.language_detection > 35.0 && with_choice.decoding > 15.0, "{with_choice:?}");
+    let without_choice = measure(&["en"]);
+    assert!(without_choice.language_detection == 0.0 && without_choice.decoding > 55.0, "{without_choice:?}");
 }

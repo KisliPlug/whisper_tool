@@ -15,16 +15,27 @@ pub trait SpeechModel {
     /// The language of a model that writes only this one, whatever it hears.
     fn only_language(&self) -> Option<&str>;
 
-    /// How probable each language is that the model knows.
-    fn language_probabilities(&mut self, speech: &[f32]) -> Result<Vec<(String, f32)>, RecognitionError>;
-
     /// The text in pieces, as the model divides it.
     fn decode(&mut self, speech: &[f32], language: &str) -> Result<Vec<String>, RecognitionError>;
+
+    /// Like `decode`, but when the model has heard the beginning, `goes_on` gets how probable each language is that
+    /// the model knows. If it returns `false`, the model stops, and there is no text.
+    fn decode_if(
+        &mut self,
+        speech: &[f32],
+        language: &str,
+        goes_on: &mut dyn FnMut(Vec<(String, f32)>) -> bool,
+    ) -> Result<Option<Vec<String>>, RecognitionError>;
 }
+
+/// Every model knows this language.
+const COMMON: &str = "en";
 
 pub struct PhraseRecognizer<C, M> {
     silence_cutter: C,
     speech_model: M,
+    /// Of the last phrase for which there was a choice.
+    last_language: Option<String>,
 }
 
 struct Language {
@@ -35,7 +46,7 @@ struct Language {
 
 impl<C: SilenceCutter, M: SpeechModel> PhraseRecognizer<C, M> {
     pub fn new(silence_cutter: C, speech_model: M) -> Self {
-        Self { silence_cutter, speech_model }
+        Self { silence_cutter, speech_model, last_language: None }
     }
 
     /// Of several languages the most probable one is used, and without any the most probable of all.
@@ -45,34 +56,68 @@ impl<C: SilenceCutter, M: SpeechModel> PhraseRecognizer<C, M> {
         languages: &[String],
     ) -> Result<Transcript, RecognitionError> {
         let mut timings = Timings::default();
-        let speech = timed(&mut timings.silence_cutting, || self.silence_cutter.cut(recording))?;
+        let started = Instant::now();
+        let speech = self.silence_cutter.cut(recording)?;
+        timings.silence_cutting = milliseconds_since(started);
         if speech.is_empty() {
             return Ok(Transcript { timings, ..Transcript::default() });
         }
-        let Language { code, probability } =
-            timed(&mut timings.language_detection, || self.choose_language(&speech, languages))?;
-        let pieces = timed(&mut timings.decoding, || self.speech_model.decode(&speech, &code))?;
+        let started = Instant::now();
+        let (language, pieces) = match self.certain_language(languages) {
+            Some(code) => {
+                let pieces = self.speech_model.decode(&speech, &code)?;
+                (Language { code, probability: None }, pieces)
+            }
+            None => self.decode_in_most_probable(&speech, languages, &mut timings)?,
+        };
+        timings.decoding = milliseconds_since(started) - timings.language_detection;
         Ok(Transcript {
             text: join(&pieces),
-            language: Some(code),
-            probability,
+            language: Some(language.code),
+            probability: language.probability,
             speech_seconds: speech.len() as f64 / f64::from(SAMPLE_RATE),
             timings,
         })
     }
 
-    fn choose_language(&mut self, speech: &[f32], allowed: &[String]) -> Result<Language, RecognitionError> {
-        let certain = |code: &str| Ok(Language { code: code.to_owned(), probability: None });
-        if let Some(only) = self.speech_model.only_language() {
-            return certain(only);
+    fn certain_language(&self, allowed: &[String]) -> Option<String> {
+        match (self.speech_model.only_language(), allowed) {
+            (Some(only), _) => Some(only.to_owned()),
+            (None, [only]) => Some(only.clone()),
+            _ => None,
         }
-        if let [only] = allowed {
-            return certain(only);
-        }
-        let probabilities = self.speech_model.language_probabilities(speech)?;
-        let (code, probability) = most_probable(probabilities, allowed)
-            .ok_or_else(|| RecognitionError("the model does not know any language".to_owned()))?;
-        Ok(Language { code, probability: Some(probability.into()) })
+    }
+
+    /// The model needs most of the time to hear the speech. So it does not hear it for the language first: it begins
+    /// with the expected one, and it begins again only when it has heard another one.
+    fn decode_in_most_probable(
+        &mut self,
+        speech: &[f32],
+        allowed: &[String],
+        timings: &mut Timings,
+    ) -> Result<(Language, Vec<String>), RecognitionError> {
+        let started = Instant::now();
+        let expected = self.expected_language(allowed);
+        let mut language = Language { code: expected.clone(), probability: None };
+        let pieces = self.speech_model.decode_if(speech, &expected, &mut |probabilities| {
+            timings.language_detection = milliseconds_since(started);
+            if let Some((code, probability)) = most_probable(probabilities, allowed) {
+                language = Language { code, probability: Some(probability.into()) };
+            }
+            language.code == expected
+        })?;
+        let pieces = match pieces {
+            Some(pieces) => pieces,
+            None => self.speech_model.decode(speech, &language.code)?,
+        };
+        self.last_language = Some(language.code.clone());
+        Ok((language, pieces))
+    }
+
+    /// Mostly the language of the phrase before.
+    fn expected_language(&self, allowed: &[String]) -> String {
+        let last = self.last_language.iter().filter(|last| allowed.is_empty() || allowed.contains(last));
+        last.chain(allowed).next().map_or(COMMON, String::as_str).to_owned()
     }
 }
 
@@ -97,10 +142,6 @@ fn join(pieces: &[String]) -> String {
     texts.filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" ")
 }
 
-/// Runs the step and stores how many milliseconds it took.
-fn timed<T>(milliseconds: &mut f64, step: impl FnOnce() -> T) -> T {
-    let started = Instant::now();
-    let result = step();
-    *milliseconds = started.elapsed().as_secs_f64() * 1000.0;
-    result
+fn milliseconds_since(moment: Instant) -> f64 {
+    moment.elapsed().as_secs_f64() * 1000.0
 }

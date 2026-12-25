@@ -57,7 +57,9 @@ pub struct Transcript {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Timings {
     pub silence_cutting: f64,
+    /// Until the language was known. The model has heard the beginning by then, which the text needs as well.
     pub language_detection: f64,
+    /// The rest, and everything when there was no choice of languages.
     pub decoding: f64,
 }
 
